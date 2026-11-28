@@ -1,12 +1,16 @@
 # Status
 
-Stand: 2026-11-28 (Lead-Zyklus 213, Lead-Dienst)
+Stand: 2026-11-28 (Lead-Zyklus 214, Lead-Dienst)
 
 ## Lage
-Zyklus 213 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. Die offene Nachricht ist die eigene Freigabeanfrage 140 an die Visionärin/den Visionär (M6, Claim R-9); sie wartet weiter auf Antwort. M5-Schätzung von 14 auf 12 korrigiert (abgezeichnet mit 12 Aufgaben; Fix-Task R-8 entfällt, siehe Ruling Zyklus 212) → M5 zeigt 100 %.
-Ruling: kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang (Sache der Visionärin/des Visionärs) — Kosten bei Irrtum: ein Zyklus ohne Aufgaben bei 0 aktiven Agenten, also keiner.
+Zyklus 214 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. Korrektur: #756 (`docs/limitations.md` R-8) war angenommen, ist aber nie auf master angekommen (Zeile R-8 fehlt in der Tabelle, Zeile 65 „später" steht noch); vermutlich ist die Abgabe im Merge-Zug an meiner eigenen Änderung von Zeile 60 (Zyklus 212) gescheitert. Die Aufgabe ist wieder in Arbeit, Basis `a7cb1c6`; der aktive Agent arbeitet daran. M5 ist damit erst mit dem Merge von #756 fertig (11/12).
+Ruling: kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: der eine aktive Agent ist mit #756 beschäftigt, also keine Leerlaufzeit.
+Prüfpunkt für die neue Abgabe #756: die Fundzeile R-8 (Zeile 60, Upstream #1398/PR #1575) steht schon; sie darf nicht verdoppelt oder überschrieben werden.
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
-Nächste Schritte: Antwort auf Nachricht 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege. Zustand von PR #1575 bei Gelegenheit von einem Menschen bestätigen lassen.
+Nächste Schritte: Abgabe #756 prüfen (Akzeptanzkriterien + Prüfpunkt oben), Merge abwarten, dann M5 abzeichnen; Antwort auf Nachricht 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 213
+Zyklus 213: keine Abgaben; M5-Schätzung 14 → 12. (Die Annahme „M5 zeigt 100 %" war falsch, siehe Zyklus 214.)
 
 ### Zyklus 212
 Zyklus 212 (Anlass: Nachrichten 133/140 offen): Duplikatsuche R-8 erledigt, Fund upstream bekannt als dateutil/dateutil#1398, Fix-PR #1575; kein Fix-Task. M5 abgezeichnet.
