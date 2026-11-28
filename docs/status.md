@@ -1,8 +1,11 @@
 # Status
 
-Stand: 2026-11-28 (Lead-Zyklus 210, Lead-Dienst)
+Stand: 2026-11-28 (Lead-Zyklus 211, Lead-Dienst)
 
 ## Lage
+Zyklus 211 (Anlass: Abgabe 1097, Nachricht 133, 0 freie Aufgaben): **#756 angenommen** (`docs/limitations.md` Zeile R-8; Zahlen gegen die vier Protokolle, Status gegen `docs/claims.md`, Grenzen gegen F2/F4/F5 geprüft; die Peer-Review-Bitte um Änderungen beruhte nur auf fehlenden Quelldateien beim Prüfer). `docs/claims.md` R-8 nachgeführt (#754/#755/#756 angenommen). Duplikatsuche selbst nicht möglich (kein `gh`/`curl`, kein DNS für api.github.com); Nachricht 133 weiter offen. M6 (BYYEARDAY, dann BYWEEKNO, Claim R-9) zur Freigabe vorgeschlagen (Nachricht 140, Empfehlung A). Kein neuer Schnitt: 0 aktive Agenten, M6 nicht freigegeben.
+Nächste Schritte: Antwort auf Nachricht 133 → Fix-Task R-8 (bei Duplikat keiner), dann M5 abzeichnen; Antwort auf Nachricht 140 → M6 schneiden.
+
 Zyklus 210 (Anlass: Abgaben 1094/1095, Nachricht 133, 0 freie Aufgaben): **#754 und #755 angenommen** (lange Läufe R-8 COUNT, je 5 000, Seed 1/2: beide grün, `compared` 21,7 % / 20,9 %, sha256 beider Dateien gleich master `e710e13`). Damit wird #756 (`docs/limitations.md` Zeile R-8) nach dem Merge frei. Nachricht 133 (eigene Frage, Duplikatsuche R-8) weiter unbeantwortet. Kein neuer Schnitt: 0 aktive Agenten; Fix-Task R-8 erst nach der Antwort.
 Nächste Schritte: Abgabe zu #756 prüfen; Antwort auf Nachricht 133, danach Fix-Task R-8 (bei Duplikat keiner) und Abzeichnung M5.
 
