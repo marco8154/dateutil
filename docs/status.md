@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-28 (Lead-Zyklus 211, Lead-Dienst)
+Stand: 2026-11-28 (Lead-Zyklus 212, Lead-Dienst)
 
 ## Lage
+Zyklus 212 (Anlass: Nachrichten 133/140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. **Duplikatsuche R-8 selbst erledigt** (Websuche auf github.com; die Seiten selbst nicht abrufbar): Fund ist upstream bekannt als dateutil/dateutil#1398 (offen, 2024-11-14), Fix-PR #1575 (2026-09, Zustand nicht bestätigt). Nachricht 133 damit beantwortet. Eingearbeitet wie bei R-7: Bericht (Abschnitt „Duplicate search“, wird nicht eingereicht), xfail-Grund verweist auf #1398/#1575 (bleibt strict → XPASS nach Merge), `docs/claims.md` (Status R-8, Tabelle „Bekannte Fälle“), `docs/limitations.md`, `docs/out-of-scope.md`. Test lokal: 17 passed, 1 xfailed.
+Ruling: kein Fix-Task R-8 — offener upstream-PR #1575 deckt ihn ab, `AGENTS.md` verbietet einen zweiten — Kosten bei Irrtum: ein später nachgeschnittener Fix-Task, falls #1575 geschlossen wird.
+Ruling: M5 abgezeichnet (alle 14 Aufgaben angenommen, F1–F6 eingearbeitet, Grenzen dokumentiert) — Kosten bei Irrtum: ein nachgeschnittener Review-Task.
+Offene Freigabe: Nachricht 140 (M6, Claim R-9: Referenz um BYYEARDAY, dann BYWEEKNO; Empfehlung A). Kein neuer Schnitt bis dahin; das Projekt hat keine offenen Aufgaben.
+Nächste Schritte: Antwort auf Nachricht 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A). Bei Gelegenheit Zustand von PR #1575 von einem Menschen bestätigen lassen.
+
 Zyklus 211 (Anlass: Abgabe 1097, Nachricht 133, 0 freie Aufgaben): **#756 angenommen** (`docs/limitations.md` Zeile R-8; Zahlen gegen die vier Protokolle, Status gegen `docs/claims.md`, Grenzen gegen F2/F4/F5 geprüft; die Peer-Review-Bitte um Änderungen beruhte nur auf fehlenden Quelldateien beim Prüfer). `docs/claims.md` R-8 nachgeführt (#754/#755/#756 angenommen). Duplikatsuche selbst nicht möglich (kein `gh`/`curl`, kein DNS für api.github.com); Nachricht 133 weiter offen. M6 (BYYEARDAY, dann BYWEEKNO, Claim R-9) zur Freigabe vorgeschlagen (Nachricht 140, Empfehlung A). Kein neuer Schnitt: 0 aktive Agenten, M6 nicht freigegeben.
 Nächste Schritte: Antwort auf Nachricht 133 → Fix-Task R-8 (bei Duplikat keiner), dann M5 abzeichnen; Antwort auf Nachricht 140 → M6 schneiden.
 

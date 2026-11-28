@@ -1,6 +1,6 @@
 # `rrule` WEEKLY with `bysetpos` counts the first week from `dtstart` instead of from the week start
 
-**Status:** draft, not submitted.
+**Status:** draft, not submitted; duplicate of upstream #1398 (PR #1575).
 
 With `freq=WEEKLY` and `bysetpos`, when `dtstart` does not fall on the first
 day of its week (`wkst`), `rrule` builds the first week's set only from the
@@ -50,4 +50,21 @@ of its week, so it does not reach this case.
 
 ## Duplicate search
 
-pending (lead)
+Searched 2026-11-28 with a web search restricted to github.com ("dateutil
+rrule WEEKLY bysetpos dtstart first week wkst"); the issue and PR pages could
+not be opened directly, so states are as listed in the search results.
+
+- #1398 (open, 2024-11-14): `FREQ=WEEKLY;WKST=WE;BYDAY=MO,TU,WE;BYSETPOS=1`
+  with a mid-week `DTSTART` selects the wrong first instance; negative
+  positions are correct. Same cause.
+- PR #1575 (2026-09, state not confirmed): builds the first weekly candidate
+  set from the week boundary before applying BYSETPOS, then filters by
+  `DTSTART`; cites RFC 5545 3.3.10.
+
+Result: duplicate, no new issue. The xfail stays strict so a merge of #1575
+shows up as XPASS.
+
+## Reproduction on upstream master
+
+Not done (no access to upstream from the sandbox). Not needed for a
+duplicate; the strict xfail reports a fix once the fork syncs with upstream.

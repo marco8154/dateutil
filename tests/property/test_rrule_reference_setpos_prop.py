@@ -259,7 +259,10 @@ PIN_WEEKLY_MIDWEEK_DTSTART = _rule(
 
 
 @pytest.mark.rrule
-@pytest.mark.xfail(strict=True, reason="docs/reports/r8-weekly-first-week-setpos.md")
+@pytest.mark.xfail(
+    strict=True,
+    reason="docs/reports/r8-weekly-first-week-setpos.md; upstream dateutil/dateutil#1398, PR #1575",
+)
 def test_rrule_weekly_setpos_midweek_dtstart():
     kw = PIN_WEEKLY_MIDWEEK_DTSTART
     assert _expected(kw) == [datetime(2000, 1, 3, 9), datetime(2000, 1, 10, 9),

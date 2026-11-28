@@ -57,6 +57,7 @@ Grundlage ist `docs/claims.md`; bei Widerspruch gilt das Register.
 - T-3: `tzical` wirft `OverflowError` für `DTSTART:1970102503000`. Bericht `docs/reports/t3-tzical-overflowerror.md`, upstream eingereicht als dateutil/dateutil#1683.
 - R-4 (mit Zone): `str(rrule)` schreibt `DTSTART` ohne Zone, der Rundweg liefert naive Termine. Bericht `docs/reports/r4-rrule-str-drops-tzinfo.md`; upstream bekannt: #348, #637, #603/#604, #806 mit PR #1631; kein Bericht.
 - R-7 (gemischte BYDAY-Liste): `rrule(MONTHLY, byweekday=[MO, FR(-1)], …)` liefert `[]`. Upstream bekannt: dateutil/dateutil#1588 (offen), PR #1589 (offen), PR #1610 (geschlossen); kein Bericht (Nachricht 123, 2026-11-28).
+- R-8 (WEEKLY, `bysetpos`, `dtstart` nicht auf `wkst`): `rrule` zählt die Positionen der ersten Woche erst ab `dtstart`, positive Positionen wählen dort falsch. Upstream bekannt: dateutil/dateutil#1398 (offen), PR #1575 (Zustand nicht bestätigt); kein Bericht (Duplikatsuche Lead, Zyklus 212).
 - D-2: `(dt + rd) - rd` kehrt bei Tagen über eine Monatsgrenze nicht zurück. Bericht `docs/reports/d2-relativedelta-roundtrip.md`; Erwartung zu weit, Ersatz D-2.1.
 
 ## Nicht untersucht
