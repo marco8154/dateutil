@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-11-29 (Lead-Zyklus 216, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 217, Lead-Dienst)
 
 ## Lage
+Zyklus 217 (Anlass: Abgabe 1121 zu #756, Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **#756 angenommen** (Abgabe 1121, `docs/limitations.md` Zeile R-8). Alle vier Punkte der Nacharbeit aus Zyklus 215 erledigt: Status wörtlich wie Register, vier feste leere Fälle inkl. DAILY, Fundzeile R-8 unverändert, „Nicht untersucht“ nur die BYSETPOS-Zeile ersetzt; Belegpfade existieren, Patch passt auf master (limitations.md seit Basis `a7cb1c6` unverändert). Im Merge-Zug; mit dem Merge ist M5 12/12. `docs/claims.md` R-8 und `docs/plan.md` auf Abgabe 1121 nachgeführt. Keine Funde, kein Feedback. Kein neuer Schnitt (Ruling Zyklus 215 gilt weiter: ohne Freigabe 140 kein M6; 0 aktive Agenten, also keine Leerlaufkosten).
+Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
+Nächste Schritte: prüfen, dass Zeile R-8 auf master ankommt (sonst wie Zyklus 214 neu öffnen); Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 216
 Zyklus 216 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. #756 wurde nach der Nacharbeit wieder reserviert (09:43), der einzige aktive Agent arbeitet daran; Prüfpunkte siehe Zyklus 215. Nachricht 140 ist die eigene Freigabe-Anfrage und wartet weiter. Kein neuer Schnitt (Ruling aus Zyklus 215 gilt weiter: ohne Freigabe 140 kein M6; der aktive Agent hat zu tun).
 
 ### Zyklus 215
