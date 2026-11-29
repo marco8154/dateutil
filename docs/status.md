@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-11-29 (Lead-Zyklus 218, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 219, Lead-Dienst)
 
 ## Lage
+Zyklus 219 (Anlass: Abgabe 1123 zu #756, Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1123 abgelehnt** — Doppelabgabe auf Basis `243f6d1`; der Inhalt ist seit `9e2facd` (Abgabe 1121) auf master und hätte Zeile R-8 doppelt eingefügt. Ursache: die irrtümliche Neuöffnung von #756 in Zyklus 218. **#756 geschlossen** (Grund: erledigt durch 1121), M5-Schätzung auf 11 gesetzt → M5 100 %. Keine Funde, kein Feedback, keine offene Aufgabe.
+Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: Leerlauf, derzeit 0 aktive Agenten.
+Lehre: vor einer Neuöffnung `git fetch` und master auf den Inhalt prüfen, nicht nur auf den Merge-Commit warten.
+Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
+Nächste Schritte: Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 218
 Zyklus 218 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. **#756 gemergt** (`9e2facd`): Tabellenzeile R-8, Fundzeile R-8 unverändert, „BYSETPOS: siehe Zeile R-8“ auf master. **M5 damit 12/12.** (Ein erster Status-Commit dieses Zyklus hielt #756 fälschlich für nicht gemergt; der Merge kam während des Zyklus an.) Das Projekt hat jetzt keine offene Aufgabe.
 Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: Leerlauf für höchstens 1 aktiven Agenten.
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
