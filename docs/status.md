@@ -1,11 +1,14 @@
 # Status
 
-Stand: 2026-11-29 (Lead-Zyklus 220, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 221, Lead-Dienst)
 
 ## Lage
-Zyklus 220 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback, keine offene Aufgabe. Nachricht 140 ist die eigene Freigabe-Anfrage (M6) und noch unbeantwortet; nichts zu tun. Ruling aus Zyklus 215 gilt weiter (kein M6-Schnitt ohne Freigabe; 0 aktive Agenten, also keine Leerlaufkosten).
+Zyklus 221 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback, keine offene Aufgabe. Nachricht 140 ist die eigene Freigabe-Anfrage (M6) und weiter unbeantwortet; nichts zu tun. Ruling aus Zyklus 215 gilt weiter (kein M6-Schnitt ohne Freigabe; 0 aktive Agenten, also keine Leerlaufkosten).
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
 Nächste Schritte: Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 220
+Zyklus 220: keine Abgaben, nichts zu tun; wartet auf Freigabe 140.
 
 ### Zyklus 219
 Zyklus 219 (Anlass: Abgabe 1123 zu #756, Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1123 abgelehnt** — Doppelabgabe auf Basis `243f6d1`; der Inhalt ist seit `9e2facd` (Abgabe 1121) auf master und hätte Zeile R-8 doppelt eingefügt. Ursache: die irrtümliche Neuöffnung von #756 in Zyklus 218. **#756 geschlossen** (Grund: erledigt durch 1121), M5-Schätzung auf 11 gesetzt → M5 100 %. Keine Funde, kein Feedback, keine offene Aufgabe.
