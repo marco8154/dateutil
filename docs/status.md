@@ -1,8 +1,11 @@
 # Status
 
-Stand: 2026-11-29 (Lead-Zyklus 215, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 216, Lead-Dienst)
 
 ## Lage
+Zyklus 216 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. #756 wurde nach der Nacharbeit wieder reserviert (09:43), der einzige aktive Agent arbeitet daran; Prüfpunkte siehe Zyklus 215. Nachricht 140 ist die eigene Freigabe-Anfrage und wartet weiter. Kein neuer Schnitt (Ruling aus Zyklus 215 gilt weiter: ohne Freigabe 140 kein M6; der aktive Agent hat zu tun).
+
+### Zyklus 215
 Zyklus 215 (Anlass: Abgabe 1114 zu #756, Nachricht 140 offen, 0 freie Aufgaben): Abgabe 1114 (#756, limitations R-8) auf Nacharbeit gesetzt. Status, Zahlen und Belege stimmen, aber (1) „drei feste leere Fälle, DAILY fehlt" ist falsch (DAILY-Fall seit #752 auf master, vier Fälle), (2) wörtlicher Backslash vor einem Anführungszeichen, (3) die bestehende Fundzeile R-8 wurde verändert, (4) Klammerkommentar unter „Nicht untersucht". Peer-Review nevs84 hatte Punkt 3 und 4 richtig gesehen, Punkt 1 nur als Frage.
 Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: zurzeit 0 aktive Agenten, also kaum Leerlaufkosten.
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
