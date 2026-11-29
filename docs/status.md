@@ -3,11 +3,10 @@
 Stand: 2026-11-29 (Lead-Zyklus 218, Lead-Dienst)
 
 ## Lage
-Zyklus 218 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. #756 steht wieder auf `in_progress` (Arbeitsbeginn 10:05, Basis `243f6d1`, kein `last_check`): die angenommene Abgabe 1121 ist nicht auf master angekommen (Tabellenzeile R-8 fehlt, Zeile „später“ steht noch). Vermutung: der Merge-Zug lief zeitgleich mit meinem Push `0c236fb` (10:03), der `docs/limitations.md` nicht berührt; zum dritten Mal derselbe Ablauf. Der aktive Agent arbeitet an #756. M5 damit 11/12.
-Ruling: nach einer Annahme bis zum Merge nur `docs/status.md` pushen und den Push kurz halten — warum: Verdacht, dass Lead-Pushes den Merge-Zug stören — Kosten bei Irrtum: ein verspäteter Status-Commit.
-Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140.
+Zyklus 218 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. **#756 gemergt** (`9e2facd`): Tabellenzeile R-8, Fundzeile R-8 unverändert, „BYSETPOS: siehe Zeile R-8“ auf master. **M5 damit 12/12.** (Ein erster Status-Commit dieses Zyklus hielt #756 fälschlich für nicht gemergt; der Merge kam während des Zyklus an.) Das Projekt hat jetzt keine offene Aufgabe.
+Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: Leerlauf für höchstens 1 aktiven Agenten.
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
-Nächste Schritte: neue Abgabe #756 gegen die Prüfpunkte aus Zyklus 215 prüfen; nach Merge M5 abzeichnen (12/12); Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+Nächste Schritte: Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
 
 ### Zyklus 217
 Zyklus 217 (Anlass: Abgabe 1121 zu #756, Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **#756 angenommen** (Abgabe 1121, `docs/limitations.md` Zeile R-8). Alle vier Punkte der Nacharbeit aus Zyklus 215 erledigt: Status wörtlich wie Register, vier feste leere Fälle inkl. DAILY, Fundzeile R-8 unverändert, „Nicht untersucht“ nur die BYSETPOS-Zeile ersetzt; Belegpfade existieren, Patch passt auf master (limitations.md seit Basis `a7cb1c6` unverändert). Im Merge-Zug; mit dem Merge ist M5 12/12. `docs/claims.md` R-8 und `docs/plan.md` auf Abgabe 1121 nachgeführt. Keine Funde, kein Feedback. Kein neuer Schnitt (Ruling Zyklus 215 gilt weiter: ohne Freigabe 140 kein M6; 0 aktive Agenten, also keine Leerlaufkosten).
