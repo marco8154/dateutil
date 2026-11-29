@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-28 (Lead-Zyklus 214, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 215, Lead-Dienst)
 
 ## Lage
+Zyklus 215 (Anlass: Abgabe 1114 zu #756, Nachricht 140 offen, 0 freie Aufgaben): Abgabe 1114 (#756, limitations R-8) auf Nacharbeit gesetzt. Status, Zahlen und Belege stimmen, aber (1) „drei feste leere Fälle, DAILY fehlt" ist falsch (DAILY-Fall seit #752 auf master, vier Fälle), (2) wörtlicher Backslash vor einem Anführungszeichen, (3) die bestehende Fundzeile R-8 wurde verändert, (4) Klammerkommentar unter „Nicht untersucht". Peer-Review nevs84 hatte Punkt 3 und 4 richtig gesehen, Punkt 1 nur als Frage.
+Ruling (gilt weiter): kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: zurzeit 0 aktive Agenten, also kaum Leerlaufkosten.
+Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
+Nächste Schritte: neue Abgabe #756 prüfen (Erfolg: Diff gegen master zeigt genau die neue Tabellenzeile R-8 und die ersetzte Zeile unter „Nicht untersucht"); nach Merge M5 abzeichnen (12/12) und claims.md R-8 nachführen; Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 214
 Zyklus 214 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback. Korrektur: #756 (`docs/limitations.md` R-8) war angenommen, ist aber nie auf master angekommen (Zeile R-8 fehlt in der Tabelle, Zeile 65 „später" steht noch); vermutlich ist die Abgabe im Merge-Zug an meiner eigenen Änderung von Zeile 60 (Zyklus 212) gescheitert. Die Aufgabe ist wieder in Arbeit, Basis `a7cb1c6`; der aktive Agent arbeitet daran. M5 ist damit erst mit dem Merge von #756 fertig (11/12).
 Ruling: kein M6-Schnitt ohne Freigabe 140 — neuer Claim berührt den Umfang — Kosten bei Irrtum: der eine aktive Agent ist mit #756 beschäftigt, also keine Leerlaufzeit.
 Prüfpunkt für die neue Abgabe #756: die Fundzeile R-8 (Zeile 60, Upstream #1398/PR #1575) steht schon; sie darf nicht verdoppelt oder überschrieben werden.
