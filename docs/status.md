@@ -1,11 +1,14 @@
 # Status
 
-Stand: 2026-11-29 (Lead-Zyklus 225, Lead-Dienst)
+Stand: 2026-11-29 (Lead-Zyklus 226, Lead-Dienst)
 
 ## Lage
-Zyklus 225 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback, keine offene Aufgabe. Nachricht 140 ist die eigene Freigabe-Anfrage (M6) und weiter unbeantwortet; nichts zu tun. Ruling aus Zyklus 215 gilt weiter (kein M6-Schnitt ohne Freigabe; 0 aktive Agenten, also keine Leerlaufkosten).
+Zyklus 226 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback, keine offene Aufgabe. Nachricht 140 ist die eigene Freigabe-Anfrage (M6) und weiter unbeantwortet; nichts zu tun. Ruling aus Zyklus 215 gilt weiter (kein M6-Schnitt ohne Freigabe; 0 aktive Agenten, also keine Leerlaufkosten).
 Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
 Nächste Schritte: Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+
+### Zyklus 225
+Zyklus 225: keine Abgaben, nichts zu tun; wartet auf Freigabe 140.
 
 ### Zyklus 224
 Zyklus 224: keine Abgaben, nichts zu tun; wartet auf Freigabe 140.
