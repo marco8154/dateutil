@@ -1,10 +1,12 @@
 """Oracle test for claim R-9 (b): ``dateutil.rrule`` with BYWEEKNO.
 
 Rules end with ``until`` (``dtstart`` plus up to 1461 days = four years, so a
-leap year is included). Rules whose expected result is empty are not compared
-by the property test: ``rrule`` does not stop at ``until`` when no period
-selects anything and searches up to the year 9999. Three fixed cases in
-``test_rrule_empty_weekno_cases`` cover them instead.
+leap year is included). The generator always anchors ``byweekno`` on the week
+of ``dtstart``, so ``dtstart`` is itself an occurrence and no drawn rule has an
+empty expectation. The ``assume`` branches in the main test are only a guard;
+empty expectations arise solely in the fixed cases of
+``test_rrule_empty_weekno_cases`` (an empty rule makes ``rrule`` search up to
+the year 9999).
 
 The COUNT variant ``test_rrule_matches_reference_weekno_count`` compares only
 rules with at least ``count`` occurrences until ``dtstart + 1461 days``: with
@@ -12,7 +14,9 @@ rules with at least ``count`` occurrences until ``dtstart + 1461 days``: with
 
 ``byweekday`` is always a non-empty list of plain weekdays: without BYDAY
 ``rrule`` yields all seven days of the week while the reference uses DTSTART's
-weekday (reading difference of claim R-9, not a finding).
+weekday (reading difference of claim R-9, not a finding). ``bymonthday`` is
+drawn along (``None``, or DTSTART's day plus up to two more); ``byyearday`` and
+``bysetpos`` are never set.
 
 The generator draws week numbers in +/-1..51 only. Whether +/-52 or +/-53 match
 a day at the start or end of a calendar year depends on how many weeks the
@@ -76,7 +80,7 @@ def weekno_rrule_kwargs(draw):
         "until": dtstart + timedelta(days=draw(st.integers(0, 1461))),
         "wkst": wkst,
         "bymonth": draw(_with_extras(dtstart.month, st.integers(1, 12), 2)),
-        "bymonthday": None,
+        "bymonthday": draw(_with_extras(dtstart.day, st.integers(1, 31), 2)),
         # Never empty: see the module docstring.
         "byweekday": sorted((dtstart.weekday(), *weekdays)),
         "byhour": draw(_with_extras(dtstart.hour, st.integers(0, 23), 2)),
@@ -107,6 +111,7 @@ def _expected(kw, until=_UNSET):
         until=until,
         wkst=0 if kw["wkst"] is None else kw["wkst"],
         bymonth=kw["bymonth"],
+        bymonthday=kw["bymonthday"],
         byweekday=kw["byweekday"],
         byhour=kw["byhour"],
         byminute=kw["byminute"],
@@ -132,6 +137,12 @@ PIN_RFC_7179 = _rule(
 PIN_WEEKNO_FIRST_WEEK = _rule(
     datetime(2024, 1, 1, 9), datetime(2027, 12, 31, 9),
     byweekno=[1], byweekday=[0])
+
+# January 1 is in week 1 only on Monday through Thursday, so BYMONTHDAY=1
+# leaves just the firsts of those weekdays: 2020, 2024, 2025 and 2026.
+PIN_WEEKNO_MONTHDAY = _rule(
+    datetime(2020, 1, 1, 9), datetime(2026, 12, 31, 9),
+    byweekno=[1], bymonthday=[1], byweekday=[0, 1, 2, 3, 4, 5, 6])
 
 # Fridays of the last week of the week-year.
 PIN_WEEKNO_LAST_WEEK = _rule(
@@ -168,16 +179,20 @@ PIN_WEEKNO_53_MARKS_52_WEEK_YEAR = _rule(
 PINS = {
     "rfc_7179": PIN_RFC_7179,
     "first_week_monday": PIN_WEEKNO_FIRST_WEEK,
+    "first_week_monthday_1": PIN_WEEKNO_MONTHDAY,
     "last_week_friday": PIN_WEEKNO_LAST_WEEK,
     "week_53_thursday": PIN_WEEKNO_53,
     "wkst_sunday_week_1": PIN_WEEKNO_WKST_SUNDAY,
     "minus_52_monday": PIN_WEEKNO_MINUS_52,
+    "week_52_of_previous_year": PIN_WEEKNO_52_OF_PREVIOUS_YEAR,
+    "week_53_of_52_week_year": PIN_WEEKNO_53_MARKS_52_WEEK_YEAR,
 }
 
 
 @pytest.mark.rrule
 @example(kw=PIN_RFC_7179)
 @example(kw=PIN_WEEKNO_FIRST_WEEK)
+@example(kw=PIN_WEEKNO_MONTHDAY)
 @example(kw=PIN_WEEKNO_LAST_WEEK)
 @example(kw=PIN_WEEKNO_53)
 @example(kw=PIN_WEEKNO_WKST_SUNDAY)
@@ -267,6 +282,9 @@ def test_rrule_weekno_week_year_boundary(kw):
     pytest.param(_rule(datetime(2020, 1, 1, 9), datetime(2023, 12, 31, 9),
                        bymonth=[7], byweekno=[1], byweekday=[0]),
                  id="july-week-1"),
+    pytest.param(_rule(datetime(2024, 1, 1, 9), datetime(2025, 12, 31, 9), wkst=6,
+                       bymonth=[6], byweekno=[1], byweekday=[6]),
+                 id="june-week-1-wkst-sunday"),
 ])
 def test_rrule_empty_weekno_cases(kw):
     assert _expected(kw) == []
