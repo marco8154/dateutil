@@ -1,8 +1,16 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 241, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 242, Lead-Dienst)
 
 ## Lage
+Zyklus 242 (Anlass: Abgabe 1200, Nachricht 156 offen, 0 freie Aufgaben bei 2 aktiven Agenten): **1200 (#834, Review M6 b) angenommen** (im Zyklus 241 geprüft; ein Peer-Review approve). Die zwei aktiven Agenten arbeiten an #845/#846; #847/#848 warten auf #846.
+Neu geschnitten: **#849** (A, `docs/limitations.md` Zeile R-9 (a)).
+Ruling: limitations R-9 in zwei Aufgaben (a jetzt, b nach 156/#848) statt einer — (a) ist abgeschlossen und der Schwarm hat sonst nichts Freies — Kosten bei Irrtum: eine Aufgabe mehr, gleiche Datei nacheinander (kein Parallel-Konflikt, (b) hängt an #849).
+M7 zur Freigabe vorgeschlagen (Nachricht 157, Empfehlung A: rrule mit Zeitzonen, Claim R-10, ≈ 12 Aufgaben).
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: Abgaben #845, #846, #849 prüfen; danach #847/#848; Antwort auf 156 → Bericht fertig oder Verweis, Fix-Task-Entscheidung, dann Aufgabe Zeile R-9 (b) (Grenzen aus `docs/claims.md` R-9 b inkl. BYMONTHDAY-Läufe); Antwort auf 157 → M7 schneiden (Interview zur Lesart Zonen zuerst).
+
+### Zyklus 241
 Zyklus 241 (Anlass: 3 Abgaben, Nachricht 156 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1198 (#832) und 1199 (#833) angenommen** (lange Läufe R-9 b, je 5 000, 0 failing; Seed 1 vom Lead nachgestellt, Statistik identisch, sha256 = master). 1199 hat eine Ungenauigkeit im Schlusssatz (nennt `invalid`/`empty` als Ursache, die nie feuern; COUNT schneidet bei `dtstart`+1461, nicht bei `until`): Lead-Anmerkung in `docs/runs/r9b-seed2.md` angefügt. **Abgabe 1200 (#834, Review M6 b) inhaltlich geprüft und gut** (Stichproben bestätigt), Annahme vom System abgewiesen (Zustand `submitted`, Prüfung läuft): im nächsten Zyklus annehmen.
 Eigene Arbeit (D): PINS-Schlüssel `last_week_thursday` → `last_week_friday` (`15ebc77`, gepusht). `docs/claims.md` R-9 (b) um Lesart-Auslegungen und Generatorgrenzen aus Review F2/F4/F5 ergänzt; Status (b): widerlegt an der Wochenjahresgrenze, im Raum ±1..51 ohne BYMONTHDAY bestätigt.
 **Neu geschnitten aus Review M6 b:** #845 (B, Referenz-Selbsttests −53/∩BYMONTHDAY/INTERVAL 2, Sollwerte vom Lead mit `isocalendar` nachgerechnet), #846 (B, Orakel mit `bymonthday`, Grenzpins in `PINS`, leerer SU-Fall, Docstring), #847/#848 (A, lange Läufe nach #846). Schätzung M6: 20.
