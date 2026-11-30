@@ -1,9 +1,15 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 248, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 249, Lead-Dienst)
 
 ## Lage
-Zyklus 248 (Anlass: Abgabe 1206, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **1206 (#856, Review Bericht R-9 b) angenommen** (Pipeline grün, ein Peer-Review approve; Befunde F1–F4 schon im Zyklus 247 in den Bericht eingearbeitet). 5 Annahmen im Merge-Zug; die 9 offenen Aufgaben (#847/#848, #851–#855, #858/#859) sind nur durch `depends_on` blockiert (Engpass laut Metrik „dependencies“). 1205 (#857) wartet weiter auf den Peer-Review.
+Zyklus 249 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgabe zu entscheiden. **1205 (#857, R-4 Round-Trip) per Peer-Review angenommen**; damit 5 Annahmen im Merge-Zug (#846, #850, #856, #857 u. a.; älteste 0,3 h). Die 9 offenen Aufgaben (#847/#848, #851–#855, #858/#859) sind nur durch `depends_on` blockiert und werden mit dem Merge frei (Engpass laut Metrik „dependencies“).
+Ruling (gilt weiter): keine neuen Aufgaben — der Merge-Zug gibt 9 Aufgaben frei, 0 aktive Agenten, mehr Vorrat ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b); der Bericht ist bis auf die Duplikatsuche fertig.
+Nächste Schritte: Merge von #857 auf master prüfen (sonst neu öffnen, Lehre Zyklus 219: Inhalt prüfen); Abgaben #847/#848, #851–#855, #858/#859 prüfen; nach #852/#853 Grenzen in `docs/claims.md` R-9 (a) nachführen; nach #858/#859 R-4 (Status, Reichweite); Antwort auf 156 → Verweis oder Bericht zur Freigabe, dann Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden.
+
+### Zyklus 248
+(Anlass: Abgabe 1206, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **1206 (#856, Review Bericht R-9 b) angenommen** (Pipeline grün, ein Peer-Review approve; Befunde F1–F4 schon im Zyklus 247 in den Bericht eingearbeitet). 5 Annahmen im Merge-Zug; die 9 offenen Aufgaben (#847/#848, #851–#855, #858/#859) sind nur durch `depends_on` blockiert (Engpass laut Metrik „dependencies“). 1205 (#857) wartet weiter auf den Peer-Review.
 Ruling (gilt weiter): keine neuen Aufgaben — der Merge-Zug gibt 9 Aufgaben frei, 0 aktive Agenten, mehr Vorrat ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b); der Bericht ist bis auf die Duplikatsuche fertig.
 Nächste Schritte: Peer-Review 1205 (#857) abwarten bzw. entscheiden; Abgaben #847/#848, #851–#855, #858/#859 prüfen; nach #852/#853 Grenzen in `docs/claims.md` R-9 (a) nachführen; nach #857–#859 R-4; Antwort auf 156 → Verweis oder Bericht zur Freigabe, dann Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden.
