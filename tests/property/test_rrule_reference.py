@@ -5,11 +5,11 @@ or a calendar; the reference module is checked against the RFC, not against
 the library under test.
 """
 
-from datetime import datetime
+from datetime import date, datetime
 
 import pytest
 
-from rrule_reference import expand
+from rrule_reference import expand, week_numbers
 
 
 def test_daily_simple_count():
@@ -698,3 +698,177 @@ def test_yearly_empty_bymonthday_is_no_rule():
         datetime(2025, 1, 5, 9),
         datetime(2026, 1, 5, 9),
     ]
+
+
+def test_yearly_byweekno_20_monday_rfc_line_7179():
+    # RFC l. 7175-7184: Monday of week number 20 (WKST=MO).
+    assert expand(
+        "YEARLY", datetime(1997, 5, 12, 9), count=3,
+        byweekno=[20], byweekday=[0],
+    ) == [
+        datetime(1997, 5, 12, 9),
+        datetime(1998, 5, 11, 9),
+        datetime(1999, 5, 17, 9),
+    ]
+
+
+def test_yearly_byweekno_1_includes_end_of_december():
+    # Week 1 of the next week-year may start in December, so 2024-12-30 (ISO
+    # week 1 of 2025) and 2025-12-29 match; 2026-01-05 is ISO week 2 of 2026.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=4,
+        byweekno=[1], byweekday=[0],
+    ) == [
+        datetime(2024, 1, 1, 9),
+        datetime(2024, 12, 30, 9),
+        datetime(2025, 12, 29, 9),
+        datetime(2027, 1, 4, 9),
+    ]
+
+
+def test_yearly_byweekno_last_week_of_year():
+    # -1 is the last week of the week-year the day belongs to: 2021-01-01 is
+    # the Friday of ISO week 53 of 2020, 2021-12-31 and 2022-12-30 of 2021
+    # and 2022.
+    assert expand(
+        "YEARLY", datetime(2020, 1, 1, 9), count=3,
+        byweekno=[-1], byweekday=[4],
+    ) == [
+        datetime(2021, 1, 1, 9),
+        datetime(2021, 12, 31, 9),
+        datetime(2022, 12, 30, 9),
+    ]
+
+
+def test_yearly_byweekno_53_only_in_long_week_years():
+    # 2020 and 2026 are the next ISO years with 53 weeks; 53 matches nothing
+    # in the other years (l. 2342-2344).
+    assert expand(
+        "YEARLY", datetime(2019, 1, 1, 9), count=2,
+        byweekno=[53], byweekday=[3],
+    ) == [
+        datetime(2020, 12, 31, 9),
+        datetime(2026, 12, 31, 9),
+    ]
+
+
+def test_yearly_byweekno_1_with_wkst_sunday():
+    # WKST=SU: the week 2023-12-31..2024-01-06 holds the 4 January 2024, so
+    # it is week 1 of 2024 and 2024 has 52 such weeks.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=3, wkst=6,
+        byweekno=[1], byweekday=[6],
+    ) == [
+        datetime(2023, 1, 1, 9),
+        datetime(2023, 12, 31, 9),
+        datetime(2024, 12, 29, 9),
+    ]
+
+
+def test_yearly_byweekno_1_with_wkst_monday():
+    # Same rule with WKST=MO: the Sundays of ISO week 1 start one week later.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=3, wkst=0,
+        byweekno=[1], byweekday=[6],
+    ) == [
+        datetime(2023, 1, 8, 9),
+        datetime(2024, 1, 7, 9),
+        datetime(2025, 1, 5, 9),
+    ]
+
+
+def test_yearly_byweekno_intersection_with_bymonth():
+    # BYMONTH=12 restricts to December, where 2024-12-30 and 2025-12-29 are
+    # the Mondays of week 1 of the following week-year.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=2,
+        bymonth=[12], byweekno=[1], byweekday=[0],
+    ) == [
+        datetime(2024, 12, 30, 9),
+        datetime(2025, 12, 29, 9),
+    ]
+
+
+def test_yearly_byweekno_intersection_with_byyearday_without_byday():
+    # 1 January is in week 1 of its own week-year exactly when that year
+    # starts on Monday, Tuesday or (leap year) Wednesday: 2020, 2024, 2025.
+    assert expand(
+        "YEARLY", datetime(2020, 1, 1, 9), count=3,
+        byweekno=[1], byyearday=[1],
+    ) == [
+        datetime(2020, 1, 1, 9),
+        datetime(2024, 1, 1, 9),
+        datetime(2025, 1, 1, 9),
+    ]
+
+
+def test_yearly_byweekno_without_byday_uses_dtstart_weekday():
+    # No BYDAY/BYMONTHDAY/BYYEARDAY: only DTSTART's weekday (Wednesday) in
+    # week 20 is taken (l. 2388-2393).
+    assert expand(
+        "YEARLY", datetime(1997, 5, 14, 9), count=3, byweekno=[20],
+    ) == [
+        datetime(1997, 5, 14, 9),
+        datetime(1998, 5, 13, 9),
+        datetime(1999, 5, 19, 9),
+    ]
+
+
+def test_yearly_byweekno_with_bysetpos_in_calendar_year():
+    # The set is the whole calendar year: in 2024 the days of week 1 are
+    # 1..6 January and 30..31 December, so -1 is 31 December.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=2,
+        byweekno=[1], byweekday=[0, 1, 2, 3, 4, 5, 6], bysetpos=[-1],
+    ) == [
+        datetime(2024, 12, 31, 9),
+        datetime(2025, 12, 31, 9),
+    ]
+
+
+def test_yearly_byweekno_negative_52_in_short_week_year():
+    # 2025 has 52 ISO weeks, so -52 is its week 1 and matches 2024-12-30 and
+    # 2025-12-29; 2026-01-05 is in week 2 of 2026 (= -52 there too).
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=4,
+        byweekno=[-52], byweekday=[0],
+    ) == [
+        datetime(2024, 1, 1, 9),
+        datetime(2024, 12, 30, 9),
+        datetime(2026, 1, 5, 9),
+        datetime(2027, 1, 4, 9),
+    ]
+
+
+def test_yearly_byweekno_until_without_match():
+    # Neither 2021 nor 2022 has 53 weeks, so UNTIL in 2025 yields nothing.
+    assert expand(
+        "YEARLY", datetime(2021, 1, 1, 9), until=datetime(2025, 12, 31, 9),
+        byweekno=[53], byweekday=[0],
+    ) == []
+
+
+def test_week_numbers_isocalendar_and_negative():
+    assert week_numbers(date(2024, 12, 30), 0) == (1, -52)
+    assert week_numbers(date(2021, 1, 1), 0) == (53, -1)
+    assert week_numbers(date(2023, 12, 31), 6) == (1, -52)
+
+
+@pytest.mark.parametrize("value", [0, 54, -54])
+def test_yearly_byweekno_out_of_range_raises(value):
+    with pytest.raises(ValueError, match="BYWEEKNO"):
+        expand("YEARLY", datetime(2023, 1, 1, 9), count=1, byweekno=[value])
+
+
+@pytest.mark.parametrize("freq", ["MONTHLY", "WEEKLY", "DAILY"])
+def test_byweekno_invalid_for_non_yearly(freq):
+    with pytest.raises(ValueError, match="BYWEEKNO"):
+        expand(freq, datetime(2023, 1, 1, 9), count=1, byweekno=[1])
+
+
+def test_byweekno_with_ordinal_byday_raises():
+    # l. 2315-2316, erratum 1913.
+    with pytest.raises(ValueError, match="BYWEEKNO"):
+        expand("YEARLY", datetime(2023, 1, 1, 9), count=1,
+               byweekno=[1], byweekday=[(0, 1)])
+

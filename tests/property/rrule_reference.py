@@ -30,7 +30,7 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
            count: int | None = None, until: datetime | None = None,
            wkst: int = 0, bymonth=None, bymonthday=None, byweekday=None,
            byhour=None, byminute=None, bysecond=None,
-           bysetpos=None, byyearday=None) -> list[datetime]:
+           bysetpos=None, byyearday=None, byweekno=None) -> list[datetime]:
     """Return the occurrences of one simple recurrence rule, ascending.
 
     ``freq`` is ``"YEARLY"``, ``"MONTHLY"``, ``"WEEKLY"`` or ``"DAILY"``.
@@ -49,6 +49,16 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
     from ``wkst``, day), counted from the start of the period, so candidates
     before ``dtstart`` take part in the positions. Only then are occurrences
     before ``dtstart`` dropped, followed by ``until`` and ``count``.
+
+    ``byweekno`` is ``None`` or a list of ``int`` in 1..53 / -53..-1. At
+    YEARLY a day passes when its week number (weeks start at ``wkst``, week 1
+    of a week-year is the week containing 4 January, negatives count from the
+    end of that week's week-year, l. 2331-2343) is one of them; 53 and -53
+    match nothing in a week-year with 52 weeks. The FREQ period stays the
+    calendar year, so a day of late December in week 1 of the next week-year
+    matches here. It is an input error for any other FREQ (l. 2338-2339) and
+    together with an ordinal BYDAY (l. 2315-2316, erratum 1913). An empty list
+    is like ``None``.
     """
     if freq not in _FREQS:
         raise ValueError(f"unsupported FREQ {freq!r}")  # RFC 5545 3.3.10, l. 2153
@@ -88,6 +98,22 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
         if not yeardays:
             yeardays = None
 
+    weeknos = None
+    if byweekno:
+        # BYWEEKNO MUST NOT be used when FREQ is not YEARLY (l. 2338-2339).
+        if freq != "YEARLY":
+            raise ValueError(f"BYWEEKNO is not valid for FREQ {freq!r}")
+        if any(isinstance(term, tuple) for term in byweekday or ()):
+            # BYDAY MUST NOT have a numeric value at YEARLY when BYWEEKNO is
+            # given (l. 2315-2316, erratum 1913).
+            raise ValueError("ordinal BYDAY is not allowed with BYWEEKNO")
+        weeknos = []
+        for value in byweekno:
+            if value == 0 or abs(value) > 53:
+                # weeknum: +/-1..53 (l. 2203-2205, 2332-2333).
+                raise ValueError(f"BYWEEKNO must be +/-1..53, got {value!r}")
+            weeknos.append(value)
+
     if bysetpos:
         for pos in bysetpos:
             if pos == 0 or abs(pos) > 366:
@@ -95,9 +121,9 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
                 # RFC 5545 3.3.10, l. 2211-2213, 2376.
                 raise ValueError(f"BYSETPOS must be +/-1..366, got {pos!r}")
         if not any((bymonth, bymonthday, byweekday, byhour, byminute,
-                    bysecond, yeardays)):
-            # RFC 5545 3.3.10, l. 2372-2373. BYYEARDAY counts as another
-            # BYxxx rule part.
+                    bysecond, yeardays, weeknos)):
+            # RFC 5545 3.3.10, l. 2372-2373. BYYEARDAY and BYWEEKNO count as
+            # another BYxxx rule part.
             raise ValueError("BYSETPOS needs another BYxxx rule part")
 
     plain_wd, nth_wd = _split_weekdays(byweekday)
@@ -135,7 +161,7 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
                 break
         if _is_active_day(freq, dtstart, interval, wkst, day):
             if _is_selected_day(freq, dtstart, day, months, bymonthday,
-                                yeardays, plain_wd, nth_wd):
+                                yeardays, plain_wd, nth_wd, weeknos, wkst):
                 for hour in hours:
                     for minute in minutes:
                         for second in seconds:
@@ -162,6 +188,25 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
         # COUNT is evaluated after the BYxxx parts. RFC 5545 3.3.10, l. 2418-2420.
         occurrences = occurrences[:count]
     return occurrences
+
+
+def week_numbers(day: date, wkst: int) -> tuple[int, int]:
+    """(positive, negative) week number of the week containing ``day``.
+
+    The week starts on ``wkst`` (Monday = 0) and belongs to the week-year that
+    holds at least four of its days, i.e. the year of its fourth day; week 1
+    of a week-year is the week containing 4 January of that year (RFC 5545
+    3.3.10, l. 2331-2343, WKST l. 2349-2362). The negative number counts from
+    the last week of the same week-year, which has 52 or 53 weeks. For
+    ``wkst=0`` the positive number is ``date.isocalendar()[1]``.
+    """
+    week_start = _week_start(day, wkst)
+    week_year = (week_start + timedelta(days=3)).year
+    first = _week_start(date(week_year, 1, 4), wkst)
+    positive = (week_start - first).days // 7 + 1
+    next_first = _week_start(date(week_year + 1, 1, 4), wkst)
+    weeks = (next_first - first).days // 7
+    return positive, positive - weeks - 1
 
 
 def _period_start(freq, day, wkst):
@@ -228,13 +273,14 @@ def _week_start(day, wkst):
 
 
 def _is_selected_day(freq, dtstart, day, months, bymonthday, yeardays,
-                     plain_wd, nth_wd):
+                     plain_wd, nth_wd, weeknos, wkst):
     """True if the calendar ``day`` passes the BYxxx day rules of ``freq``.
 
     The Expand/Limit behaviour per frequency is the table of RFC 5545 3.3.10,
     l. 2431-2451 (with the corrected Note 1/Note 2, erratum 3747, l. 2453-2459).
     """
-    has_day_rule = bool(bymonthday or plain_wd or nth_wd or yeardays)
+    has_day_rule = bool(bymonthday or plain_wd or nth_wd or yeardays or
+                        weeknos)
 
     # BYMONTH is Limit except at YEARLY where it is Expand; when missing and no
     # day rule expands across months, the month comes from DTSTART.
@@ -287,22 +333,41 @@ def _is_selected_day(freq, dtstart, day, months, bymonthday, yeardays,
     # year. BYYEARDAY is a further day-of-year filter at YEARLY (l. 2324-2329);
     # together with BYMONTH/BYMONTHDAY/weekday it is the intersection, and as a
     # day rule it keeps the month from being pinned to DTSTART's month.
+    # BYWEEKNO is a further day filter in the same intersection (l. 2331-2343,
+    # order l. 2418); plain BYDAY only restricts these days (Note 2, l. 2456).
     scope = "month" if months else "year"
-    if bymonthday:
-        if not _monthday_matches(day, bymonthday):
-            return False
-        if plain_wd or nth_wd:
-            return (_weekday_matches(day, plain_wd, nth_wd, scope)
-                    and _yearday_matches(day, yeardays))
-        return _yearday_matches(day, yeardays)
-    if plain_wd or nth_wd:
-        return (_weekday_matches(day, plain_wd, nth_wd, scope)
-                and _yearday_matches(day, yeardays))
-    # No bymonthday/weekday day rule: BYYEARDAY, if present, is the day rule
-    # (l. 2324-2329); otherwise match DTSTART's day (l. 2388-2393).
-    if yeardays:
-        return _yearday_matches(day, yeardays)
-    return day.day == dtstart.day
+    if weeknos and not (bymonthday or plain_wd or nth_wd or yeardays):
+        # No BYDAY/BYMONTHDAY/BYYEARDAY: only DTSTART's weekday matches, while
+        # BYWEEKNO expands the days (l. 2388-2393).
+        plain_wd = {dtstart.weekday()}
+    if bymonthday and not _monthday_matches(day, bymonthday):
+        return False
+    if (plain_wd or nth_wd) and not _weekday_matches(day, plain_wd, nth_wd,
+                                                     scope):
+        return False
+    if not _yearday_matches(day, yeardays):
+        return False
+    if not _weekno_matches(day, weeknos, wkst):
+        return False
+    if not has_day_rule:
+        # Nothing expanded the days: the day of month comes from DTSTART
+        # (l. 2388-2393).
+        return day.day == dtstart.day
+    return True
+
+
+def _weekno_matches(day, weeknos, wkst):
+    """True if ``day``'s positive or negative week number is in ``weeknos``.
+
+    The number is that of the week containing ``day``, counted in the
+    week-year the week belongs to; 53 and -53 therefore match nothing in a
+    week-year with 52 weeks (RFC 5545 3.3.10, l. 2331-2343). Without BYWEEKNO
+    every day passes.
+    """
+    if not weeknos:
+        return True
+    positive, negative = week_numbers(day, wkst)
+    return positive in weeknos or negative in weeknos
 
 
 def _yearday_matches(day, yeardays):
