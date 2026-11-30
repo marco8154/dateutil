@@ -816,7 +816,7 @@ def test_yearly_byweekno_without_byday_uses_dtstart_weekday():
 
 def test_yearly_byweekno_with_bysetpos_in_calendar_year():
     # The set is the whole calendar year: in 2024 the days of week 1 are
-    # 1..6 January and 30..31 December, so -1 is 31 December.
+    # 1..7 January and 30..31 December, so -1 is 31 December.
     assert expand(
         "YEARLY", datetime(2024, 1, 1, 9), count=2,
         byweekno=[1], byweekday=[0, 1, 2, 3, 4, 5, 6], bysetpos=[-1],
@@ -837,6 +837,45 @@ def test_yearly_byweekno_negative_52_in_short_week_year():
         datetime(2024, 12, 30, 9),
         datetime(2026, 1, 5, 9),
         datetime(2027, 1, 4, 9),
+    ]
+
+
+def test_yearly_byweekno_negative_53_in_long_week_year():
+    # -53 is week 1 of a week-year with 53 weeks (2020, 2026); 2019-12-30 is
+    # ISO 2020-W01 and lies in calendar year 2019.
+    assert expand(
+        "YEARLY", datetime(2019, 1, 1, 9), count=2,
+        byweekno=[-53], byweekday=[0],
+    ) == [
+        datetime(2019, 12, 30, 9),
+        datetime(2025, 12, 29, 9),
+    ]
+
+
+def test_yearly_byweekno_intersection_with_bymonthday():
+    # Only a 1 January on Monday..Thursday is in week 1; with BYMONTHDAY the
+    # DTSTART weekday does not apply.
+    assert expand(
+        "YEARLY", datetime(2020, 1, 1, 9), count=4,
+        byweekno=[1], bymonthday=[1],
+    ) == [
+        datetime(2020, 1, 1, 9),
+        datetime(2024, 1, 1, 9),
+        datetime(2025, 1, 1, 9),
+        datetime(2026, 1, 1, 9),
+    ]
+
+
+def test_yearly_byweekno_interval_two():
+    # 2026 is active but has no Monday of week 1 in the calendar year
+    # (2026-W01 starts 2025-12-29); 2025 and 2027 are inactive.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=3, interval=2,
+        byweekno=[1], byweekday=[0],
+    ) == [
+        datetime(2024, 1, 1, 9),
+        datetime(2024, 12, 30, 9),
+        datetime(2028, 1, 3, 9),
     ]
 
 
