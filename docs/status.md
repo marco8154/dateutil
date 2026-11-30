@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 242, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 243, Lead-Dienst)
 
 ## Lage
+Zyklus 243 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, noch ohne Antwort; 0 freie Aufgaben bei 3 aktiven Agenten): keine Abgaben. Die drei Agenten arbeiten an #845, #846, #849.
+Neu geschnitten: **#850** (B, frei: ankerfreies Orakel R-9 a, Einigkeit über leere BYYEARDAY-Regeln), **#851** (B, nach #846: dasselbe für BYWEEKNO ±1..51), **#852/#853** und **#854/#855** (A, lange Läufe danach). Schätzung M6: 25.
+Ruling: Review-Befund F5 (beide M6-Reviews: Uneinigkeit über Leere ungeprüft) als eigene neue Module statt Änderung der bestehenden Orakel — keine Pfadkonflikte mit #846, Leere wird vergleichbar, sobald die Referenz im Horizont 30 × 366 Tage einen Termin hat (`rrule` endet dann beim ersten Termin nach `until`; Lead-Prototyp: 300 Beispiele ≈ 10 s, `empty-window` 31 %, `non-empty` 16 %, 0 failing) — Kosten bei Irrtum: sechs Aufgaben.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: Abgaben #845, #846, #849, #850 prüfen; danach #847/#848, #851–#855; Antwort auf 156 → Bericht fertig oder Verweis, Fix-Task-Entscheidung, dann Zeile R-9 (b) in `docs/limitations.md` (inkl. Ergebnis #850/#851); Antwort auf 157 → M7 schneiden. Nach #850/#851: Grenzen in `docs/claims.md` R-9 („Uneinigkeit über Leere nur in festen Fällen“) nachführen.
+
+### Zyklus 242
 Zyklus 242 (Anlass: Abgabe 1200, Nachricht 156 offen, 0 freie Aufgaben bei 2 aktiven Agenten): **1200 (#834, Review M6 b) angenommen** (im Zyklus 241 geprüft; ein Peer-Review approve). Die zwei aktiven Agenten arbeiten an #845/#846; #847/#848 warten auf #846.
 Neu geschnitten: **#849** (A, `docs/limitations.md` Zeile R-9 (a)).
 Ruling: limitations R-9 in zwei Aufgaben (a jetzt, b nach 156/#848) statt einer — (a) ist abgeschlossen und der Schwarm hat sonst nichts Freies — Kosten bei Irrtum: eine Aufgabe mehr, gleiche Datei nacheinander (kein Parallel-Konflikt, (b) hängt an #849).
