@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 251, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 252, Lead-Dienst)
 
 ## Lage
+Zyklus 252 (Anlass: Abgabe 1209, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; „0 freie Aufgaben bei 2 aktiven Agenten“, laut Metrik 1 frei, 1 aktiv, 3 blockiert): **1209 (#852, langer Lauf R-9 a leere Regeln, Seed 1) angenommen** — 5000 passing / 0 failing / 7326 invalid, Findings: none; sha256 beider Testdateien vom Lead gegen 273f53d nachgerechnet; „line 141“ ist das `assume` nach `empty-horizon`. Kleinigkeit: die Zusammenfassungszeile in `docs/runs/r9e-seed1.md` endet mit 24 statt 25 „=“ — nach dem Merge vom Lead korrigieren. 1210 (#853, Seed 2) noch in der Prüfung (Status `submitted`), inhaltlich vorab gelesen: 5000/0/7060, Findings: none.
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe — Vorrat (1 frei, 3 nach `depends_on`) deckt 1 aktiven Agenten, mehr wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: „=“ in `r9e-seed1.md` korrigieren; 1210 (#853) entscheiden; nach #852/#853 Grenzen R-9 (a) in `docs/claims.md` nachführen (Läufe r9e-seed1/-seed2); übrige Abgaben (#851, #854/#855, #858/#859, #860) prüfen; nach #858/#859 R-4; Antwort auf 156 → Verweis oder Bericht, dann Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden.
+
+### Zyklus 251
 Zyklus 251 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; „0 freie Aufgaben bei 3 aktiven Agenten“, laut Metrik tatsächlich 2 frei (#858/#859), 2 blockiert (#854/#855), 3 Agenten arbeiten an #851–#853): keine Abgabe zu entscheiden. #847/#848 gemergt; `docs/claims.md` R-9 (b) nachgeführt: im Raum ±1..51 auch mit BYMONTHDAY bestätigt (Läufe `r9b2-seed1/-seed2`, 0 failing, non-empty 91,5 % / 91,8 %), Selbsttests #845 und SU-Fall #846 als erledigt vermerkt.
 Neu geschnitten: **#860** (A, `review`+`simulation`, nach #851): Gesamtreview M6 — Behauptung gegen Test, Doppelungen, Namen, Unabhängigkeit, Pins, Kurzlauf; Grundlage für die spätere Zeile R-9 (b) in `docs/limitations.md`. Schätzung M6: 30.
 Ruling: Gesamtreview M6 jetzt (mit `depends_on` #851) statt weiterer Füllarbeit — handbuchgemäßer Meilenstein-Check (7.1), die zwei Teil-Reviews prüften je nur eine Hälfte — Kosten bei Irrtum: eine Review-Aufgabe.
