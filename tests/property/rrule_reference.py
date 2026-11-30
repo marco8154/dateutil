@@ -30,7 +30,7 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
            count: int | None = None, until: datetime | None = None,
            wkst: int = 0, bymonth=None, bymonthday=None, byweekday=None,
            byhour=None, byminute=None, bysecond=None,
-           bysetpos=None) -> list[datetime]:
+           bysetpos=None, byyearday=None) -> list[datetime]:
     """Return the occurrences of one simple recurrence rule, ascending.
 
     ``freq`` is ``"YEARLY"``, ``"MONTHLY"``, ``"WEEKLY"`` or ``"DAILY"``.
@@ -38,6 +38,11 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
     are an ``int`` weekday or a ``(weekday, n)`` ordinal pair (``n`` in
     +/-1..53). Invalid dates such as February 30 never occur because only real
     calendar days are counted (RFC 5545 3.3.10, l. 2382).
+
+    ``byyearday`` is ``None`` or a list of ``int`` in 1..366 / -366..-1; at
+    YEARLY it is a further day-of-year filter (1 Jan = 1; negatives count from
+    the end of the year, l. 2325-2327). It is an input error for any other
+    FREQ (l. 2328-2329). An empty list is like ``None``.
 
     ``bysetpos`` is ``None`` or a list of ``int`` in 1..366 / -366..-1. It
     selects from the sorted candidates of one FREQ period (year, month, week
@@ -66,6 +71,23 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
             # The ordinal is +/-(1..53). RFC 5545 3.3.10, l. 2178 (ordwk).
             raise ValueError(f"BYDAY ordinal must be +/-1..53, got {n!r}")
 
+    yeardays = None
+    if byyearday:
+        # BYYEARDAY is valid only for FREQ=YEARLY (l. 2328-2329).
+        if freq != "YEARLY":
+            raise ValueError(
+                f"BYYEARDAY is not valid for FREQ {freq!r}")  # l. 2328-2329
+        yeardays = []
+        for value in byyearday:
+            if value == 0 or abs(value) > 366:
+                # yeardaynum: +/-1..366 (l. 2197-2200, 2325).
+                raise ValueError(
+                    f"BYYEARDAY must be +/-1..366, got {value!r}")
+            yeardays.append(value)
+        # An empty list is like None.
+        if not yeardays:
+            yeardays = None
+
     if bysetpos:
         for pos in bysetpos:
             if pos == 0 or abs(pos) > 366:
@@ -73,8 +95,9 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
                 # RFC 5545 3.3.10, l. 2211-2213, 2376.
                 raise ValueError(f"BYSETPOS must be +/-1..366, got {pos!r}")
         if not any((bymonth, bymonthday, byweekday, byhour, byminute,
-                    bysecond)):
-            # RFC 5545 3.3.10, l. 2372-2373.
+                    bysecond, yeardays)):
+            # RFC 5545 3.3.10, l. 2372-2373. BYYEARDAY counts as another
+            # BYxxx rule part.
             raise ValueError("BYSETPOS needs another BYxxx rule part")
 
     plain_wd, nth_wd = _split_weekdays(byweekday)
@@ -112,7 +135,7 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
                 break
         if _is_active_day(freq, dtstart, interval, wkst, day):
             if _is_selected_day(freq, dtstart, day, months, bymonthday,
-                                plain_wd, nth_wd):
+                                yeardays, plain_wd, nth_wd):
                 for hour in hours:
                     for minute in minutes:
                         for second in seconds:
@@ -204,13 +227,14 @@ def _week_start(day, wkst):
     return day - timedelta(days=(day.weekday() - wkst) % 7)
 
 
-def _is_selected_day(freq, dtstart, day, months, bymonthday, plain_wd, nth_wd):
+def _is_selected_day(freq, dtstart, day, months, bymonthday, yeardays,
+                     plain_wd, nth_wd):
     """True if the calendar ``day`` passes the BYxxx day rules of ``freq``.
 
     The Expand/Limit behaviour per frequency is the table of RFC 5545 3.3.10,
     l. 2431-2451 (with the corrected Note 1/Note 2, erratum 3747, l. 2453-2459).
     """
-    has_day_rule = bool(bymonthday or plain_wd or nth_wd)
+    has_day_rule = bool(bymonthday or plain_wd or nth_wd or yeardays)
 
     # BYMONTH is Limit except at YEARLY where it is Expand; when missing and no
     # day rule expands across months, the month comes from DTSTART.
@@ -260,19 +284,44 @@ def _is_selected_day(freq, dtstart, day, months, bymonthday, plain_wd, nth_wd):
 
     # YEARLY (l. 2442 Note 2, errata 3779/1913 in docs/sources/rfc5545-errata.md):
     # ordinal is within the month when BYMONTH is present, otherwise within the
-    # year.
+    # year. BYYEARDAY is a further day-of-year filter at YEARLY (l. 2324-2329);
+    # together with BYMONTH/BYMONTHDAY/weekday it is the intersection, and as a
+    # day rule it keeps the month from being pinned to DTSTART's month.
     scope = "month" if months else "year"
     if bymonthday:
         if not _monthday_matches(day, bymonthday):
             return False
         if plain_wd or nth_wd:
-            return _weekday_matches(day, plain_wd, nth_wd, scope)
-        return True
+            return (_weekday_matches(day, plain_wd, nth_wd, scope)
+                    and _yearday_matches(day, yeardays))
+        return _yearday_matches(day, yeardays)
     if plain_wd or nth_wd:
-        return _weekday_matches(day, plain_wd, nth_wd, scope)
-    # No day rule: DTSTART's month already checked above, so match its day.
-    # RFC 5545 3.3.10, l. 2388-2393.
+        return (_weekday_matches(day, plain_wd, nth_wd, scope)
+                and _yearday_matches(day, yeardays))
+    # No bymonthday/weekday day rule: BYYEARDAY, if present, is the day rule
+    # (l. 2324-2329); otherwise match DTSTART's day (l. 2388-2393).
+    if yeardays:
+        return _yearday_matches(day, yeardays)
     return day.day == dtstart.day
+
+
+def _yearday_matches(day, yeardays):
+    """True if ``day``'s number in its year is one of ``yeardays``.
+
+    1 Jan = 1; negative values count from the end of the year (-1 = 31 Dec,
+    l. 2325-2327). 366/-366 exist only in leap years and match nothing in a
+    non-leap year (l. 2324-2327).
+    """
+    doy = day.timetuple().tm_yday
+    length = date(day.year + 1, 1, 1).toordinal() - date(day.year, 1, 1).toordinal()
+    if not yeardays:
+        # No BYYEARDAY filter: every day passes.
+        return True
+    for value in yeardays:
+        target = value if value > 0 else length + value + 1
+        if doy == target:
+            return True
+    return False
 
 
 def _monthday_matches(day, bymonthday):

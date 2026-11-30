@@ -536,3 +536,165 @@ def test_bysetpos_out_of_range_raises(pos):
 def test_bysetpos_without_other_byxxx_raises():
     with pytest.raises(ValueError, match="BYSETPOS"):
         expand("MONTHLY", datetime(2025, 1, 1), bysetpos=[1], count=1)
+
+
+def test_yearly_byyearday_rfc_line_7148():
+    # RFC l. 7148: interval=3, BYYEARDAY=1,100,200 from 1997-01-01.
+    assert expand(
+        "YEARLY", datetime(1997, 1, 1, 9), interval=3, count=10,
+        byyearday=[1, 100, 200],
+    ) == [
+        datetime(1997, 1, 1, 9),
+        datetime(1997, 4, 10, 9),
+        datetime(1997, 7, 19, 9),
+        datetime(2000, 1, 1, 9),
+        datetime(2000, 4, 9, 9),
+        datetime(2000, 7, 18, 9),
+        datetime(2003, 1, 1, 9),
+        datetime(2003, 4, 10, 9),
+        datetime(2003, 7, 19, 9),
+        datetime(2006, 1, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_negative_last_day_of_year():
+    # -1 = 31 Dec (l. 2325-2327).
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=3, byyearday=[-1],
+    ) == [
+        datetime(2024, 12, 31, 9),
+        datetime(2025, 12, 31, 9),
+        datetime(2026, 12, 31, 9),
+    ]
+
+
+def test_yearly_byyearday_negative_306_is_first_march():
+    # -306: day 60 in a non-leap year, day 61 in a leap year -> 1 Mar.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=3, byyearday=[-306],
+    ) == [
+        datetime(2023, 3, 1, 9),
+        datetime(2024, 3, 1, 9),
+        datetime(2025, 3, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_366_only_leap_years():
+    # 366 exists only in leap years -> Dec 31 of 2024 and 2028.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=2, byyearday=[366],
+    ) == [
+        datetime(2024, 12, 31, 9),
+        datetime(2028, 12, 31, 9),
+    ]
+
+
+def test_yearly_byyearday_negative_366_only_leap_years():
+    # -366 = 1 Jan of a leap year.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=2, byyearday=[-366],
+    ) == [
+        datetime(2024, 1, 1, 9),
+        datetime(2028, 1, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_60_march_one_or_feb_twenty_nine():
+    # Day 60: 1 Mar in a non-leap year, 29 Feb in a leap year.
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=2, byyearday=[60],
+    ) == [
+        datetime(2023, 3, 1, 9),
+        datetime(2024, 2, 29, 9),
+    ]
+
+
+def test_yearly_byyearday_intersection_with_bymonth():
+    # BYMONTH=4 restricts to April; day 100 falls in April.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=2,
+        bymonth=[4], byyearday=[1, 100],
+    ) == [
+        datetime(2024, 4, 9, 9),
+        datetime(2025, 4, 10, 9),
+    ]
+
+
+def test_yearly_byyearday_byweekday_is_limit():
+    # BYDAY plain weekdays further restrict the BYYEARDAY days (Note 2, l. 2456).
+    assert expand(
+        "YEARLY", datetime(2024, 1, 1, 9), count=4,
+        byyearday=[1, 100], byweekday=[0, 1, 2],
+    ) == [
+        datetime(2024, 1, 1, 9),
+        datetime(2024, 4, 9, 9),
+        datetime(2025, 1, 1, 9),
+        datetime(2029, 1, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_intersection_with_bymonthday():
+    # BYMONTHDAY=1 and BYYEARDAY=32,60: day 1 of a month that is day 32/60 of
+    # the year (l. 2324-2329).
+    assert expand(
+        "YEARLY", datetime(2023, 1, 1, 9), count=3,
+        byyearday=[32, 60], bymonthday=[1],
+    ) == [
+        datetime(2023, 2, 1, 9),
+        datetime(2023, 3, 1, 9),
+        datetime(2024, 2, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_with_byhour_expands_times():
+    assert expand(
+        "YEARLY", datetime(2025, 1, 1, 9), count=3,
+        byyearday=[1], byhour=[9, 18],
+    ) == [
+        datetime(2025, 1, 1, 9),
+        datetime(2025, 1, 1, 18),
+        datetime(2026, 1, 1, 9),
+    ]
+
+
+def test_yearly_byyearday_with_bysetpos():
+    # BYSETPOS with only BYYEARDAY is valid (l. 2372-2373).
+    assert expand(
+        "YEARLY", datetime(2025, 1, 1, 9), count=2,
+        byyearday=[1, 100, 200], bysetpos=[-1],
+    ) == [
+        datetime(2025, 7, 19, 9),
+        datetime(2026, 7, 19, 9),
+    ]
+
+
+def test_yearly_byyearday_until_without_match():
+    # 366 has no match in 2021/2022 (not leap), so UNTIL yields nothing.
+    assert expand(
+        "YEARLY", datetime(2021, 1, 1, 9),
+        until=datetime(2022, 12, 31, 9), byyearday=[366],
+    ) == []
+
+
+@pytest.mark.parametrize("value", [0, 367, -367])
+def test_yearly_byyearday_out_of_range_raises(value):
+    with pytest.raises(ValueError, match="BYYEARDAY"):
+        expand("YEARLY", datetime(2023, 1, 1, 9), count=1,
+               byyearday=[value])
+
+
+@pytest.mark.parametrize("freq", ["MONTHLY", "WEEKLY", "DAILY"])
+def test_yearly_byyearday_invalid_for_non_yearly(freq):
+    with pytest.raises(ValueError, match="BYYEARDAY"):
+        expand(freq, datetime(2023, 1, 1, 9), count=1, byyearday=[1])
+
+
+def test_yearly_empty_bymonthday_is_no_rule():
+    # An empty BYMONTHDAY list is like None: the day stays DTSTART's day.
+    assert expand(
+        "YEARLY", datetime(2024, 1, 5, 9), bymonthday=[], count=3,
+    ) == [
+        datetime(2024, 1, 5, 9),
+        datetime(2025, 1, 5, 9),
+        datetime(2026, 1, 5, 9),
+    ]
