@@ -1,4 +1,4 @@
-# `rrule` with BYWEEKNO 52 or 53 near a week-year boundary
+# `rrule` with BYWEEKNO ±52 or ±53 near a week-year boundary
 
 **Status:** not submitted: duplicate search pending (lead).
 
@@ -33,21 +33,23 @@ print(list(rrule(YEARLY, dtstart=datetime(1892, 1, 1, 9),
 # 1892-01-02, 1897-01-02, 1898-01-01
 ```
 
-**Expected (RFC 5545 3.3.10):** BYWEEKNO holds "ordinals specifying weeks of
-the year. Valid values are 1 to 53 or -53 to -1", and this "corresponds to
-weeks according to week numbering as defined in [ISO.8601.2004]", where week 1
-of a year is the first week with at least four days in that year
-(l. 2331-2338). Each week belongs to exactly one week-year, and the FREQ
-period stays the calendar year, so the days at the ends of a calendar year are
-candidates of that year with the number of the week-year their week belongs
-to: 2024-12-30 is week 1, counted from the end of the 52-week 2025 also week
--52; 1910-01-01 is week 52 of 1909; 1898-01-01 is week 52 of 1897, a year with
-52 weeks, in which week 53 matches nothing (note l. 2342-2344). A expects
+**Expected:** RFC 5545 3.3.10 says BYWEEKNO holds "ordinals specifying weeks
+of the year. Valid values are 1 to 53 or -53 to -1", and that this
+"corresponds to weeks according to week numbering as defined in
+[ISO.8601.2004]", where week number one of the calendar year is the first week
+with at least four days in that calendar year (l. 2331-2338). The RFC does not
+say which week-year numbers a day at the ends of a calendar year. Reading
+BYWEEKNO by each day's own ISO week-year (as `date.isocalendar` does), with the
+FREQ period still the calendar year, the days at the ends of a calendar year
+are candidates of that year with the number of the week-year their week
+belongs to: 2024-12-30 is week 1, counted from the end of the 52-week 2025 also
+week -52; 1910-01-01 is week 52 of 1909; 1898-01-01 is week 52 of 1897, a year
+with 52 weeks, in which week 53 matches nothing (note l. 2342-2344). A expects
 2024-01-01, 2024-12-30, 2026-01-05, 2027-01-04, B also 1910-01-01 and C not
 1898-01-01. The independent reference `tests/property/rrule_reference.py`
 (`week_numbers`) returns exactly this.
 
-**Actual:** `_iteryearlybase.rebuild` (`rrule.py:1162-1230`) builds the week
+**Actual:** `_iterinfo.rebuild` (`rrule.py:1162-1230`) builds the week
 mask from the calendar year. Negative values are resolved with `numweeks`, the
 number of weeks of the calendar year itself (`rrule.py:1179-1183`), and the
 days at the end of the year that belong to week 1 of the next week-year are
@@ -60,8 +62,7 @@ in the previous one; the result is 53 instead of 52 for the years of cases B
 and C, so `BYWEEKNO=52` misses the day and `BYWEEKNO=53` marks a day that is
 in week 52.
 
-**Versions:** dateutil 4.0.0 (development, base commit
-`b62bc18abf239505be27fcd874855bf089432483`), Python 3.13.
+**Versions:** reproduced on upstream `master` at `261e291`, Python 3.13.
 
 Test:
 `tests/property/test_rrule_reference_weekno_prop.py::test_rrule_weekno_week_year_boundary`

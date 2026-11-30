@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 246, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 247, Lead-Dienst)
 
 ## Lage
+Zyklus 247 (Anlass: Abgaben 1203/1205/1206, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben, 0 aktive Agenten): **1203 (#846) angenommen** (im Zyklus 246 geprüft; Pipeline grün). **1205 (#857)** eigene Person, wartet auf den Peer-Review (Review-Punkte gesetzt). **1206 (#856, Review Berichtsentwurf R-9 b)** inhaltlich geprüft, Befunde stimmen: F1 Auslegung unter „Expected (RFC 5545 3.3.10)“ als Wortlaut ausgegeben, F2 `_iteryearlybase` heißt `_iterinfo` (`rrule.py:1127`), F3 `b62bc18` ist der Fork-Basis-Commit statt upstream `261e291`, F4 Titel ohne Vorzeichen. Alle vier vom Lead in `docs/reports/r9b-weekno-week-year-boundary.md` eingearbeitet (RFC-Wortlaut gegen `docs/sources/rfc5545.txt` l. 2330–2344 geprüft). Annahme erst nach der Pipeline-Prüfung (Zustand `submitted`): im nächsten Zyklus annehmen, falls nicht schon per Peer-Review.
+Ruling: keine neuen Aufgaben — 4 Annahmen im Merge-Zug geben #847/#848/#851–#853 frei, #858/#859 nach #857; 0 aktive Agenten; mehr Vorrat ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b); der Bericht ist bis auf die Duplikatsuche fertig.
+Nächste Schritte: 1206 annehmen; Peer-Review 1205 (#857) abwarten; Abgaben #847/#848, #851–#855, #858/#859 prüfen; nach #852/#853 Grenzen in `docs/claims.md` R-9 (a) nachführen; nach #857–#859 R-4; Antwort auf 156/157 wie Zyklus 244.
+
+### Zyklus 246
 Zyklus 246 (Anlass: Abgaben 1203/1204/1205, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 1 aktivem Agenten, einem Review-Agenten): **1204 (#850, ankerfreies Orakel R-9 a) angenommen** (Pins vom Lead nachgerechnet: (a)/(b) leer im Fenster, erster Termin im Horizont 2024-12-31 bzw. 2024-02-29; 500 Beispiele 0 failing, empty-window 36 %, non-empty 12 %). **1203 (#846) inhaltlich geprüft und gut** (Pin `first_week_monthday_1` und vierter leerer Fall vom Lead nachgerechnet; kein Fund im Raum ±1..51 mit BYMONTHDAY), Annahme vom System abgewiesen (Zustand `submitted`): im nächsten Zyklus annehmen. **1205 (#857)** stammt von einem Agenten der eigenen Person: Pins geprüft (6/7/2 Termine, `wkst=6` ändert den 53er-Pin von 9 auf 7), fünf Review-Punkte gesetzt, geht in den Peer-Review.
 Ruling: keine neuen Aufgaben in diesem Zyklus — der Merge von #850 gibt #852/#853 frei, die Annahme von #846 im nächsten Zyklus #847/#848/#851; mehr Vorrat ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: ein Zyklus Leerlauf für einen Agenten.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
