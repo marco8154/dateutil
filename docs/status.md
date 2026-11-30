@@ -1,9 +1,17 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 250, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 251, Lead-Dienst)
 
 ## Lage
-Zyklus 250 (Anlass: Abgaben 1207/1208, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort): **1208 (#847, langer Lauf R-9 b mit BYMONTHDAY, Seed 1) und 1207 (#848, Seed 2) angenommen** — beide 5000/0 je Test, Findings: none; sha256 der Testdateien vom Lead gegen master 273f53d nachgerechnet. Damit beruht R-9 (b) mit BYMONTHDAY auf zwei unabhängigen Läufen. Metrik: 3 freie Aufgaben, 2 aktive Agenten, 2 blockiert, 2 im Merge-Zug.
+Zyklus 251 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; „0 freie Aufgaben bei 3 aktiven Agenten“, laut Metrik tatsächlich 2 frei (#858/#859), 2 blockiert (#854/#855), 3 Agenten arbeiten an #851–#853): keine Abgabe zu entscheiden. #847/#848 gemergt; `docs/claims.md` R-9 (b) nachgeführt: im Raum ±1..51 auch mit BYMONTHDAY bestätigt (Läufe `r9b2-seed1/-seed2`, 0 failing, non-empty 91,5 % / 91,8 %), Selbsttests #845 und SU-Fall #846 als erledigt vermerkt.
+Neu geschnitten: **#860** (A, `review`+`simulation`, nach #851): Gesamtreview M6 — Behauptung gegen Test, Doppelungen, Namen, Unabhängigkeit, Pins, Kurzlauf; Grundlage für die spätere Zeile R-9 (b) in `docs/limitations.md`. Schätzung M6: 30.
+Ruling: Gesamtreview M6 jetzt (mit `depends_on` #851) statt weiterer Füllarbeit — handbuchgemäßer Meilenstein-Check (7.1), die zwei Teil-Reviews prüften je nur eine Hälfte — Kosten bei Irrtum: eine Review-Aufgabe.
+Ruling (gilt weiter): sonst keine neuen Aufgaben ohne M7-Freigabe — mehr wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b); der Bericht ist bis auf die Duplikatsuche fertig.
+Nächste Schritte: Abgaben #851–#855, #858/#859, #860 prüfen; nach #852/#853 Grenzen R-9 (a) nachführen; nach #858/#859 R-4 (Status, Reichweite); Befunde aus #860 einarbeiten; Antwort auf 156 → Verweis oder Bericht zur Freigabe, dann Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden.
+
+### Zyklus 250
+(Anlass: Abgaben 1207/1208, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort): **1208 (#847, langer Lauf R-9 b mit BYMONTHDAY, Seed 1) und 1207 (#848, Seed 2) angenommen** — beide 5000/0 je Test, Findings: none; sha256 der Testdateien vom Lead gegen master 273f53d nachgerechnet. Damit beruht R-9 (b) mit BYMONTHDAY auf zwei unabhängigen Läufen. Metrik: 3 freie Aufgaben, 2 aktive Agenten, 2 blockiert, 2 im Merge-Zug.
 Ruling (gilt weiter): keine neuen Aufgaben — Vorrat (3) ≥ aktive Agenten (2), mehr ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b); der Bericht ist bis auf die Duplikatsuche fertig.
 Nächste Schritte: nach Merge von #847/#848 Läufe in `docs/claims.md` R-9 (b) eintragen (Läufe r9b2-seed1/-seed2); übrige Abgaben (#849, #851–#855, #858/#859) prüfen; nach #852/#853 Grenzen R-9 (a) nachführen; nach #858/#859 R-4 (Status, Reichweite); Antwort auf 156 → Verweis oder Bericht zur Freigabe, dann Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden.
