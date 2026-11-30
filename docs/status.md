@@ -1,8 +1,18 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 238, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 239, Lead-Dienst)
 
 ## Lage
+Zyklus 239 (Anlass: 5 Abgaben, 0 freie Aufgaben bei 0 aktiven Agenten): **alle fünf angenommen**, im Merge-Zug: 1184 (#830, RFC L7179 grün, vom Lead nachgestellt 38 passed / 4 skipped), 1185/1186 (#819/#820, lange Läufe R-9 a, je 5 000, 0 failing; Seed 1 vom Lead reproduziert, Statistik identisch; die Peer-Review-Einwände zu 1185 trafen nicht zu: Hypothesis zeigt kein `empty`-Event, die 0,03 % gehören zum COUNT-Test), 1187 (#831, Orakel R-9 b), 1188 (#821, Review M6 a).
+**Fund R-9 (b)** (aus #831, vom Lead gegen `date.isocalendar` geprüft und auf upstream master `261e291` nachgestellt): `rrule` mit `byweekno` ±52/±53 zählt Tage am Jahresanfang/-ende nach dem Kalenderjahr statt nach ihrem Wochenjahr (`rrule.py:1195`, `:1225`; drei Fälle, mehr als der erwartete Pin `[-52]`). Strict-xfail und Berichtsentwurf `docs/reports/r9b-weekno-week-year-boundary.md`; Generator zieht nur ±1..51. Duplikatsuche bei der Visionärin / dem Visionär angefragt (Nachricht 156; `gh` fehlt, WebFetch auf github.com gesperrt, `git clone` von upstream geht).
+`docs/claims.md` R-9 nachgeführt: (a) bestätigt im getesteten Raum mit den Grenzen aus Review F2/F4/F5; (b) Fund, Rest offen.
+Ruling: aus Review M6 (a) F3 (Selbsttest −366 im Nichtschaltjahr in `test_rrule_reference.py`) keine Aufgabe — `test_rrule_empty_yearday_cases` (yearday--366) prüft `expand(...) == []` schon — Kosten bei Irrtum: ein Selbsttest weniger in der Referenz-Datei.
+Ruling: kein Fix-Task R-9 (b) vor der Antwort auf 156 — wie R-7/R-8, sonst doppelte Arbeit, falls upstream schon ein PR existiert — Kosten bei Irrtum: ein paar Zyklen Verzögerung.
+Kein neuer Schnitt: #832/#833 (lange Läufe b) und #834 (Review b) werden mit dem Merge von #830/#831 frei; 0 aktive Agenten.
+Offene Freigabe: keine. Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: nach dem Merge von #831 den PINS-Schlüssel `last_week_thursday` → `last_week_friday` korrigieren (byweekday=[4], eigener Commit, Stufe D); Abgaben #832–#834 prüfen; Antwort auf 156 → Bericht fertig oder Verweis; danach Status R-9 (b) setzen und die limitations-Aufgabe (R-9 a+b, inkl. Lesart-Unterschied „ohne BYDAY alle 7 Tage“ und Grenzen F4/F5) schneiden.
+
+### Zyklus 238
 Zyklus 238 (Anlass: Abgabe 1181, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1181 (#829, Referenz BYWEEKNO) angenommen**, Pipeline grün; im Merge-Zug mit #816/#818 (3 warten auf Merge). Danach werden #830 (nach #817), #831 und #834 frei; #819/#820 nach #818, #821 nach #817.
 Kein neuer Schnitt: alle 8 offenen Aufgaben (#819–#821, #830–#834) warten nur auf Merges; die limitations-Aufgabe folgt erst, wenn der Lead den R-9-Status gesetzt hat.
 Offene Freigabe: keine.
