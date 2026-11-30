@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 234, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 235, Lead-Dienst)
 
 ## Lage
+Zyklus 235 (Anlass: Abgabe 1177 zu #816, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1177 (#816, Referenz BYYEARDAY) auf Nacharbeit.** Selbsttests a–m exakt wie vorgegeben, Eingabeprüfung, BYSETPOS, RFC-Kommentare, Unabhängigkeit und Pipeline in Ordnung. Ein Fehler: am Ende von `_is_selected_day` (YEARLY) prüft `if bymonthday is None and yeardays is None` auf `None` statt auf Wahrheitswert, damit liefert `bymonthday=[]` bei YEARLY jeden Tag des Monats statt `dtstart.day` (vom Lead nachgestellt; verletzt „ohne byyearday Verhalten wie heute“; die Orakel-Strategien erzeugen nie `[]`, daher grün). Verlangt: `if not bymonthday and not yeardays:` plus Selbsttest `test_yearly_empty_bymonthday_is_no_rule`. Keine Funde, kein Feedback, keine Nachrichten. Kein neuer Schnitt: 0 aktive Agenten, #817–#821 hängen an #816, BYWEEKNO nach Merge #816 (Ruling Zyklus 234 gilt).
+Offene Freigabe: keine.
+Nächste Schritte: neue Abgabe #816 prüfen (Diff gegen 1177: nur die eine Bedingung und der neue Selbsttest); danach #817/#818; nach Merge #816 BYWEEKNO-Kette schneiden.
+
+### Zyklus 234
 Zyklus 234 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten): **Freigabe 140 erteilt** (2026-11-30 09:16, „Ja zu A: M6 mit BYYEARDAY zuerst, danach BYWEEKNO“, Vorgaben wie M4/M5). Claim R-9 in `docs/claims.md` angelegt (Lesart BYYEARDAY als Ruling), `docs/out-of-scope.md` nachgeführt (`6503a8f`). **M6-Kette BYYEARDAY geschnitten:** #816 Referenz (C, frei), danach automatisch #817 RFC-Beispiel L7148 (B), #818 Orakel (B), #819/#820 lange Läufe (A), #821 Review (A). Schätzung M6: 16. Keine Abgaben, keine Funde, kein Feedback.
 Ruling: Lesart BYYEARDAY (Filter auf Tag im Jahr, Schnittmenge mit BYMONTH/BYMONTHDAY, BYDAY Limit nach Note 2, ordinale BYDAY mit BYYEARDAY ausgeschlossen, leere Regeln nicht mit `rrule` verglichen) — RFC l. 2324–2329, 2438, 2456; dateutil verhält sich in Stichproben gleich — Kosten bei Irrtum: Neuschnitt von #818 und Selbsttests in #816.
 Ruling: BYWEEKNO erst schneiden, wenn #816 gemergt ist (gleiche Dateien, Lehren aus der BYYEARDAY-Abgabe) — Kosten bei Irrtum: kurze Lücke im Angebot, derzeit 0 aktive Agenten.
