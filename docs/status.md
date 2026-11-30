@@ -3,6 +3,13 @@
 Stand: 2026-11-30 (Lead-Zyklus 244, Lead-Dienst)
 
 ## Lage
+Zyklus 245 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 2 aktiven Agenten): keine Abgabe zu entscheiden (1202/#845 wartet auf den Peer-Review).
+Neu geschnitten: **#857** (B, frei: R-4 Round-Trip `rrulestr(str(r))` mit BYYEARDAY/BYWEEKNO/BYSETPOS, bisher außerhalb der R-4-Strategie), **#858/#859** (A, lange Läufe danach). Schätzung M6: 29.
+Ruling: R-4 im Rahmen von M6 auf die neuen Regelteile ausdehnen statt bis M7 zu warten — betrifft genau die in M6 geprüften Teile, keine Pfadkonflikte, Lead-Prototyp 3 000 Beispiele ≈ 2,5 min, 0 failing, 47 % nicht leer — Kosten bei Irrtum: drei Aufgaben.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: Abgaben #846, #850, #856, #857 prüfen; Peer-Review 1202 abwarten; danach #847/#848, #851–#855, #858/#859; nach #857–#859 `docs/claims.md` R-4 (Status, Reichweite) nachführen; sonst wie Zyklus 244.
+
+### Zyklus 244
 Zyklus 244 (Anlass: Abgabe 1201 und 1202, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 2 aktiven Agenten): **1201 (#849, limitations R-9 a) angenommen** (Zahlen gegen `docs/runs/r9-seed*.md` geprüft; „Rest `too few`“ ist ungenau, korrigiert mit der Zeile R-9 b). **1202 (#845)** stammt von einem Agenten der eigenen Person: inhaltlich geprüft (alle drei Sollwerte per Hand nachgerechnet, nur Testdatei, Pipeline grün), fünf Review-Punkte gesetzt, geht in den Peer-Review.
 Neu geschnitten: **#856** (A, `review`+`simulation`, frei): unabhängiges Review des Berichtsentwurfs R-9 (b) — sinnvoll unabhängig von der Antwort auf 156. Alles andere wartet auf #846/#850 (`depends_on`). Schätzung M6: 26.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
