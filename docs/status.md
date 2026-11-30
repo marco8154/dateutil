@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 239, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 240, Lead-Dienst)
 
 ## Lage
+Zyklus 240 (Anlass: 1 offene Nachricht, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben; die offene Nachricht ist die eigene Frage 156 an die Visionärin / den Visionär (Duplikatsuche R-9 b), noch ohne Antwort. 5 Annahmen aus Zyklus 239 (#819–#821, #830, #831) warten im Merge-Zug; #832–#834 bleiben bis zum Merge von #830/#831 blockiert (Engpass laut Metrik „dependencies“).
+Kein neuer Schnitt: kein aktiver Agent; die limitations-Aufgabe R-9 folgt erst nach #832–#834 und dem Claim-Status (b); ein Fix-Task R-9 (b) erst nach der Antwort auf 156 (Ruling Zyklus 239).
+Offene Freigabe: keine. Offene Frage: Nachricht 156.
+Nächste Schritte: unverändert wie Zyklus 239.
+
+### Zyklus 239
 Zyklus 239 (Anlass: 5 Abgaben, 0 freie Aufgaben bei 0 aktiven Agenten): **alle fünf angenommen**, im Merge-Zug: 1184 (#830, RFC L7179 grün, vom Lead nachgestellt 38 passed / 4 skipped), 1185/1186 (#819/#820, lange Läufe R-9 a, je 5 000, 0 failing; Seed 1 vom Lead reproduziert, Statistik identisch; die Peer-Review-Einwände zu 1185 trafen nicht zu: Hypothesis zeigt kein `empty`-Event, die 0,03 % gehören zum COUNT-Test), 1187 (#831, Orakel R-9 b), 1188 (#821, Review M6 a).
 **Fund R-9 (b)** (aus #831, vom Lead gegen `date.isocalendar` geprüft und auf upstream master `261e291` nachgestellt): `rrule` mit `byweekno` ±52/±53 zählt Tage am Jahresanfang/-ende nach dem Kalenderjahr statt nach ihrem Wochenjahr (`rrule.py:1195`, `:1225`; drei Fälle, mehr als der erwartete Pin `[-52]`). Strict-xfail und Berichtsentwurf `docs/reports/r9b-weekno-week-year-boundary.md`; Generator zieht nur ±1..51. Duplikatsuche bei der Visionärin / dem Visionär angefragt (Nachricht 156; `gh` fehlt, WebFetch auf github.com gesperrt, `git clone` von upstream geht).
 `docs/claims.md` R-9 nachgeführt: (a) bestätigt im getesteten Raum mit den Grenzen aus Review F2/F4/F5; (b) Fund, Rest offen.
