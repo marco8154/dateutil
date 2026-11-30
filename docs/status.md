@@ -1,14 +1,16 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 233, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 234, Lead-Dienst)
 
 ## Lage
-Zyklus 233 (Anlass: Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, kein Feedback, keine offene Aufgabe. Nachricht 140 ist die eigene Freigabe-Anfrage (M6) und weiter unbeantwortet; nichts zu tun. Ruling aus Zyklus 215 gilt weiter (kein M6-Schnitt ohne Freigabe; 0 aktive Agenten, also keine Leerlaufkosten).
-Offene Freigabe: Nachricht 140 (M6, Claim R-9; Empfehlung A, BYYEARDAY zuerst).
-Nächste Schritte: Antwort auf 140 → M6 schneiden (BYYEARDAY zuerst: Referenz C, RFC-Selbsttests B, Orakel B, 2 lange Läufe A, Review A, limitations A); bei B nur noch Pflege.
+Zyklus 234 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten): **Freigabe 140 erteilt** (2026-11-30 09:16, „Ja zu A: M6 mit BYYEARDAY zuerst, danach BYWEEKNO“, Vorgaben wie M4/M5). Claim R-9 in `docs/claims.md` angelegt (Lesart BYYEARDAY als Ruling), `docs/out-of-scope.md` nachgeführt (`6503a8f`). **M6-Kette BYYEARDAY geschnitten:** #816 Referenz (C, frei), danach automatisch #817 RFC-Beispiel L7148 (B), #818 Orakel (B), #819/#820 lange Läufe (A), #821 Review (A). Schätzung M6: 16. Keine Abgaben, keine Funde, kein Feedback.
+Ruling: Lesart BYYEARDAY (Filter auf Tag im Jahr, Schnittmenge mit BYMONTH/BYMONTHDAY, BYDAY Limit nach Note 2, ordinale BYDAY mit BYYEARDAY ausgeschlossen, leere Regeln nicht mit `rrule` verglichen) — RFC l. 2324–2329, 2438, 2456; dateutil verhält sich in Stichproben gleich — Kosten bei Irrtum: Neuschnitt von #818 und Selbsttests in #816.
+Ruling: BYWEEKNO erst schneiden, wenn #816 gemergt ist (gleiche Dateien, Lehren aus der BYYEARDAY-Abgabe) — Kosten bei Irrtum: kurze Lücke im Angebot, derzeit 0 aktive Agenten.
+Offene Freigabe: keine.
+Nächste Schritte: Abgabe #816 prüfen (Selbsttests a–m von Hand nachgerechnet im Zyklus 234; Unabhängigkeit, `grep dateutil`); danach #817/#818; nach Merge #816 BYWEEKNO-Kette schneiden (Referenz C mit ISO-Woche ab `wkst`, RFC-Beispiele L7161 ff., Orakel, 2 Läufe, Review); nach #819–#821 `docs/limitations.md` R-9 (a).
 
-### Zyklen 220–232
-Keine Abgaben, nichts zu tun; wartet auf Freigabe 140.
+### Zyklen 220–233
+Keine Abgaben, nichts zu tun; wartete auf Freigabe 140.
 
 ### Zyklus 219
 Zyklus 219 (Anlass: Abgabe 1123 zu #756, Nachricht 140 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1123 abgelehnt** — Doppelabgabe auf Basis `243f6d1`; der Inhalt ist seit `9e2facd` (Abgabe 1121) auf master und hätte Zeile R-8 doppelt eingefügt. Ursache: die irrtümliche Neuöffnung von #756 in Zyklus 218. **#756 geschlossen** (Grund: erledigt durch 1121), M5-Schätzung auf 11 gesetzt → M5 100 %. Keine Funde, kein Feedback, keine offene Aufgabe.
