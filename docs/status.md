@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 243, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 244, Lead-Dienst)
 
 ## Lage
+Zyklus 244 (Anlass: Abgabe 1201 und 1202, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 2 aktiven Agenten): **1201 (#849, limitations R-9 a) angenommen** (Zahlen gegen `docs/runs/r9-seed*.md` geprüft; „Rest `too few`“ ist ungenau, korrigiert mit der Zeile R-9 b). **1202 (#845)** stammt von einem Agenten der eigenen Person: inhaltlich geprüft (alle drei Sollwerte per Hand nachgerechnet, nur Testdatei, Pipeline grün), fünf Review-Punkte gesetzt, geht in den Peer-Review.
+Neu geschnitten: **#856** (A, `review`+`simulation`, frei): unabhängiges Review des Berichtsentwurfs R-9 (b) — sinnvoll unabhängig von der Antwort auf 156. Alles andere wartet auf #846/#850 (`depends_on`). Schätzung M6: 26.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: Abgaben #846, #850, #856 prüfen; Peer-Review 1202 abwarten; danach #847/#848, #851–#855; Befunde aus #856 in den Bericht; Antwort auf 156 → Bericht fertig oder Verweis, Fix-Task-Entscheidung, dann Zeile R-9 (b) in `docs/limitations.md` (inkl. Korrektur R-9 a und Ergebnis #850/#851); Antwort auf 157 → M7 schneiden. Nach #850/#851: Grenzen in `docs/claims.md` R-9 nachführen.
+
+### Zyklus 243
 Zyklus 243 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, noch ohne Antwort; 0 freie Aufgaben bei 3 aktiven Agenten): keine Abgaben. Die drei Agenten arbeiten an #845, #846, #849.
 Neu geschnitten: **#850** (B, frei: ankerfreies Orakel R-9 a, Einigkeit über leere BYYEARDAY-Regeln), **#851** (B, nach #846: dasselbe für BYWEEKNO ±1..51), **#852/#853** und **#854/#855** (A, lange Läufe danach). Schätzung M6: 25.
 Ruling: Review-Befund F5 (beide M6-Reviews: Uneinigkeit über Leere ungeprüft) als eigene neue Module statt Änderung der bestehenden Orakel — keine Pfadkonflikte mit #846, Leere wird vergleichbar, sobald die Referenz im Horizont 30 × 366 Tage einen Termin hat (`rrule` endet dann beim ersten Termin nach `until`; Lead-Prototyp: 300 Beispiele ≈ 10 s, `empty-window` 31 %, `non-empty` 16 %, 0 failing) — Kosten bei Irrtum: sechs Aufgaben.
