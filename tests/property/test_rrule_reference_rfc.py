@@ -17,7 +17,7 @@ from rrule_reference import expand
 DATA = Path(__file__).parent / "data"
 WEEKDAYS = {"MO": 0, "TU": 1, "WE": 2, "TH": 3, "FR": 4, "SA": 5, "SU": 6}
 IN_SCOPE_FREQS = ("YEARLY", "MONTHLY", "WEEKLY", "DAILY")
-OUT_OF_SCOPE_PARTS = ("BYWEEKNO",)
+OUT_OF_SCOPE_PARTS = ()
 
 
 def _load():
@@ -68,6 +68,8 @@ def parse_rule(text, tzid="UTC"):
         kwargs["bymonthday"] = _ints(parts["BYMONTHDAY"])
     if "BYYEARDAY" in parts:
         kwargs["byyearday"] = _ints(parts["BYYEARDAY"])
+    if "BYWEEKNO" in parts:
+        kwargs["byweekno"] = _ints(parts["BYWEEKNO"])
     if "BYDAY" in parts:
         kwargs["byweekday"] = _parse_byday(parts["BYDAY"])
     if "BYHOUR" in parts:
