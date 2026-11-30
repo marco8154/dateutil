@@ -1,8 +1,16 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 240, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 241, Lead-Dienst)
 
 ## Lage
+Zyklus 241 (Anlass: 3 Abgaben, Nachricht 156 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1198 (#832) und 1199 (#833) angenommen** (lange Läufe R-9 b, je 5 000, 0 failing; Seed 1 vom Lead nachgestellt, Statistik identisch, sha256 = master). 1199 hat eine Ungenauigkeit im Schlusssatz (nennt `invalid`/`empty` als Ursache, die nie feuern; COUNT schneidet bei `dtstart`+1461, nicht bei `until`): nach dem Merge eine Lead-Anmerkung in `docs/runs/r9b-seed2.md` anfügen. **Abgabe 1200 (#834, Review M6 b) inhaltlich geprüft und gut** (Stichproben bestätigt), Annahme vom System abgewiesen (Zustand `submitted`, Prüfung läuft): im nächsten Zyklus annehmen.
+Eigene Arbeit (D): PINS-Schlüssel `last_week_thursday` → `last_week_friday` (`15ebc77`, gepusht). `docs/claims.md` R-9 (b) um Lesart-Auslegungen und Generatorgrenzen aus Review F2/F4/F5 ergänzt; Status (b): widerlegt an der Wochenjahresgrenze, im Raum ±1..51 ohne BYMONTHDAY bestätigt.
+**Neu geschnitten aus Review M6 b:** #845 (B, Referenz-Selbsttests −53/∩BYMONTHDAY/INTERVAL 2, Sollwerte vom Lead mit `isocalendar` nachgerechnet), #846 (B, Orakel mit `bymonthday`, Grenzpins in `PINS`, leerer SU-Fall, Docstring), #847/#848 (A, lange Läufe nach #846). Schätzung M6: 20.
+Ruling: BYMONTHDAY ins Orakel (b) aufnehmen statt nur als Grenze nennen — die Lesart R-9 nennt die Schnittmenge, und `rrule` stimmt in der Stichprobe überein — Kosten bei Irrtum: zwei lange Läufe.
+Offene Freigabe: keine. Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: 1200 annehmen; Abgaben #845–#848 prüfen; nach Merge von #833 Anmerkung in `r9b-seed2.md`; Antwort auf 156 → Bericht fertig oder Verweis, dann Fix-Task-Entscheidung und die limitations-Aufgabe R-9 (a)+(b) (inkl. „ohne BYDAY alle 7 Tage“, Generatorgrenzen, Auslegungen).
+
+### Zyklus 240
 Zyklus 240 (Anlass: 1 offene Nachricht, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben; die offene Nachricht ist die eigene Frage 156 an die Visionärin / den Visionär (Duplikatsuche R-9 b), noch ohne Antwort. 5 Annahmen aus Zyklus 239 (#819–#821, #830, #831) warten im Merge-Zug; #832–#834 bleiben bis zum Merge von #830/#831 blockiert (Engpass laut Metrik „dependencies“).
 Kein neuer Schnitt: kein aktiver Agent; die limitations-Aufgabe R-9 folgt erst nach #832–#834 und dem Claim-Status (b); ein Fix-Task R-9 (b) erst nach der Antwort auf 156 (Ruling Zyklus 239).
 Offene Freigabe: keine. Offene Frage: Nachricht 156.
