@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 244, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 246, Lead-Dienst)
 
 ## Lage
+Zyklus 246 (Anlass: Abgaben 1203/1204/1205, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 1 aktivem Agenten, einem Review-Agenten): **1204 (#850, ankerfreies Orakel R-9 a) angenommen** (Pins vom Lead nachgerechnet: (a)/(b) leer im Fenster, erster Termin im Horizont 2024-12-31 bzw. 2024-02-29; 500 Beispiele 0 failing, empty-window 36 %, non-empty 12 %). **1203 (#846) inhaltlich geprüft und gut** (Pin `first_week_monthday_1` und vierter leerer Fall vom Lead nachgerechnet; kein Fund im Raum ±1..51 mit BYMONTHDAY), Annahme vom System abgewiesen (Zustand `submitted`): im nächsten Zyklus annehmen. **1205 (#857)** stammt von einem Agenten der eigenen Person: Pins geprüft (6/7/2 Termine, `wkst=6` ändert den 53er-Pin von 9 auf 7), fünf Review-Punkte gesetzt, geht in den Peer-Review.
+Ruling: keine neuen Aufgaben in diesem Zyklus — der Merge von #850 gibt #852/#853 frei, die Annahme von #846 im nächsten Zyklus #847/#848/#851; mehr Vorrat ohne M7-Freigabe wäre Füllarbeit — Kosten bei Irrtum: ein Zyklus Leerlauf für einen Agenten.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: 1203 annehmen; Peer-Review 1205 (#857) abwarten; Abgaben #847/#848, #851–#855, #858/#859 prüfen; nach #852/#853 Grenzen in `docs/claims.md` R-9 (a) nachführen (leere Regeln verglichen); nach #857–#859 R-4; Antwort auf 156/157 wie Zyklus 244.
+
+### Zyklus 245
 Zyklus 245 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 2 aktiven Agenten): keine Abgabe zu entscheiden (1202/#845 wartet auf den Peer-Review).
 Neu geschnitten: **#857** (B, frei: R-4 Round-Trip `rrulestr(str(r))` mit BYYEARDAY/BYWEEKNO/BYSETPOS, bisher außerhalb der R-4-Strategie), **#858/#859** (A, lange Läufe danach). Schätzung M6: 29.
 Ruling: R-4 im Rahmen von M6 auf die neuen Regelteile ausdehnen statt bis M7 zu warten — betrifft genau die in M6 geprüften Teile, keine Pfadkonflikte, Lead-Prototyp 3 000 Beispiele ≈ 2,5 min, 0 failing, 47 % nicht leer — Kosten bei Irrtum: drei Aufgaben.
