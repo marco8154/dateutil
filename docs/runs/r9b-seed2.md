@@ -50,3 +50,11 @@ Both test cases ran their full 5 000 examples; the invalid cases are draws disca
 ## Findings
 
 Findings: none
+
+## Lead note (cycle 241)
+
+The closing sentence of "Result" overstates the causes of the invalid cases:
+the `invalid` and `empty` branches never fire with this generator (no such
+event appears in the statistics above; review M6 (b), F4), and the COUNT
+variant cuts at `dtstart + 1461 days`, not at `until`. The invalid cases are
+the `too few` discards and the filter aborts listed above.
