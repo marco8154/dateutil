@@ -168,7 +168,7 @@ PIN_WEEKNO_53_MARKS_52_WEEK_YEAR = _rule(
 PINS = {
     "rfc_7179": PIN_RFC_7179,
     "first_week_monday": PIN_WEEKNO_FIRST_WEEK,
-    "last_week_thursday": PIN_WEEKNO_LAST_WEEK,
+    "last_week_friday": PIN_WEEKNO_LAST_WEEK,
     "week_53_thursday": PIN_WEEKNO_53,
     "wkst_sunday_week_1": PIN_WEEKNO_WKST_SUNDAY,
     "minus_52_monday": PIN_WEEKNO_MINUS_52,
