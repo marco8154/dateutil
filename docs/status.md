@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 236, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 237, Lead-Dienst)
 
 ## Lage
+Zyklus 237 (Anlass: Abgaben 1181/1182, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1182 (#818, Orakel BYYEARDAY) angenommen**, im Merge-Zug; kein Fund im getesteten Raum, Verteilung `non-empty` 90,9 %. Nach dem Merge werden #819/#820 frei, #821 nach #817. **Abgabe 1181 (#829, Referenz BYWEEKNO) inhaltlich geprüft und für gut befunden**, Annahme aber noch abgewiesen, weil die Pipeline-Prüfung lief (Zustand `submitted`). Im nächsten Zyklus annehmen, wenn die Prüfung grün ist: Selbsttests a–m genau wie vorgegeben, Umbau von `_is_selected_day` ohne BYWEEKNO gleichwertig (geprüft), `week_numbers` korrekt; Kleinigkeit: Test d zitiert l. 2342-2344 statt 2331-2343 (keine Nacharbeit).
+Kein neuer Schnitt: alle 8 offenen Aufgaben (#819–#821, #830–#834) warten nur auf Merges von #817/#818/#829; Engpass laut Metrik „dependencies“, keine aktiven Agenten.
+Offene Freigabe: keine.
+Nächste Schritte: 1181 annehmen (sobald geprüft); Abgabe zu #817 prüfen; Fund aus #831 (erwartet Pin `[-52]`) mit Duplikatsuche begleiten; nach #819–#821 und #832–#834 Claim-Status R-9 setzen und die limitations-Aufgabe schneiden.
+
+### Zyklus 236
 Zyklus 236 (Anlass: Abgabe 1178 zu #816, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1178 (#816, Referenz BYYEARDAY) angenommen**, im Merge-Zug; die Nacharbeit aus 1177 ist erledigt (Prüfung auf Wahrheitswert, Selbsttest `test_yearly_empty_bymonthday_is_no_rule`), Pipeline grün. Nach dem Merge werden #817/#818 automatisch frei. **BYWEEKNO-Kette geschnitten** (statt erst nach dem Merge, weil `depends_on` sie bis dahin zurückhält und #817/#818 andere Pfade haben): #829 Referenz (C, nach #816), #830 RFC L7179 (B, nach #829 und #817), #831 Orakel (B), #832/#833 lange Läufe (A), #834 Review (A). Erst als #823–#828 angelegt; geschlossen und ersetzt, weil der Sollwert `week_numbers(2023-12-31, wkst=6)` falsch war (richtig `(1, -52)`). `docs/limitations.md` für R-9 (a)+(b) als eine Aufgabe, sobald der Lead den Claim-Status gesetzt hat (Engpassdatei, nicht zweimal parallel).
 Ruling: Lesart BYWEEKNO (Woche eines Tages im Wochenjahr seiner Woche, Woche 1 enthält den 4. Januar, Periode bleibt das Kalenderjahr, ohne BYDAY/BYMONTHDAY/BYYEARDAY gilt der DTSTART-Wochentag) — so liest sich l. 2331–2343 mit ISO 8601 und l. 2388–2393 — Kosten bei Irrtum: Referenz und Orakel (b) ändern, kein Bericht betroffen. In `docs/claims.md` R-9.
 Lead-Vorprüfung (nur zur Planung, nicht in die Aufgaben geschrieben): `rrule(YEARLY, byweekno=-52, byweekday=MO, dtstart=2024-01-01)` lässt 2024-12-30 aus (Woche 1 = −52 von 2025); `byweekno=-53` lässt 2025-12-29 aus. Erwarteter Fund für #831 (Pin `[-52]`); vor einem Bericht Duplikatsuche upstream. Ohne BYDAY liefert `rrule` alle 7 Wochentage (Lesart-Unterschied, aus dem Orakel ausgeschlossen, später in `docs/limitations.md`).
