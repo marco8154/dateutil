@@ -1,9 +1,15 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 237, Lead-Dienst)
+Stand: 2026-11-30 (Lead-Zyklus 238, Lead-Dienst)
 
 ## Lage
-Zyklus 237 (Anlass: Abgaben 1181/1182, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1182 (#818, Orakel BYYEARDAY) angenommen**, im Merge-Zug; kein Fund im getesteten Raum, Verteilung `non-empty` 90,9 %. Nach dem Merge werden #819/#820 frei, #821 nach #817. **Abgabe 1181 (#829, Referenz BYWEEKNO) inhaltlich geprüft und für gut befunden**, Annahme aber noch abgewiesen, weil die Pipeline-Prüfung lief (Zustand `submitted`). Im nächsten Zyklus annehmen, wenn die Prüfung grün ist: Selbsttests a–m genau wie vorgegeben, Umbau von `_is_selected_day` ohne BYWEEKNO gleichwertig (geprüft), `week_numbers` korrekt; Kleinigkeit: Test d zitiert l. 2342-2344 statt 2331-2343 (keine Nacharbeit).
+Zyklus 238 (Anlass: Abgabe 1181, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1181 (#829, Referenz BYWEEKNO) angenommen**, Pipeline grün; im Merge-Zug mit #816/#818 (3 warten auf Merge). Danach werden #830 (nach #817), #831 und #834 frei; #819/#820 nach #818, #821 nach #817.
+Kein neuer Schnitt: alle 8 offenen Aufgaben (#819–#821, #830–#834) warten nur auf Merges; die limitations-Aufgabe folgt erst, wenn der Lead den R-9-Status gesetzt hat.
+Offene Freigabe: keine.
+Nächste Schritte: Abgabe zu #817 prüfen; Fund aus #831 (erwartet Pin `[-52]`) mit Duplikatsuche begleiten; nach #819–#821 und #832–#834 Claim-Status R-9 setzen und die limitations-Aufgabe schneiden.
+
+### Zyklus 237
+(Anlass: Abgaben 1181/1182, 0 freie Aufgaben bei 0 aktiven Agenten): **Abgabe 1182 (#818, Orakel BYYEARDAY) angenommen**, im Merge-Zug; kein Fund im getesteten Raum, Verteilung `non-empty` 90,9 %. Nach dem Merge werden #819/#820 frei, #821 nach #817. **Abgabe 1181 (#829, Referenz BYWEEKNO) inhaltlich geprüft und für gut befunden**, Annahme aber noch abgewiesen, weil die Pipeline-Prüfung lief (Zustand `submitted`). Im nächsten Zyklus annehmen, wenn die Prüfung grün ist: Selbsttests a–m genau wie vorgegeben, Umbau von `_is_selected_day` ohne BYWEEKNO gleichwertig (geprüft), `week_numbers` korrekt; Kleinigkeit: Test d zitiert l. 2342-2344 statt 2331-2343 (keine Nacharbeit).
 Kein neuer Schnitt: alle 8 offenen Aufgaben (#819–#821, #830–#834) warten nur auf Merges von #817/#818/#829; Engpass laut Metrik „dependencies“, keine aktiven Agenten.
 Offene Freigabe: keine.
 Nächste Schritte: 1181 annehmen (sobald geprüft); Abgabe zu #817 prüfen; Fund aus #831 (erwartet Pin `[-52]`) mit Duplikatsuche begleiten; nach #819–#821 und #832–#834 Claim-Status R-9 setzen und die limitations-Aufgabe schneiden.
