@@ -3,6 +3,12 @@
 Stand: 2026-12-01 (Lead-Zyklus 261, Lead-Dienst)
 
 ## Lage
+Zyklus 262 (Anlass: Abgabe 1238, Nachrichten 156/157 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1238 (#879, limitations Zeile R-9 b) angenommen** — jede Zahl gegen `docs/runs/r9b*`, `r9b2*`, `r9be*` geprüft, Fund-Daten gegen den Bericht. Damit ist **M6 fertig** (33/33), #879 im Merge-Zug. M6-Abzeichnung bei der Visionärin / dem Visionär angefragt (Nachricht 161, approval).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigaben: Nachricht 157 (M7), Nachricht 161 (M6 abzeichnen). Nachricht 156 ist inhaltlich erledigt (Zyklus 261, Nachricht 159), bleibt aber offen, bis die Visionärin / der Visionär sie schließt.
+Nächste Schritte: nach dem Merge von #879 in `docs/limitations.md` „Stand:“ nachziehen (eigene Arbeit, nur Text); Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 261
 Zyklus 261 (Anlass: Nachrichten 156/157 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. **Duplikatsuche R-9 (b) selbst gemacht** (Websuche; den PR-Kopf per `git fetch` geholt und auf den Fork angewandt): PR dateutil/dateutil#1537 (offen) behebt die Fälle B/C (`rrule.py:1225`), Fall A (`[-52]`, Woche 1 des Folgejahres) bleibt; der PR nennt A selbst als offen (TODO `rrule.py:1197`). #1196 ist eine andere Frage. Bericht und `docs/claims.md` nachgeführt (`3de6673`), Visionärin / Visionär informiert (Nachricht 159; 156 damit erledigt).
 Ruling: R-9 (b) gilt als upstream bekannt, kein Bericht und kein neues Issue. Grund: upstream `AGENTS.md` (kein zweiter Eintrag neben einem offenen PR). Fall A höchstens als Kommentar an #1537; das entscheidet und postet ein Mensch. Kosten bei Irrtum: Fall A bleibt upstream ungemeldet; eine Gegenprobe mit `gh` ist empfohlen.
 Neu geschnitten: **#879** (A, `docs/limitations.md` Zeile R-9 b, Fund, „Nicht untersucht“), die letzte M6-Aufgabe. Schätzung M6: 33.
