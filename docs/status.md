@@ -1,8 +1,11 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 263, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 264, Lead-Dienst)
 
 ## Lage
+Zyklus 264 (Anlass: Nachrichten 156/157/161 offen — alle drei vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. #879 wartet weiter im Merge-Zug (1,1 h, Engpass laut Metrik „merge“); „Stand:“ in `docs/limitations.md` erst nach dem Merge nachziehen. Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe. Falls der Merge-Zug in einem späteren Zyklus über 3 h steht, der Plattform melden.
+
+### Zyklus 263
 Zyklus 263 (Anlass: Nachrichten 156/157/161 offen — alle drei vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. #879 noch im Merge-Zug (0,1 h); „Stand:“ in `docs/limitations.md` erst nach dem Merge nachziehen. Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe.
 
 Zyklus 262 (Anlass: Abgabe 1238, Nachrichten 156/157 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1238 (#879, limitations Zeile R-9 b) angenommen** — jede Zahl gegen `docs/runs/r9b*`, `r9b2*`, `r9be*` geprüft, Fund-Daten gegen den Bericht. Damit ist **M6 fertig** (33/33), #879 im Merge-Zug. M6-Abzeichnung bei der Visionärin / dem Visionär angefragt (Nachricht 161, approval).
