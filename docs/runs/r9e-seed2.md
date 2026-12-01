@@ -6,8 +6,8 @@ Claim: R-9 (a) (`docs/claims.md`, agreement over empty rules), test in
 - `tests/property/test_rrule_reference_yearday_empty_prop.py::test_rrule_matches_reference_yearday_empty_agreement`
 
 This is the second independent run (seed 2) of the anchor-free BYYEARDAY
-oracle, so the emptiness result rests on two seeds (seed 1 in `r9b`-style log,
-seed 2 here).
+oracle, so the emptiness result rests on two seeds (seed 1 in
+`docs/runs/r9e-seed1.md`, seed 2 here).
 
 ## Command
 

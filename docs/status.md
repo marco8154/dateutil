@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 259, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 260, Lead-Dienst)
 
 ## Lage
+Zyklus 260 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. Merge-Zug ist durch (0 wartend): `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` und #868–#871 sind auf master; Gesamtreview F1–F13 sind erledigt bzw. per Ruling (F6/F7/F9/F10) auf die M7-Planung vertagt.
+Eigene Arbeit: Verweise auf Seed 1 in `docs/runs/r9e-seed2.md` (→ `r9e-seed1.md`) und `docs/runs/r9be-seed2.md` (`r9b-seed1.md` → `r9be-seed1.md`) korrigiert (nur Text, kein Testcode).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b, braucht `gh`/Web, in der Sandbox nicht möglich). M6 wartet nur noch darauf: Zeile R-9 (b) in `docs/limitations.md` (nach 156) und die Abzeichnung.
+Nächste Schritte: Antwort auf 156 → Verweis oder Bericht, dann Aufgabe Zeile R-9 (b) in `docs/limitations.md`, dann M6-Abzeichnung; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 259
 Zyklus 259 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgabe zu entscheiden. **1230 (#869)** im Peer-Review entschieden (letztes Ereignis `reviewed task:869`). Merge-Zug: 8 Annahmen warten (älteste 2,3 h, Engpass laut Metrik „merge“); `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.

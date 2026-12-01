@@ -6,7 +6,7 @@ Claim: R-9 (b) (`docs/claims.md`), agreement on empty rules, test in
 - `tests/property/test_rrule_reference_weekno_empty_prop.py::test_rrule_matches_reference_weekno_empty_agreement`
 
 This is the second independent run (seed 2) of the anchor-free BYWEEKNO oracle;
-the first (seed 1) is `docs/runs/r9b-seed1.md`.
+the first (seed 1) is `docs/runs/r9be-seed1.md`.
 
 ## Command
 
