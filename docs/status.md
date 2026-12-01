@@ -1,9 +1,16 @@
 # Status
 
-Stand: 2026-11-30 (Lead-Zyklus 253, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 254, Lead-Dienst)
 
 ## Lage
-Zyklus 253 (Anlass: Abgaben 1210/1212/1214/1217, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **alle vier angenommen.** 1210 (#853, R-9 a leer, Seed 2: 5000/0/7060), 1214 (#855, R-9 b leer, Seed 2: 5000/0/4780), 1212 (#858, R-4 Erweiterung, Seed 1: 2 × 5000/0) — sha256 aller Testdateien vom Lead gegen master nachgerechnet; damit beruhen beide ankerfreien Leere-Orakel und die R-4-Erweiterung auf je zwei Seeds. 1217 (#860, Gesamtreview M6) mit F1–F13; F11 (wirkungsloser BYWEEKNO-Pin im R-4-Round-Trip) und F12 vom Lead nachgestellt.
+Zyklus 254 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort): keine Abgabe zu entscheiden, keine neuen Nachrichten. #853/#855/#858/#860 angenommen, noch im Merge-Zug (4 wartend, älteste 0,1 h); die Verweiskorrekturen in `docs/runs/r9e-seed2.md` und `r9be-seed2.md` warten auf diesen Merge. 3 freie Aufgaben (#869–#871), 1 aktiver Agent an #868.
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe — Vorrat (3) ≥ aktive Agenten (1) — Kosten bei Irrtum: kurzer Leerlauf.
+Hinweis an die Visionärin / den Visionär: die offenen Nachrichten 156/157 starten bei jedem Lauf einen Lead-Zyklus ohne Arbeit; eine Antwort (oder Ablehnung) beendet das.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b).
+Nächste Schritte: wie Zyklus 253.
+
+### Zyklus 253
+(Anlass: Abgaben 1210/1212/1214/1217, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **alle vier angenommen.** 1210 (#853, R-9 a leer, Seed 2: 5000/0/7060), 1214 (#855, R-9 b leer, Seed 2: 5000/0/4780), 1212 (#858, R-4 Erweiterung, Seed 1: 2 × 5000/0) — sha256 aller Testdateien vom Lead gegen master nachgerechnet; damit beruhen beide ankerfreien Leere-Orakel und die R-4-Erweiterung auf je zwei Seeds. 1217 (#860, Gesamtreview M6) mit F1–F13; F11 (wirkungsloser BYWEEKNO-Pin im R-4-Round-Trip) und F12 vom Lead nachgestellt.
 Eigene Arbeit (D): `docs/claims.md` R-9 (leere Regeln ankerfrei, Läufe, Generatorgrenzen F4, unerreichbarer `invalid`-Zweig F5) und R-4 (Erweiterung M6 mit Raum, Läufen, Anteil leerer Regeln, „nur Rundweg“) nachgeführt (`5a38762`).
 Neu geschnitten: **#868** (B, F11: Round-Trip-Pins als `PINS` mit Meta-Tests), **#869** (B, F12: Meta-Tests Leere-Pins R-9 a), **#870** (B, F5/F8: tote Tupel-Behandlung, Docstring), **#871** (A, `docs/limitations.md` R-4 und R-9 a). Funde 226–229 erledigt bzw. abgelehnt mit Grund. Schätzung M6: 35.
 Ruling: Gesamtreview F6/F7/F9/F10 (gemeinsame Hilfsfunktionen, Namensangleichung, Dateiname der R-4-Erweiterung) jetzt nicht — reiner Umbau über vier Orakelmodule ohne Verhaltensänderung, berührt Pins und die Hashes der Laufprotokolle — Kosten bei Irrtum: etwas Doppelung im Testcode; bei der M7-Planung neu bewerten.
