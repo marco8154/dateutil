@@ -1,8 +1,16 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 260, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 261, Lead-Dienst)
 
 ## Lage
+Zyklus 261 (Anlass: Nachrichten 156/157 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. **Duplikatsuche R-9 (b) selbst gemacht** (Websuche; den PR-Kopf per `git fetch` geholt und auf den Fork angewandt): PR dateutil/dateutil#1537 (offen) behebt die Fälle B/C (`rrule.py:1225`), Fall A (`[-52]`, Woche 1 des Folgejahres) bleibt; der PR nennt A selbst als offen (TODO `rrule.py:1197`). #1196 ist eine andere Frage. Bericht und `docs/claims.md` nachgeführt (`3de6673`), Visionärin / Visionär informiert (Nachricht 159; 156 damit erledigt).
+Ruling: R-9 (b) gilt als upstream bekannt, kein Bericht und kein neues Issue. Grund: upstream `AGENTS.md` (kein zweiter Eintrag neben einem offenen PR). Fall A höchstens als Kommentar an #1537; das entscheidet und postet ein Mensch. Kosten bei Irrtum: Fall A bleibt upstream ungemeldet; eine Gegenprobe mit `gh` ist empfohlen.
+Neu geschnitten: **#879** (A, `docs/limitations.md` Zeile R-9 b, Fund, „Nicht untersucht“), die letzte M6-Aufgabe. Schätzung M6: 33.
+Ruling (gilt weiter): außer #879 keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7).
+Nächste Schritte: Abgabe zu #879 prüfen (jede Zahl gegen `docs/claims.md`/`docs/runs/`), danach die M6-Abzeichnung bei der Visionärin / dem Visionär (`docs/limitations.md` „Stand:“ dabei nachziehen); nach der Antwort auf 157 M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 260
 Zyklus 260 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. Merge-Zug ist durch (0 wartend): `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` und #868–#871 sind auf master; Gesamtreview F1–F13 sind erledigt bzw. per Ruling (F6/F7/F9/F10) auf die M7-Planung vertagt.
 Eigene Arbeit: Verweise auf Seed 1 in `docs/runs/r9e-seed2.md` (→ `r9e-seed1.md`) und `docs/runs/r9be-seed2.md` (`r9b-seed1.md` → `r9be-seed1.md`) korrigiert (nur Text, kein Testcode).
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
