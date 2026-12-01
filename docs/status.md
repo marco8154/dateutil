@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 257, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 258, Lead-Dienst)
 
 ## Lage
+Zyklus 258 (Anlass: Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine neue Abgabe. **1230 (#869)** weiter in der Pipeline-Prüfung (Pipeline-Bericht grün, 4 passed lokal laut Abgabe), danach Peer-Review (Review-Punkte gesetzt). Merge-Zug: 7 Annahmen warten; `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master (Engpass laut Metrik „check“).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.
+Nächste Schritte: wie Zyklus 257 (unten).
+
+### Zyklus 257
 Zyklus 257 (Anlass: Abgabe 1229 geprüft, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **1229 (#870) angenommen** (Begründung wie Zyklus 255; grep-Treffer auf `yearday_rrule_kwargs` ist ein Fehler im Kriterium). **1230 (#869)** noch in der Pipeline-Prüfung, danach Peer-Review (Review-Punkte gesetzt). Merge-Zug: 7 Annahmen warten (älteste 1,3 h); `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.
