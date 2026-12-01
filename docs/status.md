@@ -1,12 +1,15 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 268, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 269, Lead-Dienst)
 
 ## Lage
-Zyklus 268 (Anlass: Nachrichten 157/161 offen — beide Freigaben vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer, alle Meilensteine 100 %. Nichts zu entscheiden.
+Zyklus 269 (Anlass: Nachrichten 157/161 offen — beide Freigaben vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer, alle Meilensteine 100 %. Nichts zu entscheiden.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigaben: 157 (M7), 161 (M6 abzeichnen). Solange beide offen sind, startet jeder Lauf einen Leerlauf-Zyklus.
 Nächste Schritte: Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 268
+Wie 269: Leerlauf, keine Abgaben, keine Funde, Freigaben 157/161 offen.
 
 ### Zyklus 267
 Wie 268: Leerlauf, keine Abgaben, keine Funde, Freigaben 157/161 offen.
