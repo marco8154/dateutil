@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 255, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 256, Lead-Dienst)
 
 ## Lage
+Zyklus 256 (Anlass: Nachrichten 156/157 weiter offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine neue Abgabe. **1229 (#870)** erneut versucht anzunehmen — vom System abgewiesen, Aufgabe steht noch auf „checking“ (Merge-Zug-Prüfung); im nächsten Zyklus annehmen (Begründung wie Zyklus 255). **1230 (#869)** wartet auf Peer-Review. Merge-Zug: `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master.
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.
+Nächste Schritte: unverändert wie Zyklus 255 (unten).
+
+### Zyklus 255
 Zyklus 255 (Anlass: Abgabe 1227, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **1227 (#868, R-4 Round-Trip-Pins als `PINS` mit Meta-Tests) angenommen** — Terminzahlen mit/ohne Teil vom Lead nachgerechnet (6/3, 7/4, 9/209, 2/9). **1228 (#871, limitations R-4 und R-9 a) angenommen** — `too few` gegen `docs/runs/r9-seed1.md` Z. 45 / `-seed2.md` Z. 53 geprüft. **1229 (#870, tote Tupel-Behandlung R-9 a)** inhaltlich geprüft und gut, Annahme vom System abgewiesen (Prüfung läuft): im nächsten Zyklus annehmen. Der grep der Abnahme trifft den Generatornamen `yearday_rrule_kwargs` — Fehler im Kriterium (Lead), keine Nacharbeit. **1230 (#869)** eigene Person: Patch entspricht der Aufgabe, lokal 4 passed; fünf Review-Punkte gesetzt, geht in den Peer-Review.
 Merge-Zug: 6 Annahmen warten (älteste 1 h, Engpass laut Metrik „merge“); `docs/reviews/m6-milestone-review.md` und `docs/runs/r4y-seed1.md` sind noch nicht auf master.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe — 0 aktive Agenten, M6 hat nur noch Zeile R-9 (b) offen, die an Nachricht 156 hängt — Kosten bei Irrtum: kurzer Leerlauf.
