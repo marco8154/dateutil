@@ -1,10 +1,14 @@
 """Oracle test for claim R-9 (a): ``dateutil.rrule`` with BYYEARDAY.
 
-Rules end with ``until`` (``dtstart`` plus up to 1461 days = four years, so
-a leap year is included). Rules whose expected result is empty are not
-compared by the property test: ``rrule`` does not stop at ``until`` when no
-period selects anything and searches up to the year 9999. Three fixed cases
-in ``test_rrule_empty_yearday_cases`` cover them instead.
+Rules end with ``until`` (``dtstart`` plus up to 1461 days = four years, so a
+leap year is included). The generator anchors ``byyearday``, ``bymonth``,
+``byweekday``, ``byhour``, ``byminute`` and ``bysecond`` on ``dtstart``, and
+``bymonthday`` is ``None`` or ``dtstart``'s day, so ``dtstart`` is itself an
+occurrence and no drawn rule has an empty expectation. The ``assume`` branches
+in the main test are only a guard; empty expectations arise solely in the fixed
+cases of ``test_rrule_empty_yearday_cases`` and, with no anchor, in
+``tests/property/test_rrule_reference_yearday_empty_prop.py`` (an empty rule
+makes ``rrule`` search up to the year 9999).
 
 The COUNT variant ``test_rrule_matches_reference_yearday_count`` compares
 only rules with at least ``count`` occurrences until ``dtstart + 1461 days``:
@@ -18,7 +22,7 @@ import pytest
 from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
-from dateutil.rrule import YEARLY, rrule, weekday
+from dateutil.rrule import YEARLY, rrule
 
 from rrule_reference import expand
 
@@ -35,7 +39,7 @@ def _with_extras(draw, anchor, domain, max_extra):
         return None
     extra = draw(st.lists(domain.filter(lambda v: v != anchor), max_size=max_extra,
                           unique=True))
-    return sorted((anchor, *extra), key=lambda v: (v if isinstance(v, tuple) else (v, 0)))
+    return sorted((anchor, *extra))
 
 
 @st.composite
@@ -71,14 +75,6 @@ def yearday_rrule_kwargs(draw):
         "bysetpos": None,
         "byyearday": byyearday,
     }
-    return kw
-
-
-def _rrule_kw(kw):
-    kw = dict(kw)
-    if kw["byweekday"] is not None:
-        kw["byweekday"] = [weekday(*t) if isinstance(t, tuple) else t
-                           for t in kw["byweekday"]]
     return kw
 
 
@@ -157,7 +153,7 @@ def test_rrule_matches_reference_yearday(kw):
         hypothesis.event("empty")
         hypothesis.assume(False)
     hypothesis.event("non-empty")
-    assert list(rrule(**_rrule_kw(kw))) == expected
+    assert list(rrule(**kw)) == expected
 
 
 @pytest.mark.rrule
@@ -187,7 +183,7 @@ def test_rrule_matches_reference_yearday_count(kw, count):
     hypothesis.event("compared")
     kw_count = dict(kw, count=count, until=None)
     assert _expected(kw_count) == expected[:count]
-    assert list(rrule(**_rrule_kw(kw_count))) == expected[:count]
+    assert list(rrule(**kw_count)) == expected[:count]
 
 
 @pytest.mark.rrule
@@ -214,4 +210,4 @@ def test_yearday_pin_depends_on_byyearday(name):
 ])
 def test_rrule_empty_yearday_cases(kw):
     assert _expected(kw) == []
-    assert list(rrule(**_rrule_kw(kw))) == []
+    assert list(rrule(**kw)) == []
