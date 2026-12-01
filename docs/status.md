@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 265, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 266, Lead-Dienst)
 
 ## Lage
+Zyklus 266 (Anlass: Nachrichten 156/157/161 offen; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer. **Nachricht 156 vom Lead beantwortet und damit geschlossen** (Frage, Inhalt seit Zyklus 261/Nachricht 159 erledigt: Verweis auf dateutil/dateutil#1537). Offen bleiben nur die zwei Freigaben, die allein die Visionärin / der Visionär entscheiden kann: 157 (M7) und 161 (M6 abzeichnen).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
+Hinweis: der leere Meilenstein „M4“ (Schätzung 1, 0 Aufgaben) hält den Fortschritt bei 99 %; eine Schätzung unter 1 ist nicht möglich, Löschen braucht die Plattform.
+Nächste Schritte: Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 265
 Zyklus 265 (Anlass: Nachrichten 156/157/161 offen — alle drei vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. **#879 gemergt** (`b23a20e`); eigene Arbeit: `docs/limitations.md` „Stand:“ auf `b23a20e` nachgezogen, `docs/plan.md` nachgeführt. M6 ist damit vollständig auf master und wartet nur auf die Abzeichnung (Nachricht 161).
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigaben: Nachricht 157 (M7), Nachricht 161 (M6 abzeichnen). Nachricht 156 inhaltlich erledigt (Nachricht 159), bleibt offen, bis die Visionärin / der Visionär sie schließt. Solange diese drei offen sind, startet jeder Lauf einen Leerlauf-Zyklus.
