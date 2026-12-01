@@ -64,47 +64,50 @@ def _assert_roundtrip(kw):
     assert list(r2) == list(r)
 
 
+def _pin(dtstart, until, interval=1, wkst=None, byyearday=None, byweekno=None,
+         byweekday=None, bysetpos=None):
+    return {
+        "freq": YEARLY,
+        "dtstart": dtstart,
+        "interval": interval,
+        "wkst": wkst,
+        "byyearday": byyearday,
+        "byweekno": byweekno,
+        "byweekday": byweekday,
+        "bysetpos": bysetpos,
+        "until": until,
+    }
+
+
+PINS = {
+    "yearday_last_and_leap": _pin(
+        datetime(2020, 3, 3, 9, 30, 0), datetime(2023, 3, 3),
+        byyearday=[-1, 60]),
+    "weekno_53_wkst_sunday": _pin(
+        datetime(2019, 6, 1, 8, 0, 0), datetime(2023, 6, 1),
+        wkst=6, byweekno=[53]),
+    "weekno_first_last": _pin(
+        datetime(2021, 1, 1, 12, 0, 0), datetime(2024, 12, 31),
+        interval=2, byweekno=[1, -1], byweekday=[0, 4]),
+    "setpos_last_weekno": _pin(
+        datetime(2021, 1, 1, 12, 0, 0), datetime(2024, 12, 31),
+        interval=2, byweekno=[1, -1], byweekday=[0, 4], bysetpos=[-1]),
+}
+
+PIN_PARTS = {
+    "yearday_last_and_leap": "byyearday",
+    "weekno_53_wkst_sunday": "byweekno",
+    "weekno_first_last": "byweekno",
+    "setpos_last_weekno": "bysetpos",
+}
+
+
 @pytest.mark.rrule
 @pytest.mark.rrulestr
-@example(
-    kw={
-        "freq": YEARLY,
-        "dtstart": datetime(2020, 3, 3, 9, 30, 0),
-        "interval": 1,
-        "wkst": None,
-        "byyearday": [-1, 60],
-        "byweekno": None,
-        "byweekday": None,
-        "bysetpos": None,
-        "until": datetime(2023, 3, 3),
-    }
-)
-@example(
-    kw={
-        "freq": YEARLY,
-        "dtstart": datetime(2019, 6, 1, 8, 0, 0),
-        "interval": 1,
-        "wkst": 6,
-        "byyearday": None,
-        "byweekno": [53],
-        "byweekday": None,
-        "bysetpos": None,
-        "until": datetime(2023, 6, 1),
-    }
-)
-@example(
-    kw={
-        "freq": YEARLY,
-        "dtstart": datetime(2021, 1, 1, 12, 0, 0),
-        "interval": 2,
-        "wkst": None,
-        "byyearday": None,
-        "byweekno": [1, -1],
-        "byweekday": [0, 4],
-        "bysetpos": [-1],
-        "until": datetime(2024, 12, 31),
-    }
-)
+@example(kw=PINS["yearday_last_and_leap"])
+@example(kw=PINS["weekno_53_wkst_sunday"])
+@example(kw=PINS["weekno_first_last"])
+@example(kw=PINS["setpos_last_weekno"])
 @given(kw=yearday_weekno_kwargs())
 def test_str_roundtrip_yearday_weekno(kw):
     event("non-empty" if list(rrule(**kw)) else "empty")
@@ -122,3 +125,16 @@ def test_str_roundtrip_yearday_weekno_count(data):
     kw_count = {key: value for key, value in kw.items() if key != "until"}
     kw_count["count"] = n
     _assert_roundtrip(kw_count)
+
+
+@pytest.mark.rrule
+@pytest.mark.parametrize("name", PINS)
+def test_roundtrip_pins_have_two_occurrences(name):
+    assert len(list(rrule(**PINS[name]))) >= 2
+
+
+@pytest.mark.rrule
+@pytest.mark.parametrize("name", PINS)
+def test_roundtrip_pin_depends_on_part(name):
+    kw = PINS[name]
+    assert list(rrule(**kw)) != list(rrule(**dict(kw, **{PIN_PARTS[name]: None})))
