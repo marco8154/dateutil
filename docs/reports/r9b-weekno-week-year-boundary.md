@@ -1,6 +1,8 @@
 # `rrule` with BYWEEKNO ±52 or ±53 near a week-year boundary
 
-**Status:** not submitted: duplicate search pending (lead).
+**Status:** draft, not submitted; known upstream: cases B and C are fixed by
+open PR #1537, case A is named there as not fixed (`# TODO: Check -numweeks
+for next year.`, `rrule.py:1197`).
 
 With `FREQ=YEARLY`, the week of a day at the start or the end of a calendar
 year belongs to the neighbouring week-year. For `BYWEEKNO` values of ±52 or
@@ -71,5 +73,20 @@ does not reach this class.
 
 ## Duplicate search
 
-Pending: the lead searches dateutil/dateutil issues and pull requests in all
-states before this is sent.
+Lead, 2026-12-01 (cycle 261), web search plus `git fetch` of the PR head; no
+`gh` in the sandbox, so a search of all issues and PRs with `gh` is still
+recommended before anything is posted.
+
+- dateutil/dateutil PR #1537, "Fix rrule byweekno for days in the previous
+  year's last ISO week" (open, head `889ebd1`): changes only the
+  previous-year block (`rrule.py:1225`). Applied to this fork's
+  `src/dateutil/rrule.py`: B and C give the expected result, A does not.
+  According to its description, the PR leaves negative BYWEEKNO for week 1 of
+  the next year open (the TODO at `rrule.py:1197`).
+- dateutil/dateutil#1196 (BYWEEKNO=1 with `wkst=SU` and BYSETPOS): a different
+  question (both dates are week 1 of their week-year), not a duplicate.
+- No dedicated issue for case A found.
+
+Consequence: no new issue (upstream `AGENTS.md`: do not open a second item for
+a problem an open PR addresses). Case A could at most be a short comment on
+#1537 with the reproducer above; that decision and posting stay with a human.
