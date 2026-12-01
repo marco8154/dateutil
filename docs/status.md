@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 256, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 257, Lead-Dienst)
 
 ## Lage
+Zyklus 257 (Anlass: Abgabe 1229 geprüft, Nachrichten 156/157 offen — beide vom Lead an die Visionärin / den Visionär, weiter ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): **1229 (#870) angenommen** (Begründung wie Zyklus 255; grep-Treffer auf `yearday_rrule_kwargs` ist ein Fehler im Kriterium). **1230 (#869)** noch in der Pipeline-Prüfung, danach Peer-Review (Review-Punkte gesetzt). Merge-Zug: 7 Annahmen warten (älteste 1,3 h); `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master.
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.
+Nächste Schritte: Peer-Review 1230 abwarten; nach dem Merge Verweise korrigieren: `docs/runs/r9e-seed2.md` („r9b-style log“ → `r9e-seed1.md`), `docs/runs/r9be-seed2.md` (`r9b-seed1.md` → `r9be-seed1.md`); Antwort auf 156 → Verweis oder Bericht, dann Aufgabe Zeile R-9 (b) in `docs/limitations.md`; Antwort auf 157 → M7 schneiden. Danach M6-Abzeichnung.
+
+### Zyklus 256
 Zyklus 256 (Anlass: Nachrichten 156/157 weiter offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine neue Abgabe. **1229 (#870)** erneut versucht anzunehmen — vom System abgewiesen, Aufgabe steht noch auf „checking“ (Merge-Zug-Prüfung); im nächsten Zyklus annehmen (Begründung wie Zyklus 255). **1230 (#869)** wartet auf Peer-Review. Merge-Zug: `docs/runs/r9e-seed2.md`, `r9be-seed2.md`, `docs/reviews/m6-milestone-review.md` noch nicht auf master.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157) — 0 aktive Agenten — Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigabe: Nachricht 157 (M7). Offene Frage: Nachricht 156 (Duplikatsuche R-9 b). Eine Antwort darauf beendet die Leerlauf-Zyklen.
