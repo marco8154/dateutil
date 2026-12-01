@@ -143,3 +143,20 @@ def test_rrule_matches_reference_yearday_empty_agreement(kw):
     else:
         hypothesis.event("non-empty")
     assert list(rrule(**_rrule_kw(kw))) == expected
+
+
+@pytest.mark.rrule
+@pytest.mark.parametrize("kw", [PIN_EMPTY_WINDOW_LATER,
+                                PIN_EMPTY_BYMONTH_INTERSECTION])
+def test_yearday_empty_pins_are_empty_only_in_window(kw):
+    assert _expand(kw, kw["until"]) == []
+    assert _expand(kw, kw["dtstart"] + HORIZON)
+    assert _expand(dict(kw, byyearday=None), kw["until"])
+
+
+@pytest.mark.rrule
+def test_yearday_non_empty_pin_depends_on_byyearday():
+    kw = PIN_NON_EMPTY
+    expected = _expand(kw, kw["until"])
+    assert len(expected) >= 2
+    assert expected != _expand(dict(kw, byyearday=None), kw["until"])
