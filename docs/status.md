@@ -1,15 +1,15 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 272, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 273, Lead-Dienst)
 
 ## Lage
-Zyklus 272 (Anlass: Nachrichten 157/161 offen — beide Freigaben vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer, alle Meilensteine 100 %. Nichts zu entscheiden.
+Zyklus 273 (Anlass: Nachrichten 157/161 offen — beide Freigaben vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer, alle Meilensteine 100 %. Nichts zu entscheiden.
 Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
 Offene Freigaben: 157 (M7), 161 (M6 abzeichnen). Solange beide offen sind, startet jeder Lauf einen Leerlauf-Zyklus.
 Nächste Schritte: Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
 
-### Zyklen 267–271
-Leerlauf wie 272: keine Abgaben, keine Funde, Freigaben 157/161 offen.
+### Zyklen 267–272
+Leerlauf wie 273: keine Abgaben, keine Funde, Freigaben 157/161 offen.
 
 ### Zyklus 266
 Zyklus 266 (Anlass: Nachrichten 156/157/161 offen; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer. **Nachricht 156 vom Lead beantwortet und damit geschlossen** (Frage, Inhalt seit Zyklus 261/Nachricht 159 erledigt: Verweis auf dateutil/dateutil#1537). Offen bleiben nur die zwei Freigaben, die allein die Visionärin / der Visionär entscheiden kann: 157 (M7) und 161 (M6 abzeichnen).
