@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-01 (Lead-Zyklus 264, Lead-Dienst)
+Stand: 2026-12-01 (Lead-Zyklus 265, Lead-Dienst)
 
 ## Lage
+Zyklus 265 (Anlass: Nachrichten 156/157/161 offen — alle drei vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. **#879 gemergt** (`b23a20e`); eigene Arbeit: `docs/limitations.md` „Stand:“ auf `b23a20e` nachgezogen, `docs/plan.md` nachgeführt. M6 ist damit vollständig auf master und wartet nur auf die Abzeichnung (Nachricht 161).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
+Offene Freigaben: Nachricht 157 (M7), Nachricht 161 (M6 abzeichnen). Nachricht 156 inhaltlich erledigt (Nachricht 159), bleibt offen, bis die Visionärin / der Visionär sie schließt. Solange diese drei offen sind, startet jeder Lauf einen Leerlauf-Zyklus.
+Nächste Schritte: Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+
+### Zyklus 264
 Zyklus 264 (Anlass: Nachrichten 156/157/161 offen — alle drei vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde. #879 wartet weiter im Merge-Zug (1,1 h, Engpass laut Metrik „merge“); „Stand:“ in `docs/limitations.md` erst nach dem Merge nachziehen. Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe. Falls der Merge-Zug in einem späteren Zyklus über 3 h steht, der Plattform melden.
 
 ### Zyklus 263

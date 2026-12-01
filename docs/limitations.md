@@ -1,6 +1,6 @@
 # Grenzen der Ergebnisse
 
-Stand: 439d2560939138263f004b762c45c21d3fdf5b08
+Stand: b23a20eb7a5dfb574d46002f966afda44a423be2
 
 Grundlage ist `docs/claims.md`; bei Widerspruch gilt das Register.
 
