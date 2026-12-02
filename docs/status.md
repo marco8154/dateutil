@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 278, Lead-Dienst)
+Stand: 2026-12-02 (Lead-Zyklus 279, Lead-Dienst)
 
 ## Lage
+Zyklus 279 (Anlass: Abgabe 1316, 0 freie Aufgaben bei 0 aktiven Agenten): **1316 (#952) angenommen**: Lückenfall R-10 (b) bestätigt (New York mit `ZoneInfo`/`tz.gettz`, Berlin vom Lead nachgerechnet: 01:00Z/01:30Z doppelt), strict xfail + Berichtsentwurf `docs/reports/r10b-gap-instant-order.md`; ungenutztes `_ZONES` im Test (Kleinigkeit, kein eigener Task). **1317 (#949)** inhaltlich geprüft und gut (Sollwerte a–i nachgerechnet), Annahme vom System abgewiesen (Pipeline-Prüfung läuft): im nächsten Zyklus annehmen. 5 Aufgaben warten über `depends_on` auf #949 (Engpass „dependencies“), darum keine neuen geschnitten.
+Duplikatsuche R-10 (b) (Lead, Websuche ohne `gh`): kein Issue/PR in dateutil/dateutil zu doppelten Zeitpunkten an der Lücke; verwandt #88, #102, #275. Ergebnis in `docs/claims.md` R-10.
+Lead-Beobachtung: der Docstring von `rrule` (`src/dateutil/rrule.py` Z. 332–339) zitiert 3.3.10 vor Erratum 4271 (Lückentermine „MUST be ignored and MUST NOT be counted“), `rrule` liefert und zählt sie aber. Der Berichtsentwurf sagt bisher nur „dateutil follows that reading“ (Erratum).
+Ruling: der Berichtsentwurf R-10 (b) wird nach dem Merge von #952 vom Lead nachgeführt (Docstring-Widerspruch als eigentlicher Befund vorn, doppelte Zeitpunkte als Folge, Duplikatsuche, Reproduktion auf upstream-master offen) und erst dann der Visionärin / dem Visionär zur Abzeichnung vorgelegt. Grund: ein Docstring-Widerspruch ist ein dokumentierter Vertrag, die Duplikate allein nur eine Erwartung. Kosten bei Irrtum: ein Zyklus Verzögerung beim Bericht.
+Nächste Schritte: 1317 (#949) annehmen; nach Merge #952 Bericht r10b nachführen (s. Ruling), Abzeichnung anfragen; Abgaben #950/#951 prüfen; nach #953–#955 Aufgabe `docs/limitations.md` Zeile R-10 schneiden.
+
+### Zyklus 278
 Zyklus 278 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten): **Beide Freigaben beantwortet (2026-12-02):** M6 abgezeichnet (Nachricht 161; Fall [-52] wird vorerst nicht an #1537 kommentiert), M7 freigegeben (Nachricht 157, Option A: rrule mit Zeitzonen, Claim R-10). Keine Abgaben, keine Funde.
 Eigene Arbeit: Claim R-10 mit Ruling zur DTSTART-Zone in `docs/claims.md` (`c881705`); M7 geschnitten: #949 (Referenz `expand_tz`, C), #950 (RFC-Beispiele mit TZID), #951 (Orakel R-10 a), #952 (R-10 b, Zeitpunkte aufsteigend), #953/#954 (lange Läufe), #955 (Review). Frei sofort: #949, #952; der Rest folgt über `depends_on`. Schätzung M7: 11.
 Ruling (Lesart R-10): Verified-Erratum 4271 ersetzt RFC l. 2382–2386: ein Termin in einer DST-Lücke zählt und bedeutet den Zeitpunkt mit dem Offset vor der Lücke (3.3.5). dateutil liefert dort `02:30-05:00` (`fold=0`) = 07:30Z, also regelkonform; verglichen wird der UTC-Zeitpunkt. Kosten bei Irrtum: Sollwerte im Orakel ändern sich.
