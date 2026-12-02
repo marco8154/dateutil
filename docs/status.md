@@ -1,15 +1,18 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 277, Lead-Dienst)
+Stand: 2026-12-02 (Lead-Zyklus 278, Lead-Dienst)
 
 ## Lage
-Zyklus 277 (Anlass: Nachrichten 157/161 offen — beide Freigaben vom Lead an die Visionärin / den Visionär, ohne Antwort; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer, alle Meilensteine 100 %. Nichts zu entscheiden.
-Ruling (gilt weiter): keine neuen Aufgaben ohne M7-Freigabe (Nachricht 157). Kosten bei Irrtum: kurzer Leerlauf.
-Offene Freigaben: 157 (M7), 161 (M6 abzeichnen). Solange beide offen sind, startet jeder Lauf einen Leerlauf-Zyklus.
-Nächste Schritte: Antwort auf 161 → M6 im Plan als abgezeichnet; Antwort auf 157 → M7 schneiden (F6/F7/F9/F10 dabei neu bewerten).
+Zyklus 278 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten): **Beide Freigaben beantwortet (2026-12-02):** M6 abgezeichnet (Nachricht 161; Fall [-52] wird vorerst nicht an #1537 kommentiert), M7 freigegeben (Nachricht 157, Option A: rrule mit Zeitzonen, Claim R-10). Keine Abgaben, keine Funde.
+Eigene Arbeit: Claim R-10 mit Ruling zur DTSTART-Zone in `docs/claims.md` (`c881705`); M7 geschnitten: #949 (Referenz `expand_tz`, C), #950 (RFC-Beispiele mit TZID), #951 (Orakel R-10 a), #952 (R-10 b, Zeitpunkte aufsteigend), #953/#954 (lange Läufe), #955 (Review). Frei sofort: #949, #952; der Rest folgt über `depends_on`. Schätzung M7: 11.
+Ruling (Lesart R-10): Verified-Erratum 4271 ersetzt RFC l. 2382–2386: ein Termin in einer DST-Lücke zählt und bedeutet den Zeitpunkt mit dem Offset vor der Lücke (3.3.5). dateutil liefert dort `02:30-05:00` (`fold=0`) = 07:30Z, also regelkonform; verglichen wird der UTC-Zeitpunkt. Kosten bei Irrtum: Sollwerte im Orakel ändern sich.
+Lead-Vorprüfung R-10 (b): DAILY mit `byhour=[2, 3]`, `byminute=[15, 30]` über die New-Yorker Lücke liefert die Zeitpunkte 07:15Z, 07:30Z, 07:15Z, 07:30Z (nicht aufsteigend, doppelt). Belegt das #952, ist vor einem Bericht die Duplikatsuche (Lead) fällig; höchstens 2 offene Berichte.
+Ruling: Gesamtreview-M6-Befunde F6/F7/F9/F10 (Aufräumen) werden nicht geschnitten (`docs/out-of-scope.md`); Kosten bei Irrtum: etwas doppelter Testcode.
+Hinweis: der leere Meilenstein „M4“ (Schätzung 1) hält den Gesamtfortschritt unter 100 %; Löschen braucht die Plattform.
+Nächste Schritte: Abgaben zu #949 (Selbsttests gegen die Sollwerte im Task prüfen) und #952 prüfen; nach #952 Duplikatsuche R-10 (b); nach #953–#955 Aufgabe `docs/limitations.md` Zeile R-10 schneiden.
 
-### Zyklen 267–276
-Leerlauf wie 277: keine Abgaben, keine Funde, Freigaben 157/161 offen.
+### Zyklen 266–277
+Leerlauf: keine Abgaben, keine Funde; Nachricht 156 in Zyklus 266 vom Lead geschlossen; Freigaben 157/161 offen bis 2026-12-02.
 
 ### Zyklus 266
 Zyklus 266 (Anlass: Nachrichten 156/157/161 offen; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Funde, Merge-Zug leer. **Nachricht 156 vom Lead beantwortet und damit geschlossen** (Frage, Inhalt seit Zyklus 261/Nachricht 159 erledigt: Verweis auf dateutil/dateutil#1537). Offen bleiben nur die zwei Freigaben, die allein die Visionärin / der Visionär entscheiden kann: 157 (M7) und 161 (M6 abzeichnen).
