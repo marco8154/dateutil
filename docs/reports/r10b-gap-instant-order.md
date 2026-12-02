@@ -6,7 +6,7 @@ With `FREQ=DAILY` (or `WEEKLY`), a `dtstart` in an IANA zone and `BYHOUR`/`BYMIN
 
 ## Claim
 
-R-10 (b): the occurrences of a rule whose `dtstart` carries a zone are strictly ascending as UTC instants, with no instant occurring twice. Verified-Errata 4271 and RFC 5545 3.3.5 interpret a nonexistent local time with the UTC offset before the gap (`fold=0`), so `02:15` and `03:15` on a spring-forward day can denote the same instant. `dateutil` follows that reading, which makes R-10 (b) an **expectation, not a documented contract**: a violation is a finding, not a breach of contract, and is reported as such.
+R-10 (b): the occurrences of a rule whose `dtstart` carries a zone are strictly ascending as UTC instants, with no instant occurring twice. Verified-Errata 4271 and RFC 5545 3.3.5 interpret a nonexistent local time with the UTC offset before the gap (`fold=0`), so `02:15` and `03:15` on a spring-forward day can denote the same instant. `dateutil`'s behaviour follows that reading: nonexistent wall times are returned and counted. Its `rrule` docstring (`src/dateutil/rrule.py` l. 332-339) still quotes the 3.3.10 text from before the erratum ("Such recurrence instances MUST be ignored and MUST NOT be counted"), so behaviour and docstring disagree. Neither reading promises unique instants, which makes R-10 (b) an **expectation, not a documented contract**: a violation is a finding, not a breach of contract, and is reported as such.
 
 ## Reproducer
 
@@ -45,9 +45,13 @@ print(instants)
 - RFC 5545 3.3.10, `docs/sources/rfc5545.txt` l. 2382-2386 (replaced by Verified Errata 4271): originally required nonexistent local times to be ignored and not counted.
 - Verified Errata 4271 (3.3.10), `docs/sources/rfc5545-errata.md`: nonexistent local times are handled as specified in Section 3.3.5 instead of being ignored. Major clients (Calendar.app, Google Calendar) behave the same way.
 
-## Duplicate search: pending (lead)
+## Duplicate search (lead, cycle 279, web search without `gh`)
 
-Not yet searched in dateutil/dateutil. The lead performs the duplicate search before any report is sent to upstream; this draft is not submitted.
+No issue or pull request in dateutil/dateutil about repeated instants across a DST gap was found. Related: #88, #102, #275 (the search result shows a maintainer comment that rules with a zone are hardly supported; check its wording before sending). Still to do before sending: a `gh` search in all states with several phrasings (AGENTS.md) and a reproduction on current upstream `master` with its commit hash.
+
+## Docstring
+
+The docstring quote of RFC 5545 3.3.10 (l. 332-339) predates Verified Errata 4271. Whether upstream wants the docstring updated to the erratum or the behaviour changed is their decision; this draft only states the disagreement.
 
 ## Test
 
