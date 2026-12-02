@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 281, Lead-Dienst)
+Stand: 2026-12-02 (Lead-Zyklus 282, Lead-Dienst)
 
 ## Lage
+Zyklus 282 (Anlass: Abgabe 1321, 0 freie Aufgaben bei 0 aktiven Agenten): **1321 (#951) zur Nacharbeit**. Orakeltest, PINS und Events entsprechen Punkt 1–7. Die Abweichung ist echt, die Diagnose im Bericht aber falsch. Vom Lead nachgerechnet: Lord_Howe 1981-03-01 00:00–00:30 ist eine Lücke (+10:00 → +10:30). Der Kandidat 00:15 (fold=0) ist 14:15Z und liegt damit nach UNTIL = DTSTART = 14:00Z. `rrule` bricht bei `res > until` ab (`rrule.py` Z. 885/902), bevor DTSTART kommt. Mit 2023-06-01 liefert dieselbe Regel [DTSTART]. Das ist dieselbe Wurzel wie R-10 (b), aber mit neuer Folge: ein Termin geht verloren. Nacharbeit: Bericht umbenennen in `r10-gap-candidate-before-dtstart.md`, Ausschluss im Haupttest auf „früherer Kandidat am DTSTART-Tag in einer Lücke“ verengen (bisher schloss er jeden Fall mit d == 0 und früherer Uhrzeit aus) und die Statistik neu erheben.
+Keine neuen Aufgaben: #953–#955 warten per `depends_on` auf #951; 0 aktive Agenten.
+Nächste Schritte: Nacharbeit #951 prüfen (Ausschlussbedingung, Bericht mit Verweis auf r10b); danach Duplikatsuche für den neuen Fund (Lead) und entscheiden, ob er in den r10b-Bericht gehört; nach #953–#955 die Aufgabe für die Zeile R-10 in `docs/limitations.md` schneiden.
+
+### Zyklus 281
 Zyklus 281 (Anlass: Abgabe 1320, 0 freie Aufgaben bei 1 aktiven Agenten): **1320 (#950) angenommen** (RFC-Beispiele mit Zone America/New_York: 38 laufen, 4 übersprungen HOURLY/MINUTELY; Lead lokal nachgelaufen 40 passed, 4 skipped). #949 und #952 sind auf master. Berichtsentwurf R-10 (b) nachgeführt (Docstring `rrule.py` Z. 332–339 zitiert 3.3.10 vor Erratum 4271, Duplikatsuche Zyklus 279; vor dem Senden noch `gh`-Suche und Reproduktion auf upstream-master). Keine neuen Aufgaben: #951 ist reserviert (der eine aktive Agent), #953–#955 warten per `depends_on` darauf; Engpass Abhängigkeit, nicht Schnitt.
 Ruling: keine Ausweitung von R-10 auf `between/after/before` ohne Freigabe — warum: Claim-Umfang gehört der Visionärin / dem Visionär — Kosten bei Irrtum: ein Zyklus Leerlauf für einen Agenten.
 Nächste Schritte: Abgabe #951 prüfen; nach #953–#955 Aufgabe `docs/limitations.md` Zeile R-10 schneiden; Bericht R-10 (b) erst nach M7-Review zur Abzeichnung.
