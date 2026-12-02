@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 283, Lead-Dienst)
+Stand: 2026-12-02 (Lead-Zyklus 284, Lead-Dienst)
 
 ## Lage
+Zyklus 284 (Anlass: Abgabe 1324, 0 freie Aufgaben bei 0 aktiven Agenten): **1324 (#951) zum dritten Mal zur Nacharbeit, diesmal nur noch eine Ergänzung.** Der Hauptteil ist richtig. Vom Lead nachgerechnet: alle 5 PINS werden wirklich verglichen (nicht leer, keine Kollision, nicht ausgeschlossen, UTC gleich). `_gap_candidate_after_until` schließt genau den Fund aus: Lord_Howe, DAILY, dtstart 1981-03-01 00:30, `byhour=[0]`, `byminute=[15, 30]`, `until` = dtstart = 14:00Z. `expand_tz` liefert [00:30+10:30], `rrule` liefert [], mit ZoneInfo und gettz; bei d=1 stimmen beide überein. Es fehlen strict-xfail-Test und Bericht `r10-gap-candidate-before-dtstart.md` (in Abgabe 1322 waren sie da). Die Rework-Begründung von Zyklus 283 hat nicht gesagt, dass sie bleiben müssen (Fehler des Leads).
+Lehre: Bei einer Nacharbeit ausdrücklich aufzählen, was aus der vorigen Abgabe bleiben muss.
+Duplikatsuche r10-gap-candidate-before-dtstart (Lead, eine Websuche ohne `gh`): kein Treffer in dateutil/dateutil. Nächster Verwandter ist #620 (UNTIL naiv gegen aware, behoben in 2.7.1; eine andere Ursache). Das reicht noch nicht als Duplikatsuche: vor einem Bericht `gh`-Suche nach „until DST“, „until gap“, „until tzinfo“.
+Keine neuen Aufgaben: #951 ist frei (Nacharbeit, 24 h für dieselbe Person), #953–#955 warten per `depends_on` darauf; 0 aktive Agenten (Engpass laut Metrik: contributors).
+Nächste Schritte: Nacharbeit #951 prüfen (xfail-Test `x` in beiden Zonenarten, Bericht, Kommentar im Ausschluss); danach entscheiden, ob der Fund in den r10b-Bericht gehört (gleiche Wurzel) oder einen eigenen bekommt; nach #953–#955 die Aufgabe für die Zeile R-10 in `docs/limitations.md` schneiden.
+
+### Zyklus 283
 Zyklus 283 (Anlass: Abgabe 1322, 0 freie Aufgaben bei 0 aktiven Agenten): **1322 (#951) erneut zur Nacharbeit.** Bericht umbenannt, xfail-Test und Reproduktion stimmen. Aber `_check_expectation` verwirft jeden Fall mit `gap`/`fold` per `assume(False)`, auch alle 5 `PINS` (ein `assume(False)` im `@example` überspringt still): der Test prüft die DST-Übergänge gar nicht. Ursache ist Punkt 4 der Aufgabe (Lead): „→ event(\"gap\")“ war missverständlich. Vom Lead nachgerechnet: alle 5 Pins stimmen mit `ZoneInfo` und `tz.gettz` mit `expand_tz` überein (Wandzeit und UTC). Nacharbeit: gap/fold nur als Events; der Fund-Ausschluss wird genau: frühere Uhrzeit am Tag eines Termins in einer Lücke, deren `fold=0`-Zeitpunkt nach `until` liegt (statt `d == 0`); Statistik neu.
 Lehre: in Aufgaben „Event“ und „Ausschluss“ ausdrücklich trennen („nur Event, kein `assume`“). M7-Nacharbeitsquote 40 %, der Anteil geht auf unklare Spezifikation.
 Keine neuen Aufgaben: #951 ist frei (Nacharbeit), #953–#955 warten per `depends_on` darauf; 0 aktive Agenten.
