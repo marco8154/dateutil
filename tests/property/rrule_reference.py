@@ -14,10 +14,18 @@ always bounded by ``count`` or ``until`` so the enumeration terminates.
 the library under test does). This deviates from the literal reading of RFC 5545
 3.3.10, l. 2272-2274 ("DTSTART always counts as the first occurrence") and is
 intended.
+
+``expand_tz`` expands a rule whose ``dtstart`` carries an IANA zone: occurrences
+arise as wall times in that zone (``expand`` on the naive wall clock, then the
+zone attached with ``fold=0``), and ``until`` is an instant compared in UTC. A
+wall time in a DST gap still counts (also for ``count``) and means the instant
+with the offset before the gap, per RFC 5545 3.3.5 as corrected by erratum 4271;
+this is the reading fixed in ``docs/claims.md`` (R-10).
 """
 
 import calendar
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 _FREQS = ("YEARLY", "MONTHLY", "WEEKLY", "DAILY")
 
@@ -187,6 +195,62 @@ def expand(freq: str, dtstart: datetime, *, interval: int = 1,
     if count is not None:
         # COUNT is evaluated after the BYxxx parts. RFC 5545 3.3.10, l. 2418-2420.
         occurrences = occurrences[:count]
+    return occurrences
+
+
+def wall_time_exists(wall: datetime, zone: ZoneInfo) -> bool:
+    """True if the naive ``wall`` time exists in ``zone``.
+
+    A wall time skipped by a DST gap is mapped to a different wall time when
+    it is round-tripped through UTC; normal and ambiguous times round-trip to
+    themselves. RFC 5545 3.3.5 (erratum 4271), reading of docs/claims.md R-10.
+    """
+    aware = wall.replace(tzinfo=zone)
+    return (aware.astimezone(timezone.utc).astimezone(zone).replace(tzinfo=None)
+            == wall)
+
+
+def expand_tz(freq: str, dtstart: datetime, *, count: int | None = None,
+              until: datetime | None = None, **parts) -> list[datetime]:
+    """Return the occurrences of a rule whose ``dtstart`` carries an IANA zone.
+
+    Occurrences arise as wall times in ``dtstart``'s zone (``expand`` on the
+    naive wall clock) and are then stamped with that zone at ``fold=0``: a wall
+    time in a DST gap still counts (also for ``count``) and means the instant
+    with the offset before the gap, an ambiguous one the first occurrence
+    (RFC 5545 3.3.5, erratum 4271; docs/claims.md R-10). ``until`` is an instant
+    and inclusive: a wall occurrence is kept when its UTC instant is ``<=
+    until``. ``parts`` are the keywords of ``expand`` (``interval``, ``wkst``,
+    ``bymonth``, ...) and the result is in the generation order of ``expand``.
+
+    ``dtstart.tzinfo`` must be a ``zoneinfo.ZoneInfo``, ``until`` (when given)
+    must be aware and the wall time of ``dtstart`` must exist; every other
+    input is checked by ``expand``.
+    """
+    zone = dtstart.tzinfo
+    if not isinstance(zone, ZoneInfo):
+        raise ValueError(f"dtstart must carry a zoneinfo.ZoneInfo, got {zone!r}")
+    if until is not None and until.tzinfo is None:
+        raise ValueError("until must be aware (carry a time zone)")
+    wall = dtstart.replace(tzinfo=None, fold=0)
+    if not wall_time_exists(wall, zone):
+        raise ValueError(f"wall time {wall!r} does not exist in {zone.key}")
+
+    if count is not None or until is None:
+        # A wall-clock bound: ``expand`` rejects a missing or doubled bound; no
+        # instant filter is needed, each wall time is stamped directly.
+        return [w.replace(tzinfo=zone, fold=0)
+                for w in expand(freq, wall, count=count, until=until, **parts)]
+
+    # ``until`` is an instant: expand the wall clock with a day of slack (more
+    # than any wall-to-instant shift) and keep only instants at or before it.
+    until_utc = until.astimezone(timezone.utc)
+    slack = until.astimezone(zone).replace(tzinfo=None) + timedelta(days=1)
+    occurrences: list[datetime] = []
+    for naive in expand(freq, wall, until=slack, **parts):
+        occ = naive.replace(tzinfo=zone, fold=0)
+        if occ.astimezone(timezone.utc) <= until_utc:
+            occurrences.append(occ)
     return occurrences
 
 

@@ -5,11 +5,12 @@ or a calendar; the reference module is checked against the RFC, not against
 the library under test.
 """
 
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 import pytest
 
-from rrule_reference import expand, week_numbers
+from rrule_reference import expand, expand_tz, wall_time_exists, week_numbers
 
 
 def test_daily_simple_count():
@@ -910,4 +911,118 @@ def test_byweekno_with_ordinal_byday_raises():
     with pytest.raises(ValueError, match="BYWEEKNO"):
         expand("YEARLY", datetime(2023, 1, 1, 9), count=1,
                byweekno=[1], byweekday=[(0, 1)])
+
+
+def test_wall_time_exists():
+    ny = ZoneInfo("America/New_York")
+    # 02:30 on 2007-03-11 is skipped by the spring-forward gap.
+    assert not wall_time_exists(datetime(2007, 3, 11, 2, 30), ny)
+    assert wall_time_exists(datetime(2007, 3, 10, 2, 30), ny)
+    # 01:30 on 2007-11-04 occurs twice, so it exists.
+    assert wall_time_exists(datetime(2007, 11, 4, 1, 30), ny)
+
+
+def test_expand_tz_gap_new_york():
+    # 2007-03-11 skips 02:00-03:00; fold=0 keeps the pre-gap offset (EST -5), so
+    # 02:30 on the 11th is 07:30 UTC, on the 12th (EDT -4) it is 06:30 UTC.
+    ny = ZoneInfo("America/New_York")
+    result = expand_tz("DAILY", datetime(2007, 3, 10, 2, 30, tzinfo=ny), count=3)
+    assert [w.replace(tzinfo=None, fold=0) for w in result] == [
+        datetime(2007, 3, 10, 2, 30),
+        datetime(2007, 3, 11, 2, 30),
+        datetime(2007, 3, 12, 2, 30),
+    ]
+    assert [w.astimezone(timezone.utc) for w in result] == [
+        datetime(2007, 3, 10, 7, 30, tzinfo=timezone.utc),
+        datetime(2007, 3, 11, 7, 30, tzinfo=timezone.utc),
+        datetime(2007, 3, 12, 6, 30, tzinfo=timezone.utc),
+    ]
+    assert all(w.tzinfo is ny and w.fold == 0 for w in result)
+
+
+def test_expand_tz_ambiguous_hour_new_york():
+    # 2007-11-04 repeats 01:00-02:00; fold=0 picks the first (EDT, -4). UNTIL
+    # 05:30 UTC is inclusive, so the second occurrence (01:30 = 05:30 UTC) stays.
+    ny = ZoneInfo("America/New_York")
+    dtstart = datetime(2007, 11, 3, 1, 30, tzinfo=ny)
+    result = expand_tz("DAILY", dtstart,
+                       until=datetime(2007, 11, 4, 5, 30, tzinfo=timezone.utc))
+    assert [w.astimezone(timezone.utc) for w in result] == [
+        datetime(2007, 11, 3, 5, 30, tzinfo=timezone.utc),
+        datetime(2007, 11, 4, 5, 30, tzinfo=timezone.utc),
+    ]
+    assert result[1].utcoffset() == timedelta(hours=-4)
+    assert result[1].fold == 0
+    # One second earlier drops the second occurrence.
+    assert len(expand_tz("DAILY", dtstart, until=datetime(
+        2007, 11, 4, 5, 29, 59, tzinfo=timezone.utc))) == 1
+
+
+def test_expand_tz_half_hour_lord_howe():
+    # Australia/Lord_Howe springs forward 30 min at 02:00 on 2023-10-01, so
+    # 02:15 is in the gap; fold=0 uses the pre-gap offset (+10:30).
+    lord_howe = ZoneInfo("Australia/Lord_Howe")
+    result = expand_tz("DAILY", datetime(2023, 9, 30, 2, 15, tzinfo=lord_howe),
+                       count=2)
+    assert result[1].replace(tzinfo=None, fold=0) == datetime(2023, 10, 1, 2, 15)
+    assert result[1].astimezone(timezone.utc) == datetime(
+        2023, 9, 30, 15, 45, tzinfo=timezone.utc)
+
+
+def test_expand_tz_midnight_gap_sao_paulo():
+    # America/Sao_Paulo skips 00:00-01:00 on 2018-11-04; fold=0 keeps -3 there,
+    # the 5th (DST -2) is 02:30 UTC.
+    sao_paulo = ZoneInfo("America/Sao_Paulo")
+    result = expand_tz("DAILY", datetime(2018, 11, 3, 0, 30, tzinfo=sao_paulo),
+                       count=3)
+    assert [w.astimezone(timezone.utc) for w in result] == [
+        datetime(2018, 11, 3, 3, 30, tzinfo=timezone.utc),
+        datetime(2018, 11, 4, 3, 30, tzinfo=timezone.utc),
+        datetime(2018, 11, 5, 2, 30, tzinfo=timezone.utc),
+    ]
+
+
+def test_expand_tz_zone_without_dst_matches_expand():
+    # Asia/Kolkata has no transitions, so the wall times equal the naive expand.
+    kolkata = ZoneInfo("Asia/Kolkata")
+    result = expand_tz("MONTHLY", datetime(2024, 1, 31, 9, 0, tzinfo=kolkata),
+                       count=7, bymonthday=[31])
+    assert [w.replace(tzinfo=None, fold=0) for w in result] == expand(
+        "MONTHLY", datetime(2024, 1, 31, 9, 0), count=7, bymonthday=[31])
+    assert all(w.tzinfo is kolkata and w.fold == 0 for w in result)
+
+
+def test_expand_tz_count_includes_gap_occurrence():
+    # The skipped 2007-03-11 02:30 is not dropped: it counts toward COUNT.
+    ny = ZoneInfo("America/New_York")
+    result = expand_tz("DAILY", datetime(2007, 3, 10, 2, 30, tzinfo=ny), count=2)
+    assert len(result) == 2
+    assert result[1].replace(tzinfo=None, fold=0) == datetime(2007, 3, 11, 2, 30)
+
+
+def test_expand_tz_until_in_other_zone():
+    # UNTIL as a Europe/Berlin instant (06:30 CET = 05:30 UTC) is the same
+    # instant as in the UTC case, so both occurrences stay.
+    ny = ZoneInfo("America/New_York")
+    berlin = ZoneInfo("Europe/Berlin")
+    result = expand_tz("DAILY", datetime(2007, 11, 3, 1, 30, tzinfo=ny),
+                       until=datetime(2007, 11, 4, 6, 30, tzinfo=berlin))
+    assert len(result) == 2
+    assert result[-1].astimezone(timezone.utc) == datetime(
+        2007, 11, 4, 5, 30, tzinfo=timezone.utc)
+
+
+def test_expand_tz_input_errors():
+    ny = ZoneInfo("America/New_York")
+    with pytest.raises(ValueError):
+        expand_tz("DAILY", datetime(2007, 3, 10, 2, 30), count=2)  # naive
+    with pytest.raises(ValueError):
+        expand_tz("DAILY", datetime(2007, 3, 10, 2, 30, tzinfo=timezone.utc),
+                  count=2)  # timezone.utc is not a ZoneInfo
+    with pytest.raises(ValueError):
+        expand_tz("DAILY", datetime(2007, 3, 10, 2, 30, tzinfo=ny),
+                  until=datetime(2007, 4, 10, 2, 30))  # naive until
+    with pytest.raises(ValueError):
+        expand_tz("DAILY", datetime(2007, 3, 11, 2, 30, tzinfo=ny),
+                  count=2)  # dtstart wall time inside the DST gap
 
