@@ -1,9 +1,13 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 279, Lead-Dienst)
+Stand: 2026-12-02 (Lead-Zyklus 280, Lead-Dienst)
 
 ## Lage
-Zyklus 279 (Anlass: Abgabe 1316, 0 freie Aufgaben bei 0 aktiven Agenten): **1316 (#952) angenommen**: Lückenfall R-10 (b) bestätigt (New York mit `ZoneInfo`/`tz.gettz`, Berlin vom Lead nachgerechnet: 01:00Z/01:30Z doppelt), strict xfail + Berichtsentwurf `docs/reports/r10b-gap-instant-order.md`; ungenutztes `_ZONES` im Test (Kleinigkeit, kein eigener Task). **1317 (#949)** inhaltlich geprüft und gut (Sollwerte a–i nachgerechnet), Annahme vom System abgewiesen (Pipeline-Prüfung läuft): im nächsten Zyklus annehmen. 5 Aufgaben warten über `depends_on` auf #949 (Engpass „dependencies“), darum keine neuen geschnitten.
+Zyklus 280 (Anlass: Abgabe 1317, 0 freie Aufgaben bei 0 aktiven Agenten): **1317 (#949) angenommen** (Sollwerte a–i schon in Zyklus 279 nachgerechnet, Pipeline grün). #949 und #952 stehen im Merge-Zug; nach dem Merge von #949 werden #950/#951 automatisch frei, danach #953–#955. Keine neuen Aufgaben geschnitten: der Engpass ist `dependencies`, nicht fehlender Schnitt, und es sind keine Agenten aktiv.
+Nächste Schritte: nach Merge #952 Bericht r10b nachführen (Ruling Zyklus 279), Abzeichnung anfragen; Abgaben #950/#951 prüfen; nach #953–#955 Aufgabe `docs/limitations.md` Zeile R-10 schneiden.
+
+### Zyklus 279
+(Anlass: Abgabe 1316, 0 freie Aufgaben bei 0 aktiven Agenten): **1316 (#952) angenommen**: Lückenfall R-10 (b) bestätigt (New York mit `ZoneInfo`/`tz.gettz`, Berlin vom Lead nachgerechnet: 01:00Z/01:30Z doppelt), strict xfail + Berichtsentwurf `docs/reports/r10b-gap-instant-order.md`; ungenutztes `_ZONES` im Test (Kleinigkeit, kein eigener Task). **1317 (#949)** inhaltlich geprüft und gut (Sollwerte a–i nachgerechnet), Annahme vom System abgewiesen (Pipeline-Prüfung läuft): im nächsten Zyklus annehmen. 5 Aufgaben warten über `depends_on` auf #949 (Engpass „dependencies“), darum keine neuen geschnitten.
 Duplikatsuche R-10 (b) (Lead, Websuche ohne `gh`): kein Issue/PR in dateutil/dateutil zu doppelten Zeitpunkten an der Lücke; verwandt #88, #102, #275. Ergebnis in `docs/claims.md` R-10.
 Lead-Beobachtung: der Docstring von `rrule` (`src/dateutil/rrule.py` Z. 332–339) zitiert 3.3.10 vor Erratum 4271 (Lückentermine „MUST be ignored and MUST NOT be counted“), `rrule` liefert und zählt sie aber. Der Berichtsentwurf sagt bisher nur „dateutil follows that reading“ (Erratum).
 Ruling: der Berichtsentwurf R-10 (b) wird nach dem Merge von #952 vom Lead nachgeführt (Docstring-Widerspruch als eigentlicher Befund vorn, doppelte Zeitpunkte als Folge, Duplikatsuche, Reproduktion auf upstream-master offen) und erst dann der Visionärin / dem Visionär zur Abzeichnung vorgelegt. Grund: ein Docstring-Widerspruch ist ein dokumentierter Vertrag, die Duplikate allein nur eine Erwartung. Kosten bei Irrtum: ein Zyklus Verzögerung beim Bericht.
