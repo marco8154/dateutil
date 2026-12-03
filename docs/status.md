@@ -1,8 +1,11 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 291, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 292, Lead-Dienst)
 
 ## Lage
+Zyklus 292 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings. Die zwei offenen Nachrichten sind die eigenen Anfragen an die Visionärin / den Visionär, beide noch unbeantwortet; nichts zu entscheiden. #966 steht noch im Merge-Zug (`origin/master` = `4ccd757`), „Stand:“ in `docs/limitations.md` deshalb noch nicht nachgezogen. Ruling unten gilt: keine neuen Aufgaben vor der Antwort auf 182.
+
+### Zyklus 291
 Zyklus 291 (Anlass: Abgabe 1343, 0 freie Aufgaben bei 0 aktiven Agenten): **1343 (#966) angenommen**: Raum R-10 (a) wie `docs/claims.md` Z. 63 mit sechs Schlüsseln, `wall_time_exists`/`_gap_candidate_after_until` richtig zugeordnet, alle Prozentzahlen gegen `docs/runs/r10-seed*.md` geprüft. #969 ist auf master (`ef138c5`). **M7 13/13**, Schätzung auf 13 gesetzt.
 Eigene Arbeit: beide Funde R-10 (a) und (b) auf upstream master `261e2913` (2026-11-17, `git fetch` ohne `gh`) reproduziert, Ausgabe gleich, mit ZoneInfo und gettz; Abschnitte „Duplicate search“ und „Upstream reproduction“ in beiden Berichten nachgeführt (allenporter/ical#770 als Verwandter in r10b).
 Angefragt: **Nachricht 181** (approval): M7 abzeichnen und beide Funde als ein upstream-Issue melden (gleiche Wurzel: Tagestermine in Wandzeit- statt Zeitpunkt-Reihenfolge); `gh`-Gegenprobe macht die Visionärin / der Visionär. **Nachricht 182** (question): M8-Richtung, Empfehlung C (Abschluss/Veröffentlichung), danach A (HOURLY/MINUTELY/SECONDLY mit Zone).
