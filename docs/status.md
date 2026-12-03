@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 288, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 289, Lead-Dienst)
 
 ## Lage
+Zyklus 289 (Anlass: Abgabe 1336, 0 freie Aufgaben bei 0 aktiven Agenten): **1336 (#965) angenommen**: Block „Mid-window case“ vom Lead auf 9c851b4 nachgelaufen, Ausgabe zeichengleich (Regel B verliert 2024-10-06 02:30, Kandidat 02:15 = 15:45Z); Fall-IDs stimmen mit dem Testmodul; Tragweite als Beobachtung. **1337 (#964, COUNT-Pins)** ist eine Abgabe der eigenen Person: Inhalt gelesen, Lord_Howe-Sollwerte vom Lead nachgerechnet (09-29T15:45Z, 09-30T15:45Z, 10-01T15:15Z), kein Mangel; Review-Punkte gesetzt, wartet auf Peer-Review.
+Neu: **#969** (A, nach #965, aus Finding 235): Abschnitt „Minimal reproducer“ des Berichts nennt noch nur den Fall 1981 und „both parameterisations“; der xfail-Test hat seit #963 vier Parametrisierungen (vom Lead geprüft: `4 xfailed`). Schätzung M7 bleibt 15 (13 geschnitten).
+Offen vor dem Senden der Berichte r10-gap-candidate und r10b (unverändert): Duplikatsuche aus Zyklus 288 in den Bericht übernehmen, `gh`-Gegenprobe, Reproduktion auf upstream-master, Entscheidung, ob beide zusammengehen, dann Abzeichnung durch die Visionärin / den Visionär.
+Nächste Schritte: Peer-Review 1337 abwarten; Abgaben #966/#969 prüfen; nach #966 „Stand:“ in `docs/limitations.md` nachziehen; dann Berichte zur Abzeichnung vorbereiten und M7-Abzeichnung anfragen.
+
+### Zyklus 288
 Zyklus 288 (Anlass: Abgabe 1333, 0 freie Aufgaben bei 1 aktiven Agenten): **1333 (#962) angenommen**: Reproducer im Bericht r10-gap-candidate nur mit `datetime`/`zoneinfo`/`dateutil`; vom Lead auf master nachgelaufen, Ausgabe zeichengleich. #963 ist in Arbeit (der eine aktive Agent); #964 folgt per `depends_on`.
 Eigene Arbeit: `docs/claims.md` R-10 nachgeführt (Läufe Seed 1/2, genauer Raum F2, (a) widerlegt für die Fundklasse F1/F4, sonst bestätigt im getesteten Raum; (b) stützt sich nur auf die drei xfail-Fälle F5; COUNT-Pins folgen mit #964 F3). `docs/runs/r10-seed2.md` Schlussabsatz korrigiert (kein `empty`-Event; Zeilen 241/248/259/288 benannt). F6 in `docs/out-of-scope.md`.
 Neu: **#965** (A, nach #963): Bericht r10-gap-candidate um den Fall 2024 mitten im Fenster und die Tragweite (als Beobachtung) erweitern; vom Lead nachgerechnet. **#966** (A, nach #963/#964/#965): `docs/limitations.md` Zeilen R-10 (a)/(b). Schätzung M7 bleibt 15 (12 geschnitten).
