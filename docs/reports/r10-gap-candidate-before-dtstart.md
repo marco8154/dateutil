@@ -12,22 +12,53 @@ R-10 (a): for rules like R-7 (YEARLY/MONTHLY/WEEKLY/DAILY, plain or ordinal `byw
 
 ## Reproducer
 
+Needs only the standard library and `dateutil`; no project test code.
+
 ```python
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
-from dateutil.rrule import DAILY, rrule
-from tests.property.rrule_reference import expand_tz
 
-# Australia/Lord_Howe changes offset at 1981-03-01T00:00Z (wall 00:00).
-dtstart = datetime(1981, 3, 1, 0, 30, tzinfo=ZoneInfo("Australia/Lord_Howe"))
-until = dtstart.astimezone(timezone.utc)  # 1981-02-28T14:00Z
-kw = dict(freq=DAILY, dtstart=dtstart, byhour=[0], byminute=[15, 30],
-          until=until)
-print(expand_tz("DAILY", dtstart, until=until, byhour=[0], byminute=[15, 30]))
-# [1981-03-01 00:30+10:30]  (instant == UNTIL, kept)
-print(list(rrule(**kw)))
-# []                        (00:15 -> 14:15Z > UNTIL stops _iter first)
+from dateutil import tz
+from dateutil.rrule import DAILY, rrule
+
+# Australia/Lord_Howe changes offset at 1981-03-01T00:00Z: wall times between
+# 00:00 and 00:30 do not exist; the pre-gap offset is +10:00, the post-gap
+# offset is +10:30.
+until = datetime(1981, 3, 1, 0, 30,
+                  tzinfo=ZoneInfo("Australia/Lord_Howe")).astimezone(timezone.utc)
+
+for name, zone in [("ZoneInfo", ZoneInfo("Australia/Lord_Howe")),
+                   ("tz.gettz", tz.gettz("Australia/Lord_Howe"))]:
+    dtstart = datetime(1981, 3, 1, 0, 30, tzinfo=zone)
+    a = list(rrule(DAILY, dtstart=dtstart, byhour=[0], byminute=[30],
+                   until=until))
+    b = list(rrule(DAILY, dtstart=dtstart, byhour=[0], byminute=[15, 30],
+                   until=until))
+    print(name, "UNTIL:", until)
+    print(name, "A (byminute=[30]):", a)
+    print(name, "B (byminute=[15, 30]):", b)
+    print(name, "gap candidate 00:15:",
+          datetime(1981, 3, 1, 0, 15, tzinfo=zone).astimezone(timezone.utc))
 ```
+
+Output, verbatim:
+
+```
+ZoneInfo UNTIL: 1981-02-28 14:00:00+00:00
+ZoneInfo A (byminute=[30]): [datetime.datetime(1981, 3, 1, 0, 30, tzinfo=zoneinfo.ZoneInfo(key='Australia/Lord_Howe'))]
+ZoneInfo B (byminute=[15, 30]): []
+ZoneInfo gap candidate 00:15: 1981-02-28 14:15:00+00:00
+tz.gettz UNTIL: 1981-02-28 14:00:00+00:00
+tz.gettz A (byminute=[30]): [datetime.datetime(1981, 3, 1, 0, 30, tzinfo=tzfile('/usr/share/zoneinfo/Australia/Lord_Howe'))]
+tz.gettz B (byminute=[15, 30]): []
+tz.gettz gap candidate 00:15: 1981-02-28 14:15:00+00:00
+```
+
+Rule A returns `dtstart` (its instant equals inclusive `UNTIL`); rule B, which
+differs only in `byminute`, returns `[]` even though `dtstart` still matches
+it: the earlier wall candidate `00:15` lies in the gap, keeps the pre-gap
+offset and maps to `14:15Z`, after `UNTIL`. Run with Python 3.13.18
+(main, Nov  5 2026, 07:59:38) [GCC 14.2.0], dateutil 4.0.0, tzdata 2026.6.
 
 ## Expected versus actual
 
