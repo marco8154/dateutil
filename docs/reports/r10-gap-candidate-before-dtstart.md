@@ -136,7 +136,11 @@ Outputs:
 
 ## Duplicate search
 
-Duplicate search: pending (lead). No issue or pull request in dateutil/dateutil about a zone-aware `rrule` losing an occurrence because a wall-clock candidate maps after `UNTIL` was found yet.
+Lead, cycles 284, 288 and 290 (web search without `gh`): no issue or pull request in dateutil/dateutil about a zone-aware `rrule` losing an occurrence before `UNTIL` at a DST gap, or about `Australia/Lord_Howe`. Related but different: #620 (naive `UNTIL` against an aware `DTSTART`, fixed in 2.7.1), #652, #102/#641 (pytz). Still to do before sending: a `gh` search in all states ("until DST", "until gap", "until tzinfo", "Lord_Howe").
+
+## Upstream reproduction
+
+Both reproducers above give the same output on upstream `master` 261e2913961865300032cf30df1d59f4f0ff6f1a (2026-11-17), with `ZoneInfo` and `tz.gettz` (lead, cycle 291).
 
 ## Test
 

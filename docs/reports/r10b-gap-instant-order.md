@@ -45,9 +45,13 @@ print(instants)
 - RFC 5545 3.3.10, `docs/sources/rfc5545.txt` l. 2382-2386 (replaced by Verified Errata 4271): originally required nonexistent local times to be ignored and not counted.
 - Verified Errata 4271 (3.3.10), `docs/sources/rfc5545-errata.md`: nonexistent local times are handled as specified in Section 3.3.5 instead of being ignored. Major clients (Calendar.app, Google Calendar) behave the same way.
 
-## Duplicate search (lead, cycle 279, web search without `gh`)
+## Duplicate search (lead, cycles 279 and 290, web search without `gh`)
 
-No issue or pull request in dateutil/dateutil about repeated instants across a DST gap was found. Related: #88, #102, #275 (the search result shows a maintainer comment that rules with a zone are hardly supported; check its wording before sending). Still to do before sending: a `gh` search in all states with several phrasings (AGENTS.md) and a reproduction on current upstream `master` with its commit hash.
+No issue or pull request in dateutil/dateutil about repeated instants across a DST gap was found. Related: #88, #102, #275 (the search result shows a maintainer comment that rules with a zone are hardly supported; check its wording before sending). Outside dateutil: allenporter/ical#770 (`rruleset` orders by wall time and ignores `fold` at fall-back; another project). Still to do before sending: a `gh` search in all states with several phrasings (AGENTS.md).
+
+## Upstream reproduction
+
+The reproducer above gives the same output on upstream `master` 261e2913961865300032cf30df1d59f4f0ff6f1a (2026-11-17) (lead, cycle 291).
 
 ## Docstring
 

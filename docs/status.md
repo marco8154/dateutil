@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 290, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 291, Lead-Dienst)
 
 ## Lage
+Zyklus 291 (Anlass: Abgabe 1343, 0 freie Aufgaben bei 0 aktiven Agenten): **1343 (#966) angenommen**: Raum R-10 (a) wie `docs/claims.md` Z. 63 mit sechs Schlüsseln, `wall_time_exists`/`_gap_candidate_after_until` richtig zugeordnet, alle Prozentzahlen gegen `docs/runs/r10-seed*.md` geprüft. #969 ist auf master (`ef138c5`). **M7 13/13**, Schätzung auf 13 gesetzt.
+Eigene Arbeit: beide Funde R-10 (a) und (b) auf upstream master `261e2913` (2026-11-17, `git fetch` ohne `gh`) reproduziert, Ausgabe gleich, mit ZoneInfo und gettz; Abschnitte „Duplicate search“ und „Upstream reproduction“ in beiden Berichten nachgeführt (allenporter/ical#770 als Verwandter in r10b).
+Angefragt: **Nachricht 181** (approval): M7 abzeichnen und beide Funde als ein upstream-Issue melden (gleiche Wurzel: Tagestermine in Wandzeit- statt Zeitpunkt-Reihenfolge); `gh`-Gegenprobe macht die Visionärin / der Visionär. **Nachricht 182** (question): M8-Richtung, Empfehlung C (Abschluss/Veröffentlichung), danach A (HOURLY/MINUTELY/SECONDLY mit Zone).
+Ruling (gilt weiter): keine neuen Aufgaben ohne M8-Entscheidung — warum: Umfang gehört der Visionärin / dem Visionär — Kosten bei Irrtum: Leerlauf, 0 aktive Agenten.
+Nächste Schritte: nach dem Merge von #966 „Stand:“ in `docs/limitations.md` nachziehen; Antwort 181 → gemeinsamen Issue-Entwurf aus beiden Berichten schreiben; Antwort 182 → M8 schneiden.
+
+### Zyklus 290
 Zyklus 290 (Anlass: Abgaben 1340/1341, 0 freie Aufgaben bei 0 aktiven Agenten): **#964 ist auf master** (`ce3ebcc`). **1341 (#966) zur Nacharbeit**: Zahlen stimmen mit `docs/runs/r10-seed*.md`, Zeile R-10 (b), Berichtseinträge und „Nicht untersucht“ richtig und bleiben; in der Zeile R-10 (a) fehlt der genaue Raum aus F2, und „`dtstart` in einer Lücke“ ist `_gap_candidate_after_until` zugeordnet statt `wall_time_exists` (Test Z. 271/284). **1340 (#969)** ist eine Abgabe der eigenen Person: Diff gelesen, UNTIL `2024-10-05T15:30Z` gegen `mid_window_2024` (dtstart 15:30Z + 1 Tag) nachgerechnet, kein Mangel; Review-Punkte nicht mehr setzbar (schon im Peer-Review).
 Duplikatsuche r10-gap-candidate, zweite Runde (Lead, zwei Websuchen ohne `gh`): weiter kein Issue/PR in dateutil/dateutil zu Terminverlust vor UNTIL an einer Lücke oder zu Lord_Howe. Neu als Verwandter für r10b: allenporter/ical#770 (`rruleset` ordnet per `heapq` nach Wandzeit, ignoriert `fold`, an der Rückstellung; fremdes Projekt, nicht dateutil) — vor dem Senden des r10b-Berichts lesen und ggf. als „Related“ nennen. `gh`-Gegenprobe bleibt offen.
 Keine neuen Aufgaben: M7 hat nur noch #966 (Nacharbeit) und #969 (Peer-Review); der Rest ist Lead-Arbeit (Berichte, Abzeichnung).
