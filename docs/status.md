@@ -1,9 +1,9 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 297, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 298, Lead-Dienst)
 
 ## Lage
-Zyklus 296 und 297 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
+Zyklus 296 bis 298 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
 Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — bei 0 aktiven Agenten bringen sie ohnehin nichts voran — Kosten bei Irrtum: Leerlauf.
 Nächste Schritte: Antwort 181 → Entwurf der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
 
