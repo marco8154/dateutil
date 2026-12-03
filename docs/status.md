@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 294, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 295, Lead-Dienst)
 
 ## Lage
+Zyklus 295 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben; 181 und 182 weiter ohne Antwort. Eigene Arbeit: gemeinsamer Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` (beide Funde, ein Reproducer mit New York und Lord_Howe 2024, vom Lead auf master nachgelaufen, Ausgabe im Entwurf zeichengleich; Hintergrund im details-Block). Status dort: Entwurf, nicht freigegeben.
+Ruling: Entwurf vor der Antwort auf 181 schreiben — warum: umkehrbar, nur im Fork, verkürzt den Weg nach dem Ja — Kosten bei Irrtum: eine Datei löschen, falls zwei getrennte Issues gewünscht sind.
+Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — Kosten bei Irrtum: Leerlauf bei 0 aktiven Agenten.
+Nächste Schritte: Antwort 181 → Entwurf der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 294
 Zyklus 294 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings, kein Vorschau-Feedback. 181 und 182 sind weiter die eigenen, unbeantworteten Anfragen an die Visionärin / den Visionär; nichts zu entscheiden. Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — Kosten bei Irrtum: Leerlauf bei 0 aktiven Agenten.
 Nächste Schritte: Antwort 181 → gemeinsamen Issue-Entwurf aus `docs/reports/r10-gap-candidate-before-dtstart.md` und `docs/reports/r10b-gap-instant-order.md` schreiben; Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
 
