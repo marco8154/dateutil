@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 295, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 296, Lead-Dienst)
 
 ## Lage
+Zyklus 296 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
+Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — bei 0 aktiven Agenten bringen sie ohnehin nichts voran — Kosten bei Irrtum: Leerlauf.
+Nächste Schritte: Antwort 181 → Entwurf der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 295
 Zyklus 295 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben; 181 und 182 weiter ohne Antwort. Eigene Arbeit: gemeinsamer Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` (beide Funde, ein Reproducer mit New York und Lord_Howe 2024, vom Lead auf master nachgelaufen, Ausgabe im Entwurf zeichengleich; Hintergrund im details-Block). Status dort: Entwurf, nicht freigegeben.
 Ruling: Entwurf vor der Antwort auf 181 schreiben — warum: umkehrbar, nur im Fork, verkürzt den Weg nach dem Ja — Kosten bei Irrtum: eine Datei löschen, falls zwei getrennte Issues gewünscht sind.
 Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — Kosten bei Irrtum: Leerlauf bei 0 aktiven Agenten.
