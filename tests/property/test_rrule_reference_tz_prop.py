@@ -134,23 +134,28 @@ def _rrule_parts(kw):
     return parts
 
 
-def _gap_candidate_after_until(dtstart, until, byhour=None, byminute=None,
-                               bysecond=None):
-    """True if a wall-clock candidate on DTSTART's date maps (fold=0) to an
-    instant after UNTIL, so rrule stops at ``res > until`` in ``_iter`` before
-    a later valid occurrence (docs/reports/r10-gap-candidate-before-dtstart.md)."""
+def _gap_candidate_after_until(exp, until, byhour, byminute, bysecond, dtstart):
+    """True if, on a date of *exp*, a wall-clock candidate earlier than that
+    date's last occurrence maps (fold=0) to an instant after UNTIL, so rrule
+    stops at ``res > until`` in ``_iter`` before that occurrence
+    (docs/reports/r10-gap-candidate-before-dtstart.md)."""
     hours = sorted(byhour) if byhour else [dtstart.hour]
     minutes = sorted(byminute) if byminute else [dtstart.minute]
     seconds = sorted(bysecond) if bysecond else [dtstart.second]
-    day = dtstart.date()
-    zone = dtstart.tzinfo
-    for hour in hours:
-        for minute in minutes:
-            for second in seconds:
-                cand = datetime.combine(day, time(hour, minute, second)).replace(
-                    tzinfo=zone)
-                if cand.astimezone(UTC) > until:
-                    return True
+    zone = exp[0].tzinfo if exp else dtstart.tzinfo
+    last = {}
+    for d in exp:
+        wall = d.replace(tzinfo=None)
+        last[wall.date()] = max(last.get(wall.date(), wall), wall)
+    for day, latest in last.items():
+        for hour in hours:
+            for minute in minutes:
+                for second in seconds:
+                    cand = datetime.combine(day, time(hour, minute, second))
+                    if (cand < latest and
+                            cand.replace(tzinfo=zone, fold=0).astimezone(UTC)
+                            > until):
+                        return True
     return False
 
 
@@ -243,15 +248,15 @@ def test_rrule_matches_reference_tz(source, kw):
         if until is None:
             until = dtstart.astimezone(UTC) + timedelta(days=kw["d"])
         dtstart_rrule = kw["dtstart"].replace(tzinfo=zone_rrule)
-        if _gap_candidate_after_until(dtstart, until, kw["byhour"],
-                                      kw["byminute"], kw["bysecond"]):
-            assume(False)
         try:
             exp = _expand(kw, until)
         except ValueError:
             assume(False)
         if not exp:
             event("empty")
+            assume(False)
+        if _gap_candidate_after_until(exp, until, kw["byhour"], kw["byminute"],
+                                      kw["bysecond"], dtstart):
             assume(False)
         instants = [d.astimezone(UTC) for d in exp]
         if len(instants) != len(set(instants)):
@@ -334,24 +339,59 @@ def test_pins_cross_a_transition(name):
         for w in walls)
 
 
+# Rules where an earlier wall candidate maps (fold=0) after UNTIL ahead of a
+# valid occurrence: (wall dtstart, byhour, byminute, days from dtstart to UNTIL).
+GAP_CANDIDATE_CASES = [
+    # Lord_Howe springs forward on 1981-03-01 (offset changes at 00:00 UTC).
+    # 00:15 on DTSTART's day maps after UNTIL; 00:30 (== UNTIL) is lost.
+    pytest.param(datetime(1981, 3, 1, 0, 30), [0], [15, 30], 0,
+                 id="dtstart_day_1981"),
+    # Lord_Howe gap 2024-10-06 02:00-02:30: 02:15 that day maps to 15:45Z,
+    # after UNTIL 15:30Z; 02:30 (== UNTIL) is lost.
+    pytest.param(datetime(2024, 10, 5, 2, 0), [2], [15, 30], 1,
+                 id="mid_window_2024"),
+]
+
+
+def _gap_case(wall, days):
+    zone = ZoneInfo.no_cache("Australia/Lord_Howe")
+    return zone, wall.replace(tzinfo=zone).astimezone(UTC) + timedelta(days=days)
+
+
 @pytest.mark.rrule
 @pytest.mark.xfail(
     strict=True,
     reason="docs/reports/r10-gap-candidate-before-dtstart.md",
 )
+@pytest.mark.parametrize("wall, byhour, byminute, days", GAP_CANDIDATE_CASES)
 @pytest.mark.parametrize("zone_factory", [ZoneInfo.no_cache, tz.gettz])
-def test_until_gap_candidate_before_dtstart(zone_factory):
-    # Lord_Howe springs forward on 1981-03-01 (offset changes at 00:00 UTC).
-    # dtstart 1981-03-01 00:30, byhour=[0], byminute=[15, 30], until = the
-    # dtstart instant (1981-02-28 14:00 UTC). The earlier wall candidate 00:15
-    # maps to an instant after UNTIL, so rrule stops at ``res > until`` in
-    # ``_iter`` before reaching the later, valid 00:30 occurrence. expand_tz
-    # keeps it (instant == UNTIL, inclusive); rrule loses it.
-    key = "Australia/Lord_Howe"
-    wall = datetime(1981, 3, 1, 0, 30)
-    until = wall.replace(tzinfo=ZoneInfo.no_cache(key)).astimezone(UTC)
-    exp = expand_tz("DAILY", wall.replace(tzinfo=ZoneInfo.no_cache(key)),
-                    until=until, byhour=[0], byminute=[15, 30])
-    got = list(rrule(DAILY, dtstart=wall.replace(tzinfo=zone_factory(key)),
-                     until=until, byhour=[0], byminute=[15, 30]))
+def test_until_gap_candidate_before_dtstart(zone_factory, wall, byhour,
+                                            byminute, days):
+    # rrule stops at ``res > until`` in ``_iter`` on the earlier wall
+    # candidate; expand_tz keeps the later one (instant == UNTIL, inclusive).
+    zone, until = _gap_case(wall, days)
+    exp = expand_tz("DAILY", wall.replace(tzinfo=zone), until=until,
+                    byhour=byhour, byminute=byminute)
+    got = list(rrule(DAILY, dtstart=wall.replace(
+        tzinfo=zone_factory("Australia/Lord_Howe")), until=until,
+        byhour=byhour, byminute=byminute))
     assert [d.astimezone(UTC) for d in got] == [d.astimezone(UTC) for d in exp]
+
+
+@pytest.mark.rrule
+def test_gap_candidate_exclusion_scope():
+    """The exclusion hits both finding cases and none of the PINS."""
+    for case in GAP_CANDIDATE_CASES:
+        wall, byhour, byminute, days = case.values
+        zone, until = _gap_case(wall, days)
+        dtstart = wall.replace(tzinfo=zone)
+        exp = expand_tz("DAILY", dtstart, until=until, byhour=byhour,
+                        byminute=byminute)
+        assert _gap_candidate_after_until(exp, until, byhour, byminute, None,
+                                          dtstart), case.id
+    for name, kw in PINS.items():
+        exp = _expand(kw, kw["until"])
+        dtstart = kw["dtstart"].replace(tzinfo=ZoneInfo.no_cache(kw["key"]))
+        assert not _gap_candidate_after_until(
+            exp, kw["until"], kw["byhour"], kw["byminute"], kw["bysecond"],
+            dtstart), name
