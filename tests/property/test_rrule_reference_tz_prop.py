@@ -219,6 +219,32 @@ PINS = {
     "monthly_berlin_last_sun": PIN_MONTHLY_BERLIN_LAST_SUN,
 }
 
+# COUNT-bounded pins whose occurrences include a gap wall time, which counts
+# towards COUNT (ruling point (2) of docs/claims.md R-10). The zone kind is
+# parametrized by the test.
+COUNT_PINS = {
+    # 2007-03-11 02:30 is in the gap: 03-09T07:30Z, 03-10T07:30Z,
+    # 03-11T07:30Z, 03-12T06:30Z.
+    "count_ny_gap": {
+        "freq": DAILY, "key": "America/New_York",
+        "dtstart": datetime(2007, 3, 9, 2, 30),
+        "d": 0, "interval": 1, "wkst": 0,
+        "byhour": None, "byminute": None, "bysecond": None,
+        "byweekday": None,
+        "count": 4,
+    },
+    # Gap 2023-10-01 02:00-02:30; 2023-10-01 02:15 keeps +10:30:
+    # 2023-09-29T15:45Z, 2023-09-30T15:45Z, 2023-10-01T15:15Z.
+    "count_lh_gap30": {
+        "freq": DAILY, "key": "Australia/Lord_Howe",
+        "dtstart": datetime(2023, 9, 30, 2, 15),
+        "d": 0, "interval": 1, "wkst": 0,
+        "byhour": None, "byminute": None, "bysecond": None,
+        "byweekday": None,
+        "count": 3,
+    },
+}
+
 
 def _expand(kw, until):
     return expand_tz(FREQ_NAMES[kw["freq"]], kw["dtstart"].replace(
@@ -318,6 +344,44 @@ def test_rrule_matches_reference_tz_count(source, kw, data):
                          **_rrule_parts(kw)))
         assert [d.replace(tzinfo=None) for d in got] == walls
         assert [d.astimezone(UTC) for d in got] == instants
+
+
+def _expand_count(kw):
+    return expand_tz(FREQ_NAMES[kw["freq"]], kw["dtstart"].replace(
+        tzinfo=ZoneInfo.no_cache(kw["key"])), count=kw["count"], **_parts(kw))
+
+
+@pytest.mark.rrule
+@pytest.mark.parametrize("zone_factory", [ZoneInfo.no_cache, tz.gettz],
+                         ids=["zoneinfo", "gettz"])
+@pytest.mark.parametrize("name", COUNT_PINS)
+@pytest.mark.parametrize("source", TZ_SOURCES)
+def test_rrule_matches_reference_tz_count_pins(source, name, zone_factory):
+    """R-10 (a) with COUNT: a gap wall time counts in rrule as in expand_tz."""
+    _skip_unavailable(source)
+    with tz_source_context(source):
+        kw = COUNT_PINS[name]
+        exp = _expand_count(kw)
+        walls = [d.replace(tzinfo=None) for d in exp]
+        instants = [d.astimezone(UTC) for d in exp]
+        dtstart_rrule = kw["dtstart"].replace(tzinfo=zone_factory(kw["key"]))
+        got = list(rrule(kw["freq"], dtstart=dtstart_rrule, count=kw["count"],
+                         **_rrule_parts(kw)))
+        assert [d.replace(tzinfo=None) for d in got] == walls
+        assert [d.astimezone(UTC) for d in got] == instants
+
+
+@pytest.mark.rrule
+@pytest.mark.parametrize("name", COUNT_PINS)
+def test_count_pins_hit_a_gap(name):
+    """Every COUNT pin has *count* distinct instants, one on a gap wall time."""
+    kw = COUNT_PINS[name]
+    zone = ZoneInfo.no_cache(kw["key"])
+    exp = _expand_count(kw)
+    assert len(exp) == kw["count"]
+    assert any(not wall_time_exists(d.replace(tzinfo=None), zone) for d in exp)
+    instants = [d.astimezone(UTC) for d in exp]
+    assert len(instants) == len(set(instants))
 
 
 @pytest.mark.rrule
