@@ -1,8 +1,12 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 292, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 293, Lead-Dienst)
 
 ## Lage
+Zyklus 293 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. **#966 ist auf master** (`a6e0a15`); eigene Arbeit: „Stand:“ in `docs/limitations.md` auf `a6e0a15` nachgezogen. M7 liegt damit vollständig auf master. Beide offenen Nachrichten sind die eigenen Anfragen an die Visionärin / den Visionär (181 approval: M7 abzeichnen + ein gemeinsames upstream-Issue; 182 question: M8-Richtung, Empfehlung C), weiter ohne Antwort. Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — Kosten bei Irrtum: Leerlauf bei 0 aktiven Agenten.
+Nächste Schritte: Antwort 181 → gemeinsamen Issue-Entwurf aus `docs/reports/r10-gap-candidate-before-dtstart.md` und `docs/reports/r10b-gap-instant-order.md` schreiben; Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 292
 Zyklus 292 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings. Die zwei offenen Nachrichten sind die eigenen Anfragen an die Visionärin / den Visionär, beide noch unbeantwortet; nichts zu entscheiden. #966 steht noch im Merge-Zug (`origin/master` = `4ccd757`), „Stand:“ in `docs/limitations.md` deshalb noch nicht nachgezogen. Ruling unten gilt: keine neuen Aufgaben vor der Antwort auf 182.
 
 ### Zyklus 291
