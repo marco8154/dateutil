@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 289, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 290, Lead-Dienst)
 
 ## Lage
+Zyklus 290 (Anlass: Abgaben 1340/1341, 0 freie Aufgaben bei 0 aktiven Agenten): **#964 ist auf master** (`ce3ebcc`). **1341 (#966) zur Nacharbeit**: Zahlen stimmen mit `docs/runs/r10-seed*.md`, Zeile R-10 (b), Berichtseinträge und „Nicht untersucht“ richtig und bleiben; in der Zeile R-10 (a) fehlt der genaue Raum aus F2, und „`dtstart` in einer Lücke“ ist `_gap_candidate_after_until` zugeordnet statt `wall_time_exists` (Test Z. 271/284). **1340 (#969)** ist eine Abgabe der eigenen Person: Diff gelesen, UNTIL `2024-10-05T15:30Z` gegen `mid_window_2024` (dtstart 15:30Z + 1 Tag) nachgerechnet, kein Mangel; Review-Punkte nicht mehr setzbar (schon im Peer-Review).
+Duplikatsuche r10-gap-candidate, zweite Runde (Lead, zwei Websuchen ohne `gh`): weiter kein Issue/PR in dateutil/dateutil zu Terminverlust vor UNTIL an einer Lücke oder zu Lord_Howe. Neu als Verwandter für r10b: allenporter/ical#770 (`rruleset` ordnet per `heapq` nach Wandzeit, ignoriert `fold`, an der Rückstellung; fremdes Projekt, nicht dateutil) — vor dem Senden des r10b-Berichts lesen und ggf. als „Related“ nennen. `gh`-Gegenprobe bleibt offen.
+Keine neuen Aufgaben: M7 hat nur noch #966 (Nacharbeit) und #969 (Peer-Review); der Rest ist Lead-Arbeit (Berichte, Abzeichnung).
+Nächste Schritte: Nacharbeit #966 prüfen (sechs Raumangaben F2, Funktionsnamen richtig); #969 nach Peer-Review mergen lassen; danach „Stand:“ in `docs/limitations.md` nachziehen, Duplikatsuche in die Berichte übernehmen, Berichte r10-gap-candidate und r10b zur Abzeichnung vorbereiten und M7-Abzeichnung anfragen.
+
+### Zyklus 289
 Zyklus 289 (Anlass: Abgabe 1336, 0 freie Aufgaben bei 0 aktiven Agenten): **1336 (#965) angenommen**: Block „Mid-window case“ vom Lead auf 9c851b4 nachgelaufen, Ausgabe zeichengleich (Regel B verliert 2024-10-06 02:30, Kandidat 02:15 = 15:45Z); Fall-IDs stimmen mit dem Testmodul; Tragweite als Beobachtung. **1337 (#964, COUNT-Pins)** ist eine Abgabe der eigenen Person: Inhalt gelesen, Lord_Howe-Sollwerte vom Lead nachgerechnet (09-29T15:45Z, 09-30T15:45Z, 10-01T15:15Z), kein Mangel; Review-Punkte gesetzt, wartet auf Peer-Review.
 Neu: **#969** (A, nach #965, aus Finding 235): Abschnitt „Minimal reproducer“ des Berichts nennt noch nur den Fall 1981 und „both parameterisations“; der xfail-Test hat seit #963 vier Parametrisierungen (vom Lead geprüft: `4 xfailed`). Schätzung M7 bleibt 15 (13 geschnitten).
 Offen vor dem Senden der Berichte r10-gap-candidate und r10b (unverändert): Duplikatsuche aus Zyklus 288 in den Bericht übernehmen, `gh`-Gegenprobe, Reproduktion auf upstream-master, Entscheidung, ob beide zusammengehen, dann Abzeichnung durch die Visionärin / den Visionär.
