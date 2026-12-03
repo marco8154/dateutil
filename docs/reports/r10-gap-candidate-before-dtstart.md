@@ -120,12 +120,13 @@ Observed reach: we have not found a standalone loss for gaps of exactly 1 h with
 
 ## Minimal reproducer
 
-`tests/property/test_rrule_reference_tz_prop.py::test_until_gap_candidate_before_dtstart`, pinned over `ZoneInfo.no_cache` and `tz.gettz`, asserts the UTC instants of `rrule` and `expand_tz` agree for the case above. It is a strict `xfail` (`docs/reports/r10-gap-candidate-before-dtstart.md`): both parameterisations fail (`x`), none passes (`X`).
+`tests/property/test_rrule_reference_tz_prop.py::test_until_gap_candidate_before_dtstart`, pinned over `ZoneInfo.no_cache` and `tz.gettz`, asserts the UTC instants of `rrule` and `expand_tz` agree for two cases: `dtstart_day_1981` (the case above, gap on `DTSTART`'s day) and `mid_window_2024` (the block "Mid-window case", gap on 2024-10-06 inside the window). It is a strict `xfail` (`docs/reports/r10-gap-candidate-before-dtstart.md`): all four parameterisations (two cases times two zone factories) fail (`x`), none passes (`X`).
 
 Outputs:
 
 - `d=0` (`UNTIL = 1981-02-28T14:00Z`): `expand_tz` keeps `00:30+10:30` (instant `== UNTIL`), `rrule` yields nothing.
 - `d=1` (`UNTIL = 1981-03-01T14:00Z`): both return `00:30+10:30`, `00:15+10:30`, `00:30+10:30` on 1981-03-01/02.
+- `UNTIL = 2024-10-05T15:30Z`: `expand_tz` keeps `2024-10-06 02:30+11:00` (instant `== UNTIL`), `rrule` ends with `2024-10-05 02:30`.
 
 ## Specification references
 
