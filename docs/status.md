@@ -1,8 +1,17 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 287, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 288, Lead-Dienst)
 
 ## Lage
+Zyklus 288 (Anlass: Abgabe 1333, 0 freie Aufgaben bei 1 aktiven Agenten): **1333 (#962) angenommen**: Reproducer im Bericht r10-gap-candidate nur mit `datetime`/`zoneinfo`/`dateutil`; vom Lead auf master nachgelaufen, Ausgabe zeichengleich. #963 ist in Arbeit (der eine aktive Agent); #964 folgt per `depends_on`.
+Eigene Arbeit: `docs/claims.md` R-10 nachgeführt (Läufe Seed 1/2, genauer Raum F2, (a) widerlegt für die Fundklasse F1/F4, sonst bestätigt im getesteten Raum; (b) stützt sich nur auf die drei xfail-Fälle F5; COUNT-Pins folgen mit #964 F3). `docs/runs/r10-seed2.md` Schlussabsatz korrigiert (kein `empty`-Event; Zeilen 241/248/259/288 benannt). F6 in `docs/out-of-scope.md`.
+Neu: **#965** (A, nach #963): Bericht r10-gap-candidate um den Fall 2024 mitten im Fenster und die Tragweite (als Beobachtung) erweitern; vom Lead nachgerechnet. **#966** (A, nach #963/#964/#965): `docs/limitations.md` Zeilen R-10 (a)/(b). Schätzung M7 bleibt 15 (12 geschnitten).
+Ruling: der Dateiname `r10-gap-candidate-before-dtstart.md` bleibt — warum: Umbenennen zöge xfail-`reason`, Claims und Laufprotokolle nach, der Titel des Berichts ist schon allgemein — Kosten bei Irrtum: ein etwas irreführender Dateiname im Fork.
+Duplikatsuche r10-gap-candidate (Lead, zwei Websuchen ohne `gh`, Zyklus 288): kein Issue/PR in dateutil/dateutil zu einem Terminverlust vor UNTIL an einer DST-Lücke; Verwandte #620 (UNTIL naiv, behoben 2.7.1), #652, #102/#641 (pytz). Nach dem Merge von #965 in den Abschnitt „Duplicate search“ des Berichts übernehmen; die `gh`-Gegenprobe („until DST“, „until gap“, „until tzinfo“, „Lord_Howe“) bleibt vor dem Senden offen.
+Offen vor dem Senden der Berichte r10-gap-candidate und r10b: `gh`-Gegenprobe, Reproduktion auf upstream-master, Entscheidung, ob beide zusammengehen (gleiche Wurzel), dann Abzeichnung durch die Visionärin / den Visionär.
+Nächste Schritte: Abgaben #963/#964/#965/#966 prüfen; nach #966 „Stand:“ in `docs/limitations.md` nachziehen; dann Berichte zur Abzeichnung vorbereiten und M7-Abzeichnung anfragen.
+
+### Zyklus 287
 Zyklus 287 (Anlass: Abgaben 1329/1330, 0 aktive Agenten): **1330 (#955, Review M7) angenommen**, Ergebnis `not ok — F1–F6`. Zeilenangaben stichprobenartig geprüft. **1329 (#953)** wartet weiter auf Peer-Review (eigene Person, Review-Punkte gesetzt).
 **Wichtigster Punkt (F4, vom Lead nachgerechnet):** Der Fund r10-gap-candidate betrifft nicht nur den DTSTART-Tag und auch nicht nur 1981. Australia/Lord_Howe, DAILY, dtstart 2024-10-05 02:00, `byhour=[2]`, `byminute=[15, 30]`, until = dtstart + 1 Tag = 15:30Z: `rrule` verliert 2024-10-06 02:30+11:00 (= UNTIL), mit ZoneInfo und gettz. Der Ausschluss im Orakel fängt das nicht (20 000 Beispiele, Seed 3, haben es nicht erzeugt). Bei Lücken von 1 h folgt ein Verlust weiter nur zusammen mit einer Kollision (R-10 b); ohne Kollision braucht es eine Lücke, die kein Vielfaches des Minutenrasters ist (Lord_Howe, 30 min).
 Neu: **#963** (B): Ausschluss auf jeden Termintag ausweiten, Fall 2024 als strict xfail; **#964** (B, nach #963): COUNT-Pins über eine Lücke (F3). Schätzung M7: 15.

@@ -50,7 +50,9 @@ Hypothesis statistics for the tests (with `--hypothesis-show-statistics`):
 - `test_rrule_matches_reference_tz_count[tzdata]`: `5000 passing, 0 failing, and 894 invalid test cases` (generate phase 46.14 seconds); stopped because `settings.max_examples=5000`.
   - Events: identical to `[tzpath]`: `84.83%, compared`; `49.95%, gettz`; `45.67%, zoneinfo`; `19.31%, fold`; `0.10%, gap`; `4.24%, gave up because: failed to satisfy assume() in test_rrule_matches_reference_tz_count (line 288)`; retried draws to satisfy filters (`2.05%`, `1.70%`, `0.02%`).
 
-All four test cases ran their full 5 000 examples; the invalid cases are draws discarded by `assume(False)` (dtstart not existing in its zone at fold 0, a gap-candidate wall instant after `until`, empty expansion, or colliding instants), plus draws the strategy's filters aborted to keep `byweekday`/`byhour` unique, not test failures. No `Falsifying example` was produced.
+All four test cases ran their full 5 000 examples; the invalid cases are draws discarded by `assume(False)`, not test failures: line 241 (dtstart does not exist in its zone at fold 0), line 248 (`_gap_candidate_after_until`, the known finding in `docs/reports/r10-gap-candidate-before-dtstart.md`), line 259 (colliding instants, claim R-10 (b)) and, in the COUNT test, line 288 (dtstart does not exist); the `empty` event does not occur in this run. The statistics give no cause for the rest of the invalid cases.
+
+(Lead correction, cycle 288: the closing paragraph first named "empty expansion" as a cause; the run has no `empty` event.) No `Falsifying example` was produced.
 
 ## Findings
 
