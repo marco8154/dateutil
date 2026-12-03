@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-02 (Lead-Zyklus 284, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 285, Lead-Dienst)
 
 ## Lage
+Zyklus 285 (Anlass: Abgabe 1326, 0 freie Aufgaben bei 0 aktiven Agenten): **1326 (#951) angenommen.** Orakeltest R-10 (a) mit 5 echten PINS, gap/fold nur als Events (compared 84 %), Ausschluss `_gap_candidate_after_until` mit Verweis auf den Bericht; strict-xfail-Test `test_until_gap_candidate_before_dtstart` (ZoneInfo und gettz, beide x) und Bericht `docs/reports/r10-gap-candidate-before-dtstart.md` sind wieder da. Pipeline grün. #951 steht im Merge-Zug; danach werden #953/#954 (lange Läufe) und #955 (Review M7) frei.
+Keine neuen Aufgaben: drei Aufgaben warten per `depends_on`, 0 aktive Agenten (Engpass laut Metrik: dependencies). Die Aufgabe für die Zeile R-10 in `docs/limitations.md` braucht zuerst die Laufergebnisse in `docs/claims.md` (eigene Arbeit nach #953/#954).
+Offene Punkte zum Bericht r10-gap-candidate-before-dtstart (Lead, vor dem Senden): `gh`-Duplikatsuche („until DST“, „until gap“, „until tzinfo“); Reproducer ohne `expand_tz` aus dem Fork; entscheiden, ob er mit r10b zusammengeht (gleiche Wurzel: Wandzeit-Reihenfolge ist nicht Zeitpunkt-Reihenfolge).
+Kleinigkeit (kein Task): `_gap_candidate_after_until` schließt jeden Kandidaten am DTSTART-Tag nach `until` aus, nicht nur frühere Lückenkandidaten; betrifft praktisch nur d = 0 (1/401 der Fälle).
+Nächste Schritte: nach dem Merge Abgaben #953–#955 prüfen; Laufergebnisse in `docs/claims.md` R-10 nachführen; dann Aufgabe Zeile R-10 in `docs/limitations.md` schneiden; Berichte r10b und r10-gap-candidate zur Abzeichnung vorbereiten.
+
+### Zyklus 284
 Zyklus 284 (Anlass: Abgabe 1324, 0 freie Aufgaben bei 0 aktiven Agenten): **1324 (#951) zum dritten Mal zur Nacharbeit, diesmal nur noch eine Ergänzung.** Der Hauptteil ist richtig. Vom Lead nachgerechnet: alle 5 PINS werden wirklich verglichen (nicht leer, keine Kollision, nicht ausgeschlossen, UTC gleich). `_gap_candidate_after_until` schließt genau den Fund aus: Lord_Howe, DAILY, dtstart 1981-03-01 00:30, `byhour=[0]`, `byminute=[15, 30]`, `until` = dtstart = 14:00Z. `expand_tz` liefert [00:30+10:30], `rrule` liefert [], mit ZoneInfo und gettz; bei d=1 stimmen beide überein. Es fehlen strict-xfail-Test und Bericht `r10-gap-candidate-before-dtstart.md` (in Abgabe 1322 waren sie da). Die Rework-Begründung von Zyklus 283 hat nicht gesagt, dass sie bleiben müssen (Fehler des Leads).
 Lehre: Bei einer Nacharbeit ausdrücklich aufzählen, was aus der vorigen Abgabe bleiben muss.
 Duplikatsuche r10-gap-candidate-before-dtstart (Lead, eine Websuche ohne `gh`): kein Treffer in dateutil/dateutil. Nächster Verwandter ist #620 (UNTIL naiv gegen aware, behoben in 2.7.1; eine andere Ursache). Das reicht noch nicht als Duplikatsuche: vor einem Bericht `gh`-Suche nach „until DST“, „until gap“, „until tzinfo“.
