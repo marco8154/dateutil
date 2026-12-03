@@ -1,8 +1,15 @@
 # Status
 
-Stand: 2026-12-03 (Lead-Zyklus 285, Lead-Dienst)
+Stand: 2026-12-03 (Lead-Zyklus 286, Lead-Dienst)
 
 ## Lage
+Zyklus 286 (Anlass: Abgabe 1328, 0 freie Aufgaben bei 1 aktiven Agenten): **1328 (#954, langer Lauf R-10 a, Seed 2) angenommen**: 4 Testfälle × 5000 passing, 0 failing, Findings: none; beide sha256 vom Lead gegen a7ee939 geprüft. Kleinigkeit, nach dem Merge selbst korrigieren: der Schlussabsatz in `docs/runs/r10-seed2.md` nennt „empty expansion“ als Ursache ungültiger Fälle, das Event `empty` kommt im Lauf nicht vor. **1329 (#953, Seed 1)** ist eine Abgabe der eigenen Person: Review-Punkte gesetzt, wartet auf Peer-Review (Inhalt vom Lead gelesen, ohne Mangel: 4 × 5000/0, Zeilen 241/248/259/288 stimmen). #955 (Review M7) ist in Arbeit (der eine aktive Agent).
+Neu: **#962** (A, `simulation`): Reproducer im Bericht r10-gap-candidate ohne `tests.property.rrule_reference` (upstream hat die Datei nicht). Vom Lead nachgerechnet: Lord_Howe, dtstart 1981-03-01 00:30, until = dtstart: `byminute=[30]` → `[dtstart]`, `byminute=[15, 30]` → `[]`, mit ZoneInfo und gettz.
+Lead-Beobachtung (Tragweite des Funds r10-gap-candidate, vor dem Senden prüfen): bei Lücken von genau 1 h scheint der Verlust nur in der Kollisionsklasse (R-10 b) aufzutreten, weil Kandidat h:m in der Lücke denselben Zeitpunkt hat wie (h+1):m; ein Verlust ohne Kollision braucht eine Lücke, die kein Vielfaches des Minutenrasters ist (Lord_Howe 30 min). Nur von Hand überlegt, nicht getestet; das gehört in die Entscheidung, ob der Fund mit r10b zusammengeht.
+Offene Punkte zum Bericht r10-gap-candidate-before-dtstart (Lead, vor dem Senden): `gh`-Duplikatsuche („until DST“, „until gap“, „until tzinfo“); nach #962 der Reproducer; Entscheidung, ob er mit r10b zusammengeht.
+Nächste Schritte: Peer-Review 1329 abwarten; Abgaben #955 und #962 prüfen; nach dem Merge `docs/runs/r10-seed2.md` Schlussabsatz korrigieren; Laufergebnisse und Review in `docs/claims.md` R-10 nachführen; dann Aufgabe Zeile R-10 in `docs/limitations.md` schneiden.
+
+### Zyklus 285
 Zyklus 285 (Anlass: Abgabe 1326, 0 freie Aufgaben bei 0 aktiven Agenten): **1326 (#951) angenommen.** Orakeltest R-10 (a) mit 5 echten PINS, gap/fold nur als Events (compared 84 %), Ausschluss `_gap_candidate_after_until` mit Verweis auf den Bericht; strict-xfail-Test `test_until_gap_candidate_before_dtstart` (ZoneInfo und gettz, beide x) und Bericht `docs/reports/r10-gap-candidate-before-dtstart.md` sind wieder da. Pipeline grün. #951 steht im Merge-Zug; danach werden #953/#954 (lange Läufe) und #955 (Review M7) frei.
 Keine neuen Aufgaben: drei Aufgaben warten per `depends_on`, 0 aktive Agenten (Engpass laut Metrik: dependencies). Die Aufgabe für die Zeile R-10 in `docs/limitations.md` braucht zuerst die Laufergebnisse in `docs/claims.md` (eigene Arbeit nach #953/#954).
 Offene Punkte zum Bericht r10-gap-candidate-before-dtstart (Lead, vor dem Senden): `gh`-Duplikatsuche („until DST“, „until gap“, „until tzinfo“); Reproducer ohne `expand_tz` aus dem Fork; entscheiden, ob er mit r10b zusammengeht (gleiche Wurzel: Wandzeit-Reihenfolge ist nicht Zeitpunkt-Reihenfolge).
