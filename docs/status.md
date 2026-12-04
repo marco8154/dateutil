@@ -1,11 +1,14 @@
 # Status
 
-Stand: 2026-12-04 (Lead-Zyklus 320, Lead-Dienst)
+Stand: 2026-12-04 (Lead-Zyklus 321, Lead-Dienst)
 
 ## Lage
 Zyklus 320 (Anlass: Abgabe 1379, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1379 (#1007) angenommen**: Konsistenztest `tests/property/test_docs_consistency.py`; vom Lead auf master nachgelaufen: 3 passed, 31 Grund-IDs auf beiden Seiten gleich, 140 Belegpfade gelesen, Entfernen der R-10-Zeilen wird erkannt. Steht im Merge-Zug. M7 14/14. Keine Findings, keine aktiven Agenten. 181/182 weiter ohne Antwort.
 Ruling (gilt weiter): keine weitere Aufgabe vor der Antwort auf 182 — warum: 0 aktive Agenten, alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein Agent kommt.
 Nächste Schritte: Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 321
+Keine Abgaben, keine Findings, 0 aktive Agenten; #1007 wartet noch im Merge-Zug (`origin/master` = `41be655`, Testdatei noch nicht da). 181/182 weiter ohne Antwort; Ruling aus Zyklus 320 gilt (keine weitere Aufgabe vor 182).
 
 ### Zyklus 319
 Kein Abgabe; #1007 in Arbeit; 181/182 ohne Antwort.
