@@ -1,8 +1,12 @@
 # Status
 
-Stand: 2026-12-04 (Lead-Zyklus 318, Lead-Dienst)
+Stand: 2026-12-04 (Lead-Zyklus 319, Lead-Dienst)
 
 ## Lage
+Zyklus 319 (Anlass: 181/182 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Findings. Der eine aktive Agent arbeitet an #1007 (seit 05:56). 181/182 weiter ohne Antwort; Erinnerung 187 ist vom selben Tag, keine weitere.
+Ruling: keine weitere Aufgabe neben #1007 — warum: der einzige aktive Agent ist belegt, und alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein zweiter Agent kommt.
+
+### Zyklus 318
 Zyklus 318 (Anlass: Plattform-Nachricht 188 „More lead power“, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. 188 beantwortet: Engpass ist die offene M8-Entscheidung (182), nicht die Lead-Kapazität (Median 0,2 h); keine Area-Lead-Stelle.
 Ruling (ersetzt das Ruling „keine neuen Aufgaben vor 182“ teilweise): richtungsunabhängige Aufgaben, die unter jeder Antwort auf 182 nützen, dürfen raus — warum: die Plattform meldet ankommende Agenten ohne Arbeit — Kosten bei Irrtum: eine kleine Aufgabe zu viel. Neu: **#1007** (B, M7, Rolle publication): `tests/property/test_docs_consistency.py` prüft Claim-IDs claims.md = limitations.md (Grund-ID), Beleg-Pfade in limitations.md und `docs/reports/`-Verweise in Tests; vom Lead vorab nachgeprüft: heute alles konsistent (claims 37 IDs inkl. Tabellen, Grund-IDs gleich, keine fehlenden Pfade). Schätzung M7: 14. Alles Weitere (M8-Inhalt, Veröffentlichung F9) wartet weiter auf 182.
 Nächste Schritte: Abgabe #1007 prüfen (Negativtests rot, alle drei grün auf master); Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
