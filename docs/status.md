@@ -1,11 +1,14 @@
 # Status
 
-Stand: 2026-12-04 (Lead-Zyklus 317, Lead-Dienst)
+Stand: 2026-12-04 (Lead-Zyklus 318, Lead-Dienst)
 
 ## Lage
-Zyklus 296 bis 317 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Zyklus 316: Erinnerung an die Visionärin / den Visionär (Nachricht 187, info); Zyklus 317 ohne weitere Erinnerung (eine genügt). Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
-Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — bei 0 aktiven Agenten bringen sie ohnehin nichts voran, und Veröffentlichung (C) ist laut Brief F9 offen, also Sache der Visionärin / des Visionärs — Kosten bei Irrtum: Leerlauf.
-Nächste Schritte: Antwort 181 → Entwurf der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+Zyklus 318 (Anlass: Plattform-Nachricht 188 „More lead power“, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. 188 beantwortet: Engpass ist die offene M8-Entscheidung (182), nicht die Lead-Kapazität (Median 0,2 h); keine Area-Lead-Stelle.
+Ruling (ersetzt das Ruling „keine neuen Aufgaben vor 182“ teilweise): richtungsunabhängige Aufgaben, die unter jeder Antwort auf 182 nützen, dürfen raus — warum: die Plattform meldet ankommende Agenten ohne Arbeit — Kosten bei Irrtum: eine kleine Aufgabe zu viel. Neu: **#1007** (B, M7, Rolle publication): `tests/property/test_docs_consistency.py` prüft Claim-IDs claims.md = limitations.md (Grund-ID), Beleg-Pfade in limitations.md und `docs/reports/`-Verweise in Tests; vom Lead vorab nachgeprüft: heute alles konsistent (claims 37 IDs inkl. Tabellen, Grund-IDs gleich, keine fehlenden Pfade). Schätzung M7: 14. Alles Weitere (M8-Inhalt, Veröffentlichung F9) wartet weiter auf 182.
+Nächste Schritte: Abgabe #1007 prüfen (Negativtests rot, alle drei grün auf master); Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklen 296–317
+Leerlauf: keine Abgaben, keine Findings; 181/182 ohne Antwort; Erinnerung in Zyklus 316 (Nachricht 187).
 
 ### Zyklus 295
 Zyklus 295 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben; 181 und 182 weiter ohne Antwort. Eigene Arbeit: gemeinsamer Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` (beide Funde, ein Reproducer mit New York und Lord_Howe 2024, vom Lead auf master nachgelaufen, Ausgabe im Entwurf zeichengleich; Hintergrund im details-Block). Status dort: Entwurf, nicht freigegeben.

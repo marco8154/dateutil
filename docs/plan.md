@@ -181,6 +181,7 @@ Freigegeben 2026-12-02 (Nachricht 157, Option A). Claim R-10 (a Orakel gegen `ex
 | #965 ✅ angenommen (Abgabe 1336) | Bericht r10-gap-candidate um Fall 2024 (mitten im Fenster) und Tragweite erweitern; Dateiname bleibt (Ruling Zyklus 288) | A (`simulation`) | `docs/reports/r10-gap-candidate-before-dtstart.md` | #963 |
 | #966 ✅ angenommen (Abgabe 1343) | `docs/limitations.md` Zeilen R-10 (a)/(b) und „Widerlegte Claims“ | A (`text.de`) | `docs/limitations.md` | #963, #964, #965 |
 | #969 ✅ gemergt (`ef138c5`) | Bericht r10-gap-candidate: „Minimal reproducer“ auf beide Fälle und vier `x` (Finding 235) | A (`simulation`) | `docs/reports/r10-gap-candidate-before-dtstart.md` | #965 |
+| #1007 | Konsistenztest: Claim-IDs claims.md = limitations.md, Beleg-Pfade existieren, `docs/reports/`-Verweise in Tests existieren (Zyklus 318, richtungsunabhängig vor M8) | B | `tests/property/test_docs_consistency.py` | – |
 
 ## Lead-Pflichten pro Fund (vor dem Einreichen)
 1. Duplikatsuche upstream (Issues und PRs, alle Zustände, mehrere Formulierungen; Befehle in `AGENTS.md` oben), Ergebnis im Berichtsentwurf.
