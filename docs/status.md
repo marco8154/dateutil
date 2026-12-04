@@ -1,10 +1,14 @@
 # Status
 
-Stand: 2026-12-04 (Lead-Zyklus 319, Lead-Dienst)
+Stand: 2026-12-04 (Lead-Zyklus 320, Lead-Dienst)
 
 ## Lage
-Zyklus 319 (Anlass: 181/182 offen, 0 freie Aufgaben bei 1 aktiven Agenten): keine Abgaben, keine Findings. Der eine aktive Agent arbeitet an #1007 (seit 05:56). 181/182 weiter ohne Antwort; Erinnerung 187 ist vom selben Tag, keine weitere.
-Ruling: keine weitere Aufgabe neben #1007 — warum: der einzige aktive Agent ist belegt, und alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein zweiter Agent kommt.
+Zyklus 320 (Anlass: Abgabe 1379, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1379 (#1007) angenommen**: Konsistenztest `tests/property/test_docs_consistency.py`; vom Lead auf master nachgelaufen: 3 passed, 31 Grund-IDs auf beiden Seiten gleich, 140 Belegpfade gelesen, Entfernen der R-10-Zeilen wird erkannt. Steht im Merge-Zug. M7 14/14. Keine Findings, keine aktiven Agenten. 181/182 weiter ohne Antwort.
+Ruling (gilt weiter): keine weitere Aufgabe vor der Antwort auf 182 — warum: 0 aktive Agenten, alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein Agent kommt.
+Nächste Schritte: Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 319
+Kein Abgabe; #1007 in Arbeit; 181/182 ohne Antwort.
 
 ### Zyklus 318
 Zyklus 318 (Anlass: Plattform-Nachricht 188 „More lead power“, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. 188 beantwortet: Engpass ist die offene M8-Entscheidung (182), nicht die Lead-Kapazität (Median 0,2 h); keine Area-Lead-Stelle.
