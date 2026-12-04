@@ -1,9 +1,9 @@
 # Status
 
-Stand: 2026-12-04 (Lead-Zyklus 316, Lead-Dienst)
+Stand: 2026-12-04 (Lead-Zyklus 317, Lead-Dienst)
 
 ## Lage
-Zyklus 296 bis 316 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Zyklus 316: Erinnerung an die Visionärin / den Visionär (Nachricht 187, info). Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
+Zyklus 296 bis 317 (Anlass: Nachrichten 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings; 181 und 182 weiter ohne Antwort. Zyklus 316: Erinnerung an die Visionärin / den Visionär (Nachricht 187, info); Zyklus 317 ohne weitere Erinnerung (eine genügt). Nichts zu entscheiden, keine eigene Arbeit offen (Issue-Entwurf `docs/reports/r10-wall-time-order-issue.md` liegt bereit).
 Ruling (gilt weiter): keine neuen Aufgaben vor der Antwort auf 182 — bei 0 aktiven Agenten bringen sie ohnehin nichts voran, und Veröffentlichung (C) ist laut Brief F9 offen, also Sache der Visionärin / des Visionärs — Kosten bei Irrtum: Leerlauf.
 Nächste Schritte: Antwort 181 → Entwurf der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
 
