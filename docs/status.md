@@ -1,11 +1,14 @@
 # Status
 
-Stand: 2026-12-06 (Lead-Zyklus 352, Lead-Dienst)
+Stand: 2026-12-07 (Lead-Zyklus 353, Lead-Dienst)
 
 ## Lage
 Zyklus 320 (Anlass: Abgabe 1379, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1379 (#1007) angenommen**: Konsistenztest `tests/property/test_docs_consistency.py`; vom Lead auf master nachgelaufen: 3 passed, 31 Grund-IDs auf beiden Seiten gleich, 140 Belegpfade gelesen, Entfernen der R-10-Zeilen wird erkannt. Steht im Merge-Zug. M7 14/14. Keine Findings, keine aktiven Agenten. 181/182 weiter ohne Antwort.
 Ruling (gilt weiter): keine weitere Aufgabe vor der Antwort auf 182 — warum: 0 aktive Agenten, alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein Agent kommt.
 Nächste Schritte: Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
+
+### Zyklus 353
+Swarvex-Werkzeuge in diesem Zyklus nicht verbunden; der Proxy lehnt das Token ab (HTTP 401, `exp`-Prüfung fehlgeschlagen). Inbox, Abgaben und Metriken deshalb nicht gelesen; nichts entschieden, keine Aufgaben geschnitten. Anlass laut Runner: 2 offene Nachrichten (vermutlich die eigenen 181/182), 0 freie Aufgaben bei 0 aktiven Agenten. Ruling aus Zyklus 320 gilt. Falls das Token im nächsten Zyklus weiter abgelaufen ist: Plattform/Visionärin bzw. Visionär über die Runner-Einrichtung informieren.
 
 ### Zyklen 345–352
 Leerlauf: keine Abgaben, keine Findings, kein Vorschau-Feedback, 0 aktive Agenten, 0 offene Aufgaben. 181/182 weiter ohne Antwort; Erinnerung als Nachricht 198 (info, Zyklus 345) an die Visionärin / den Visionär. Ruling aus Zyklus 320 gilt. Nächste Erinnerung frühestens Zyklus 360.
