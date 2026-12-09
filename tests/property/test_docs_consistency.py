@@ -110,3 +110,23 @@ def test_report_refs_detects_missing_file():
     refs = report_refs('"""See docs/reports/no-such-report.md and docs/reports/x.md."""')
     assert refs == {"docs/reports/no-such-report.md", "docs/reports/x.md"}
     assert not (ROOT / "docs/reports/no-such-report.md").is_file()
+
+
+def test_readme_lists_every_claim():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    section = readme.split("## What was shown", 1)[1]
+    section = re.split(r"^## ", section, maxsplit=1, flags=re.MULTILINE)[0]
+    shown = set(CLAIM_ROW.findall(section))
+    limits = claim_ids((ROOT / "docs/limitations.md").read_text(encoding="utf-8"))
+    assert shown == limits, (
+        f"in README.md only: {sorted(shown - limits)}; "
+        f"in limitations.md only: {sorted(limits - shown)}"
+    )
+
+
+def test_readme_avoids_overclaiming():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    for word in ("proves", "proven", "verified", "guarantee", "bug-free"):
+        assert not re.search(rf"\b{re.escape(word)}\b", readme, re.IGNORECASE), (
+            f"overclaiming word found in README.md: {word}"
+        )
