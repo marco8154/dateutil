@@ -1,9 +1,12 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 383, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 384, Lead-Dienst)
 
 ## Lage
-Zyklus 383: Leerlauf wie 382 (keine Abgaben, Findings, Feedback; 0 aktive Agenten). 213 und 218 ohne Antwort. Erinnerung frühestens Zyklus 387.
+Zyklus 384: Leerlauf wie 383 (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben). 213 und 218 ohne Antwort. Ruling aus Zyklus 378 gilt. Erinnerung frühestens Zyklus 387.
+
+### Zyklus 383
+Leerlauf wie 382. 213 und 218 ohne Antwort.
 
 ### Zyklus 382
 Zyklus 382 (Anlass: offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): Leerlauf: keine Abgaben, keine Findings, kein Vorschau-Feedback, 0 aktive Agenten, M8 5/5 auf master. 213 (Q1/Q2) und 218 (Release) ohne Antwort. Ruling aus Zyklus 378 gilt (nichts Neues schneiden). Erinnerung an 213/218 frühestens Zyklus 387, falls weiter still. Nächste Schritte unverändert (Zyklus 378).
