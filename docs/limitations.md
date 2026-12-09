@@ -1,6 +1,6 @@
 # Grenzen der Ergebnisse
 
-Stand: a6e0a155578ce481f5ef9dce3dd9d935d449c01a
+Stand: 19143a5 (R-10 upstream bekannt nachgeführt)
 
 Grundlage ist `docs/claims.md`; bei Widerspruch gilt das Register.
 

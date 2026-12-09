@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 371, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 372, Lead-Dienst)
 
 ## Lage
+Zyklus 372 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten; 181/182 am 2026-12-09 beantwortet): **181:** M7 abgezeichnet, kein neues Issue: R-10 (a)/(b) upstream bekannt als #1425 mit PR #1573 (Duplikatsuche der Visionärin / des Visionärs). Lead-Prüfung: jeder fehlschlagende R-10-Fall enthält einen Kandidaten mit nicht existierender Ortszeit; claims, limitations, Berichtsentwürfe, xfail-Gründe nachgeführt (`19143a5`, Tests grün: 31 passed, 7 xfailed). Beobachtung: #1425/#1573 folgen dem Text vor Erratum 4271; #1573 würde nach seiner Beschreibung unsere Lücken-Pins rot machen. **182:** M8 = C. Geschnitten #1176 (README.md), #1177 (CITATION.cff), #1178 (CRediT-Skript), #1179 (Release-Notizen + Zenodo-Schritte, nach #1176/#1177), #1180 (Review, nach allen); Schätzung 7.
+Rulings: README.md neu und englisch, README.rst unverändert — warum: upstream-Datei bleibt sauber — Kosten bei Irrtum: Inhalt umziehen. R-8 zusätzlich als upstream bekannt in der README — warum: steht so in limitations — Kosten: eine Zeile. CITATION.cff nur mit Gruppenautor bis zum Einverständnis — warum: Vorgabe 182 — Kosten: später Namen ergänzen. Keine .zenodo.json, Tag `absichern-v1.0`.
+Offen: **Nachricht 213** an die Visionärin / den Visionär: Q1 Kommentar-Entwurf zu #1573 (Erratum 4271), Q2 eigene Nennung + Einverständnis von nevs84 und hctib-tech.
+Nächste Schritte: Abgaben #1176–#1180 prüfen (README-Status gegen limitations, keine Namen); nach Antwort Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md` mit `tools/credit_roles.py` und Einverständnisdatei; nach Merge von M8 → Nachricht mit Zenodo-Schritten und Commit-Hash; nach dem Release DOI in CITATION.cff/README.
+
+### Zyklus 320 (vorher „Lage“)
 Zyklus 320 (Anlass: Abgabe 1379, 181/182 offen, 0 freie Aufgaben bei 0 aktiven Agenten): **1379 (#1007) angenommen**: Konsistenztest `tests/property/test_docs_consistency.py`; vom Lead auf master nachgelaufen: 3 passed, 31 Grund-IDs auf beiden Seiten gleich, 140 Belegpfade gelesen, Entfernen der R-10-Zeilen wird erkannt. Steht im Merge-Zug. M7 14/14. Keine Findings, keine aktiven Agenten. 181/182 weiter ohne Antwort.
 Ruling (gilt weiter): keine weitere Aufgabe vor der Antwort auf 182 — warum: 0 aktive Agenten, alles Weitere (README, CITATION.cff, M8-Inhalt) hängt an 182 — Kosten bei Irrtum: ein Zyklus Leerlauf, falls ein Agent kommt.
 Nächste Schritte: Antwort 181 → Entwurf `docs/reports/r10-wall-time-order-issue.md` der Visionärin / dem Visionär zum Prüfen und Posten geben (`gh`-Gegenprobe vorher); Antwort 182 → M8 schneiden (bei C: README „gezeigt/nicht gezeigt“, CITATION.cff, CRediT aus dem Log, Release mit DOI).
