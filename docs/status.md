@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 372, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 373, Lead-Dienst)
 
 ## Lage
+Zyklus 373 (Anlass: 3 geprüfte Abgaben; offene Nachricht = eigene 213 an die Visionärin / den Visionär, nichts zu beantworten): **Angenommen** 1550 (#1177 CITATION.cff), 1551 (#1176 README.md), 1552 (#1178 `tools/credit_roles.py`). Prüfung: Patches gemeinsam angewendet, 23 Tests grün; README-Status stichprobenweise gegen limitations (P-9, R-1, R-4, R-9 (b), R-10, Z-1, D-2) wörtlich; Skript auf echtem Log mit `--consent /dev/null` fehlerfrei, 3 Zeilen. Merkposten für `docs/credits.md`: `tool_note([])` ergibt „…: .“, eingewilligte Autoren ohne Commits bekommen eine 0-Zeile – beim Schreiben beachten.
+#1179/#1180 warten auf Merge (werden automatisch frei). Keine neuen Aufgaben: der Rest von M8 hängt an Nachricht 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) und am Release.
+Nächste Schritte: Abgaben #1179/#1180 prüfen; nach Antwort Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md` mit `tools/credit_roles.py`; nach Merge von M8 → Nachricht mit Zenodo-Schritten und Commit-Hash; nach Release DOI in CITATION.cff/README.
+
+### Zyklus 372
 Zyklus 372 (Anlass: 0 freie Aufgaben bei 0 aktiven Agenten; 181/182 am 2026-12-09 beantwortet): **181:** M7 abgezeichnet, kein neues Issue: R-10 (a)/(b) upstream bekannt als #1425 mit PR #1573 (Duplikatsuche der Visionärin / des Visionärs). Lead-Prüfung: jeder fehlschlagende R-10-Fall enthält einen Kandidaten mit nicht existierender Ortszeit; claims, limitations, Berichtsentwürfe, xfail-Gründe nachgeführt (`19143a5`, Tests grün: 31 passed, 7 xfailed). Beobachtung: #1425/#1573 folgen dem Text vor Erratum 4271; #1573 würde nach seiner Beschreibung unsere Lücken-Pins rot machen. **182:** M8 = C. Geschnitten #1176 (README.md), #1177 (CITATION.cff), #1178 (CRediT-Skript), #1179 (Release-Notizen + Zenodo-Schritte, nach #1176/#1177), #1180 (Review, nach allen); Schätzung 7.
 Rulings: README.md neu und englisch, README.rst unverändert — warum: upstream-Datei bleibt sauber — Kosten bei Irrtum: Inhalt umziehen. R-8 zusätzlich als upstream bekannt in der README — warum: steht so in limitations — Kosten: eine Zeile. CITATION.cff nur mit Gruppenautor bis zum Einverständnis — warum: Vorgabe 182 — Kosten: später Namen ergänzen. Keine .zenodo.json, Tag `absichern-v1.0`.
 Offen: **Nachricht 213** an die Visionärin / den Visionär: Q1 Kommentar-Entwurf zu #1573 (Erratum 4271), Q2 eigene Nennung + Einverständnis von nevs84 und hctib-tech.
