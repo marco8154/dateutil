@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 374, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 375, Lead-Dienst)
 
 ## Lage
+Zyklus 375 (Anlass: 1 geprüfte Abgabe; offene Nachricht = eigene 213, nichts zu beantworten): **Angenommen** 1554 (#1179 Release-Notizen und Zenodo-Schritte; alle Kriterien geprüft, Verbotswörter fehlen). #1176–#1178 sind auf master (`7a70004`); #1179 im Merge-Zug, danach wird #1180 (Review M8) automatisch frei. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort.
+Merkposten: in `docs/release/notes-absichern-v1.0.md` nennt die Zeile M3 nur R-1–R-5 und D-1–D-3; nach dem Merge selbst ergänzen um D-4, D-5, R-6 (Untertreibung, kein Überanspruch).
+Ruling: nichts Neues schneiden — warum: der Rest von M8 hängt an 213 und am Merge, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
+Nächste Schritte: Abgabe #1180 prüfen; M3-Zeile der Release-Notizen korrigieren; nach Antwort Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md` mit `tools/credit_roles.py`; nach Merge von M8 → Nachricht mit Zenodo-Schritten (`docs/release/zenodo-steps.md`) und Commit-Hash; nach Release DOI in CITATION.cff/README.
+
+### Zyklus 374
 Zyklus 374 (Anlass: offene Nachricht = eigene 213, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, kein Merge seit 373 (#1176–#1178 noch im Merge-Zug, `origin/master` = `75df98a`); #1179/#1180 werden danach automatisch frei. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort. Keine neuen Aufgaben.
 Ruling: nichts Neues schneiden — warum: der Rest von M8 (credits, Kommentar, Release) hängt an 213 bzw. am Merge, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
 Nächste Schritte: unverändert wie Zyklus 373 (unten).
