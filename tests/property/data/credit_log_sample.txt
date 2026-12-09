@@ -1,0 +1,45 @@
+@@alice
+Task: demo#1
+Assisted-by: Tool:model-x
+tests/property/rrule_reference.py
+
+@@alice
+Task: demo#1
+tests/property/strategies_tz.py
+
+@@bob
+Task: demo#1
+tests/test_credit_demo.py
+
+@@carol
+Task: demo#1
+Assisted-by: OtherTool:model-2
+docs/runs/demo.md
+
+@@dave
+Task: demo#1
+docs/reviews/demo.md
+
+@@alice
+Task: demo#1
+docs/reports/demo.md
+
+@@bob
+Task: demo#1
+docs/sources/demo.md
+
+@@carol
+Task: demo#1
+docs/claims.md
+
+@@dave
+Task: demo#1
+docs/decisions/0002-demo.md
+
+@@alice
+Task: demo#1
+docs/limitations.md
+
+@@bob
+Task: demo#1
+README.md
