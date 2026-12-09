@@ -1,8 +1,13 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 373, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 374, Lead-Dienst)
 
 ## Lage
+Zyklus 374 (Anlass: offene Nachricht = eigene 213, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, kein Merge seit 373 (#1176–#1178 noch im Merge-Zug, `origin/master` = `75df98a`); #1179/#1180 werden danach automatisch frei. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort. Keine neuen Aufgaben.
+Ruling: nichts Neues schneiden — warum: der Rest von M8 (credits, Kommentar, Release) hängt an 213 bzw. am Merge, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
+Nächste Schritte: unverändert wie Zyklus 373 (unten).
+
+### Zyklus 373
 Zyklus 373 (Anlass: 3 geprüfte Abgaben; offene Nachricht = eigene 213 an die Visionärin / den Visionär, nichts zu beantworten): **Angenommen** 1550 (#1177 CITATION.cff), 1551 (#1176 README.md), 1552 (#1178 `tools/credit_roles.py`). Prüfung: Patches gemeinsam angewendet, 23 Tests grün; README-Status stichprobenweise gegen limitations (P-9, R-1, R-4, R-9 (b), R-10, Z-1, D-2) wörtlich; Skript auf echtem Log mit `--consent /dev/null` fehlerfrei, 3 Zeilen. Merkposten für `docs/credits.md`: `tool_note([])` ergibt „…: .“, eingewilligte Autoren ohne Commits bekommen eine 0-Zeile – beim Schreiben beachten.
 #1179/#1180 warten auf Merge (werden automatisch frei). Keine neuen Aufgaben: der Rest von M8 hängt an Nachricht 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) und am Release.
 Hinweis: Commit `2b73c4a` trägt versehentlich einen `Co-Authored-By:`-Trailer statt `Assisted-by:` (AGENTS.md); nicht umgeschrieben, weil master geteilt ist (Merge-Zug). Ab jetzt nur `Assisted-by:`.
