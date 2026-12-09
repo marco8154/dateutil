@@ -6,7 +6,7 @@ This release archives the fork `marco8154/dateutil` on Zenodo. It is the state o
 
 - M1: Hypothesis foundation for parser and time zones — shared strategies that make every claim testable as a small task.
 - M2: Fuzz targets for `parse`, `isoparse`, `tzstr` and `tzical`, with long runs as simulation tasks.
-- M3: `rrule` and `relativedelta` — claims R-1 to R-5 and D-1 to D-3 against RFC 5545 golden examples and standard-library oracles.
+- M3: `rrule` and `relativedelta` — claims R-1 to R-6 and D-1 to D-5 against RFC 5545 golden examples and standard-library oracles.
 - M4: `rrule` against an independent brute-force reference — claim R-7.
 - M5: `rrule` with BYSETPOS against the reference — claim R-8.
 - M6: `rrule` with BYYEARDAY and BYWEEKNO against the reference — claim R-9 (a) and (b).

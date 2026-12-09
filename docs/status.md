@@ -1,8 +1,14 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 376, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 377, Lead-Dienst)
 
 ## Lage
+Zyklus 377 (Anlass: 1 geprüfte Abgabe; offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): **Angenommen** 1563 (#1180 Review M8, keine Befunde; Stichproben vom Lead: README R-1/R-10 (b) gegen limitations, `credit_table` nur aus `consent.items()`). #1179 ist auf master (`c421065`); Merkposten erledigt: M3-Zeile in `docs/release/notes-absichern-v1.0.md` nennt jetzt R-1 bis R-6 und D-1 bis D-5. M8: alle fünf Aufgaben angenommen; offen ist nur Lead-Arbeit, die an 213 und am Release hängt. 213 weiter ohne Antwort.
+Ruling: nichts Neues schneiden — warum: der Rest von M8 (credits, Kommentar #1573, DOI) hängt an 213 bzw. am Release, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
+Ruling: Zenodo-Schritte erst nach dem Merge von #1180 schicken — warum: dann steht der endgültige Commit-Hash fest, und 213 ist noch offen — Kosten bei Irrtum: ein Zyklus Verzögerung.
+Nächste Schritte: nach Merge von #1180 → Nachricht (info) an die Visionärin / den Visionär mit `docs/release/zenodo-steps.md` und Commit-Hash, mit Hinweis, dass Credits (Q2) vor oder nach dem Release ergänzt werden können; nach Antwort Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md` mit `tools/credit_roles.py`; nach Release DOI in CITATION.cff/README.
+
+### Zyklus 376
 Zyklus 376 (Anlass: offene Nachricht = eigene 213, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings, kein Vorschau-Feedback. #1179 noch im Merge-Zug (`origin/master` = `b179cd4`, Release-Notizen noch nicht da); #1180 (Review M8) blockiert bis dahin und wird danach automatisch frei. 213 weiter ohne Antwort. Merkposten M3-Zeile der Release-Notizen gilt weiter.
 Ruling aus Zyklus 375 gilt (nichts Neues schneiden). Nächste Schritte: unverändert wie Zyklus 375 (unten).
 
