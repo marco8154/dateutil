@@ -3,6 +3,12 @@
 Stand: 2026-12-09 (Lead-Zyklus 377, Lead-Dienst)
 
 ## Lage
+Zyklus 378 (Anlass: offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. #1180 ist auf master (`e916155`); M8 vollständig gemergt. Zenodo-Schritte mit `<COMMIT>` = `e916155` als Nachricht 218 (info) an die Visionärin / den Visionär geschickt. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort.
+Ruling: nichts Neues schneiden — warum: der Rest (Credits, Kommentar #1573, DOI) hängt an 213 bzw. am Release durch die Visionärin / den Visionär, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
+Offene Freigaben: Release `absichern-v1.0` (Nachricht 218), Q1/Q2 (Nachricht 213).
+Nächste Schritte: nach Antwort Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md` mit `tools/credit_roles.py` (Merkposten aus Zyklus 373 beachten), bei Ergänzung vor dem Release neuen Hash nennen; nach Release beide DOIs in CITATION.cff/README.md.
+
+### Zyklus 377
 Zyklus 377 (Anlass: 1 geprüfte Abgabe; offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): **Angenommen** 1563 (#1180 Review M8, keine Befunde; Stichproben vom Lead: README R-1/R-10 (b) gegen limitations, `credit_table` nur aus `consent.items()`). #1179 ist auf master (`c421065`); Merkposten erledigt: M3-Zeile in `docs/release/notes-absichern-v1.0.md` nennt jetzt R-1 bis R-6 und D-1 bis D-5. M8: alle fünf Aufgaben angenommen; offen ist nur Lead-Arbeit, die an 213 und am Release hängt. 213 weiter ohne Antwort.
 Ruling: nichts Neues schneiden — warum: der Rest von M8 (credits, Kommentar #1573, DOI) hängt an 213 bzw. am Release, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
 Ruling: Zenodo-Schritte erst nach dem Merge von #1180 schicken — warum: dann steht der endgültige Commit-Hash fest, und 213 ist noch offen — Kosten bei Irrtum: ein Zyklus Verzögerung.
