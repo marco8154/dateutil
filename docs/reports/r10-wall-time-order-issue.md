@@ -1,6 +1,6 @@
 # Issue draft: zone-aware `rrule` orders a day's occurrences by wall time, not by instant (claim R-10 (a)/(b))
 
-**Status:** draft, not approved. Combines `r10-gap-candidate-before-dtstart.md` and `r10b-gap-instant-order.md` into one upstream issue, pending the visionary's approval (message 181). Before posting: `gh` search in all states ("until DST", "until gap", "Lord_Howe", "DST gap duplicate"). A human posts it.
+**Status:** not posted: both findings are known upstream as dateutil/dateutil#1425 with PR #1573 (duplicate search 2026-12-09 by the visionary, message 181; details in `r10-gap-candidate-before-dtstart.md`, section "Duplicate search"). Kept as a draft in case a comment on #1425 is wanted.
 
 ---
 

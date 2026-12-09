@@ -1,6 +1,6 @@
 # `rrule` with a zone loses an occurrence when a wall-clock candidate maps after UNTIL
 
-**Status:** not submitted: duplicate search pending (lead).
+**Status:** not submitted: known upstream as dateutil/dateutil#1425 with PR #1573 (duplicate search 2026-12-09 by the visionary, message 181).
 
 With `FREQ=DAILY` (or `WEEKLY`), a `dtstart` in an IANA zone and `BYHOUR`/`BYMINUTE` that produce several wall-clock candidates on a day whose candidates straddle a DST gap, `rrule` can lose a valid occurrence. `rrule` iterates the wall-clock candidates in ascending local time and compares each one, as an instant, against `UNTIL` (`src/dateutil/rrule.py`, the check `until and res > until` in `_iter`). Because a DST transition changes the UTC offset between two wall-clock candidates, an **earlier** wall-clock candidate can map to a **later** instant than `UNTIL`. `rrule` then stops there and never reaches a later wall-clock candidate whose instant is still at or before `UNTIL`. The occurrence is lost.
 
@@ -136,7 +136,11 @@ Outputs:
 
 ## Duplicate search
 
-Lead, cycles 284, 288 and 290 (web search without `gh`): no issue or pull request in dateutil/dateutil about a zone-aware `rrule` losing an occurrence before `UNTIL` at a DST gap, or about `Australia/Lord_Howe`. Related but different: #620 (naive `UNTIL` against an aware `DTSTART`, fixed in 2.7.1), #652, #102/#641 (pytz). Still to do before sending: a `gh` search in all states ("until DST", "until gap", "until tzinfo", "Lord_Howe").
+Lead, cycles 284, 288 and 290 (web search without `gh`): no issue or pull request in dateutil/dateutil about a zone-aware `rrule` losing an occurrence before `UNTIL` at a DST gap, or about `Australia/Lord_Howe`. Related but different: #620 (naive `UNTIL` against an aware `DTSTART`, fixed in 2.7.1), #652, #102/#641 (pytz).
+
+The visionary, 2026-12-09 (message 181), searched dateutil/dateutil issues and pull requests in all states ("until DST", "until gap", "Lord_Howe", "DST gap duplicate", "rrule DST duplicate", "rrule nonexistent time", "rrule DST transition", "rrule gap"). **Known upstream:** #1425 (open: `rrule` yields wall times inside a DST gap) and PR #1573 (open, "Fixes #1425": drops nonexistent local times before they consume COUNT or BYSETPOS; the only hit for "Lord_Howe"). Related, other cases: #1351 (SECONDLY at the end of DST), #1099 (HOURLY and `between` with tzlocal).
+
+Lead check, cycle 372: every failing case of this report has a candidate with a nonexistent local time (`tz.datetime_exists` is false for it), so PR #1573 would drop it and the strict xfail would turn into XPASS. Note for the thread: #1425 and #1573 follow the original RFC 5545 text; Verified Erratum 4271 replaces it (nonexistent local times are interpreted as in 3.3.5, i.e. kept and counted). Under the erratum the fix is to order a day's occurrences by instant and drop repeated instants, which fixes these cases too and keeps other gap occurrences.
 
 ## Upstream reproduction
 

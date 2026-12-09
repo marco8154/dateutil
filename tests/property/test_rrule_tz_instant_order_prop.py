@@ -135,7 +135,9 @@ def test_rrule_tz_instants_ascending_without_gap(kw):
 @pytest.mark.rrule
 @pytest.mark.parametrize("kw", _GAP_CASES)
 @pytest.mark.xfail(
-    strict=True, reason="docs/reports/r10b-gap-instant-order.md"
+    strict=True,
+    reason=("docs/reports/r10b-gap-instant-order.md; upstream "
+            "dateutil/dateutil#1425, PR #1573"),
 )
 def test_rrule_tz_gap_instants_ascending(kw):
     got = list(rrule(**kw))

@@ -425,7 +425,8 @@ def _gap_case(wall, days):
 @pytest.mark.rrule
 @pytest.mark.xfail(
     strict=True,
-    reason="docs/reports/r10-gap-candidate-before-dtstart.md",
+    reason=("docs/reports/r10-gap-candidate-before-dtstart.md; upstream "
+            "dateutil/dateutil#1425, PR #1573"),
 )
 @pytest.mark.parametrize("wall, byhour, byminute, days", GAP_CANDIDATE_CASES)
 @pytest.mark.parametrize("zone_factory", [ZoneInfo.no_cache, tz.gettz])

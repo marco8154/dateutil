@@ -1,6 +1,6 @@
 # `rrule` with a zone can repeat a UTC instant across a DST gap (claim R-10 (b))
 
-**Status:** not submitted: expectation, not a documented contract; report draft pending (lead).
+**Status:** not submitted: known upstream as dateutil/dateutil#1425 with PR #1573 (duplicate search 2026-12-09 by the visionary, message 181).
 
 With `FREQ=DAILY` (or `WEEKLY`), a `dtstart` in an IANA zone and `BYHOUR`/`BYMINUTE` that straddle a spring-forward gap, `rrule` produces two different wall times that map to the same UTC instant. The occurrences are therefore **not** strictly ascending as UTC instants and an instant occurs twice.
 
@@ -47,7 +47,11 @@ print(instants)
 
 ## Duplicate search (lead, cycles 279 and 290, web search without `gh`)
 
-No issue or pull request in dateutil/dateutil about repeated instants across a DST gap was found. Related: #88, #102, #275 (the search result shows a maintainer comment that rules with a zone are hardly supported; check its wording before sending). Outside dateutil: allenporter/ical#770 (`rruleset` orders by wall time and ignores `fold` at fall-back; another project). Still to do before sending: a `gh` search in all states with several phrasings (AGENTS.md).
+No issue or pull request in dateutil/dateutil about repeated instants across a DST gap was found. Related: #88, #102, #275 (the search result shows a maintainer comment that rules with a zone are hardly supported; check its wording before sending). Outside dateutil: allenporter/ical#770 (`rruleset` orders by wall time and ignores `fold` at fall-back; another project).
+
+The visionary, 2026-12-09 (message 181), searched dateutil/dateutil issues and pull requests in all states ("until DST", "until gap", "Lord_Howe", "DST gap duplicate", "rrule DST duplicate", "rrule nonexistent time", "rrule DST transition", "rrule gap"). **Known upstream:** #1425 (open: `rrule` yields wall times inside a DST gap) and PR #1573 (open, "Fixes #1425": drops nonexistent local times before they consume COUNT or BYSETPOS; the only hit for "Lord_Howe"). Related, other cases: #1351 (SECONDLY at the end of DST), #1099 (HOURLY and `between` with tzlocal).
+
+Lead check, cycle 372: every failing case of this report has a candidate with a nonexistent local time (`tz.datetime_exists` is false for it), so PR #1573 would drop it and the strict xfail would turn into XPASS. Note for the thread: #1425 and #1573 follow the original RFC 5545 text; Verified Erratum 4271 replaces it (nonexistent local times are interpreted as in 3.3.5, i.e. kept and counted). Under the erratum the fix is to order a day's occurrences by instant and drop repeated instants, which fixes these cases too and keeps other gap occurrences.
 
 ## Upstream reproduction
 
