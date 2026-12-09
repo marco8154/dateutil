@@ -1,8 +1,12 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 375, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 376, Lead-Dienst)
 
 ## Lage
+Zyklus 376 (Anlass: offene Nachricht = eigene 213, 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben, keine Findings, kein Vorschau-Feedback. #1179 noch im Merge-Zug (`origin/master` = `b179cd4`, Release-Notizen noch nicht da); #1180 (Review M8) blockiert bis dahin und wird danach automatisch frei. 213 weiter ohne Antwort. Merkposten M3-Zeile der Release-Notizen gilt weiter.
+Ruling aus Zyklus 375 gilt (nichts Neues schneiden). Nächste Schritte: unverändert wie Zyklus 375 (unten).
+
+### Zyklus 375
 Zyklus 375 (Anlass: 1 geprüfte Abgabe; offene Nachricht = eigene 213, nichts zu beantworten): **Angenommen** 1554 (#1179 Release-Notizen und Zenodo-Schritte; alle Kriterien geprüft, Verbotswörter fehlen). #1176–#1178 sind auf master (`7a70004`); #1179 im Merge-Zug, danach wird #1180 (Review M8) automatisch frei. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort.
 Merkposten: in `docs/release/notes-absichern-v1.0.md` nennt die Zeile M3 nur R-1–R-5 und D-1–D-3; nach dem Merge selbst ergänzen um D-4, D-5, R-6 (Untertreibung, kein Überanspruch).
 Ruling: nichts Neues schneiden — warum: der Rest von M8 hängt an 213 und am Merge, 0 aktive Agenten — Kosten bei Irrtum: ein Zyklus Leerlauf.
