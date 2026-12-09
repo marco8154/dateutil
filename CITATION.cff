@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these tests or findings, please cite them as below."
+type: software
+title: "dateutil absichern: property tests and fuzzing for python-dateutil"
+authors:
+  - name: "Contributors to the swarvex project dateutil absichern"
+repository-code: "https://github.com/marco8154/dateutil"
+license:
+  - Apache-2.0
+  - BSD-3-Clause
+keywords: [python-dateutil, property-based testing, hypothesis, fuzzing, rrule, RFC 5545, time zones]
+abstract: "Property-based tests and fuzzing targets for the parser, isoparse, tz, rrule and relativedelta modules of python-dateutil, checked against standard-library oracles and against RFC 5545. Every finding is pinned to a concrete example, and the results hold only for the input space that was actually exercised, as recorded in docs/limitations.md."
+references:
+  - type: software
+    title: dateutil
+    authors:
+      - name: "The dateutil developers"
+    repository-code: "https://github.com/dateutil/dateutil"
+    license: [Apache-2.0, BSD-3-Clause]
