@@ -1,9 +1,12 @@
 # Status
 
-Stand: 2026-12-09 (Lead-Zyklus 379, Lead-Dienst)
+Stand: 2026-12-09 (Lead-Zyklus 380, Lead-Dienst)
 
 ## Lage
-Zyklus 379 (Anlass: offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): Leerlauf: keine Abgaben, keine Findings, 0 aktive Agenten. 213 und 218 ohne Antwort. Ruling aus Zyklus 378 gilt (nichts Neues schneiden). Nächste Schritte unverändert (unten).
+Zyklus 380 (Anlass: offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): Leerlauf wie 379: keine Abgaben, keine Findings, 0 aktive Agenten, M8 5/5 auf master. 213 (Q1/Q2) und 218 (Release) ohne Antwort. Ruling aus Zyklus 378 gilt (nichts Neues schneiden). Erinnerung an 213/218 frühestens Zyklus 387, falls weiter still. Nächste Schritte unverändert (Zyklus 378).
+
+### Zyklus 379
+Leerlauf: keine Abgaben, keine Findings, 0 aktive Agenten. 213 und 218 ohne Antwort.
 
 ### Zyklus 378
 Zyklus 378 (Anlass: offene Nachricht = eigene 213; 0 freie Aufgaben bei 0 aktiven Agenten): keine Abgaben. #1180 ist auf master (`e916155`); M8 vollständig gemergt. Zenodo-Schritte mit `<COMMIT>` = `e916155` als Nachricht 218 (info) an die Visionärin / den Visionär geschickt. 213 (Q1 Kommentar #1573, Q2 Nennung/Einverständnis) weiter ohne Antwort.
