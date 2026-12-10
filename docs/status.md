@@ -1,14 +1,11 @@
 # Status
 
-Stand: 2026-12-10 (Lead-Zyklus 390, Lead-Dienst)
+Stand: 2026-12-10 (Lead-Zyklus 391, Lead-Dienst)
 
 ## Lage
-Zyklus 390: Leerlauf (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben; offene Nachricht ist die eigene 213). 213 (Q1/Q2) und 218 (Release) ohne Antwort; Erinnerung 224 läuft. Ruling aus Zyklus 378 gilt. Nächste Erinnerung frühestens Zyklus 400. Nächste Schritte unverändert (Zyklus 378).
+Zyklus 391: Leerlauf (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben; offene Nachricht ist die eigene 213). 213 (Q1/Q2) und 218 (Release) ohne Antwort; Erinnerung 224 läuft. Ruling aus Zyklus 378 gilt. Nächste Erinnerung frühestens Zyklus 400. Nächste Schritte unverändert (Zyklus 378).
 
-### Zyklus 389
-Leerlauf wie 388. 213 und 218 ohne Antwort.
-
-### Zyklus 388
+### Zyklen 388–390
 Leerlauf wie 387. 213 und 218 ohne Antwort.
 
 ### Zyklus 387
