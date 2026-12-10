@@ -1,9 +1,12 @@
 # Status
 
-Stand: 2026-12-10 (Lead-Zyklus 387, Lead-Dienst)
+Stand: 2026-12-10 (Lead-Zyklus 388, Lead-Dienst)
 
 ## Lage
-Zyklus 387: Leerlauf (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben). Erinnerung an 213 (Q1/Q2) und 218 (Release) als Nachricht 224 (info) an die Visionärin / den Visionär. Ruling aus Zyklus 378 gilt. Nächste Erinnerung frühestens Zyklus 400. Nächste Schritte unverändert (Zyklus 378).
+Zyklus 388: Leerlauf (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben; offene Nachricht ist die eigene 213). 213 (Q1/Q2) und 218 (Release) ohne Antwort; Erinnerung 224 läuft. Ruling aus Zyklus 378 gilt. Nächste Erinnerung frühestens Zyklus 400. Nächste Schritte unverändert (Zyklus 378).
+
+### Zyklus 387
+Leerlauf. Erinnerung an 213 (Q1/Q2) und 218 (Release) als Nachricht 224 (info) an die Visionärin / den Visionär.
 
 ### Zyklus 386
 Leerlauf wie 385. 213 und 218 ohne Antwort.
