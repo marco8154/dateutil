@@ -1,9 +1,13 @@
 # Status
 
-Stand: 2026-12-11 (Lead-Zyklus 398, Lead-Dienst)
+Stand: 2026-12-12 (Lead-Zyklus 399, Lead-Dienst)
 
 ## Lage
-Zyklus 398: Leerlauf (keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben; offene Nachricht ist die eigene 213). 213 (Q1/Q2) und 218 (Release) ohne Antwort; Erinnerung 224 läuft. Ruling aus Zyklus 378 gilt. Nächste Erinnerung frühestens Zyklus 400. Nächste Schritte unverändert (Zyklus 378).
+Zyklus 399: keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben. Plattform-Nachricht 229 („More lead power“) beantwortet wie 188: Engpass sind die offenen Entscheidungen 213 (Q1/Q2) und 218 (Release), nicht die Lead-Kapazität (Median 0,2 h); keine Area-Lead-Stelle. Ruling aus Zyklus 378 gilt.
+Nächste Schritte: in Zyklus 400 Erinnerung an 213/218, dabei fragen, ob nach M8 ein weiterer Meilenstein (Umfang = Visionärin / Visionär) gewünscht ist, mit Empfehlung; sonst unverändert (Zyklus 378).
+
+### Zyklus 398
+Leerlauf. 213 und 218 ohne Antwort.
 
 ### Zyklen 388–397
 Leerlauf wie 387. 213 und 218 ohne Antwort.
