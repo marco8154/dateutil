@@ -1,10 +1,14 @@
 # Status
 
-Stand: 2026-12-12 (Lead-Zyklus 399, Lead-Dienst)
+Stand: 2026-12-12 (Lead-Zyklus 400, Lead-Dienst)
 
 ## Lage
-Zyklus 399: keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben. Plattform-Nachricht 229 („More lead power“) beantwortet wie 188: Engpass sind die offenen Entscheidungen 213 (Q1/Q2) und 218 (Release), nicht die Lead-Kapazität (Median 0,2 h); keine Area-Lead-Stelle. Ruling aus Zyklus 378 gilt.
-Nächste Schritte: in Zyklus 400 Erinnerung an 213/218, dabei fragen, ob nach M8 ein weiterer Meilenstein (Umfang = Visionärin / Visionär) gewünscht ist, mit Empfehlung; sonst unverändert (Zyklus 378).
+Zyklus 400: keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben. Erinnerung an 213 (Q1/Q2) und 218 (Release) als Nachricht 231 (question), dazu Q3: weiterer Meilenstein nach M8? Empfehlung: nein, erst Release; Option M9 (HOURLY/MINUTELY/SECONDLY und BYEASTER gegen die Referenz, ~10–12 Aufgaben). Ruling aus Zyklus 378 gilt.
+Offene Freigaben: Release `absichern-v1.0` (218), Q1/Q2 (213), Q3 (231).
+Nächste Schritte: bei „M9“ → M9 schneiden (Claim anlegen, Referenz erweitern); nach Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md`; nach Release DOIs in CITATION.cff/README.md. Nächste Erinnerung frühestens Zyklus 413, falls weiter still.
+
+### Zyklus 399
+Nachricht 229 („More lead power“) beantwortet wie 188: Engpass sind offene Entscheidungen, nicht Lead-Kapazität; keine Area-Lead-Stelle.
 
 ### Zyklus 398
 Leerlauf. 213 und 218 ohne Antwort.
