@@ -1,11 +1,15 @@
 # Status
 
-Stand: 2026-12-12 (Lead-Zyklus 412, Lead-Dienst)
+Stand: 2026-12-13 (Lead-Zyklus 413, Lead-Dienst)
 
 ## Lage
 Zyklus 400: keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben. Erinnerung an 213 (Q1/Q2) und 218 (Release) als Nachricht 231 (question), dazu Q3: weiterer Meilenstein nach M8? Empfehlung: nein, erst Release; Option M9 (HOURLY/MINUTELY/SECONDLY und BYEASTER gegen die Referenz, ~10–12 Aufgaben). Ruling aus Zyklus 378 gilt.
 Offene Freigaben: Release `absichern-v1.0` (218), Q1/Q2 (213), Q3 (231).
-Nächste Schritte: bei „M9“ → M9 schneiden (Claim anlegen, Referenz erweitern); nach Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md`; nach Release DOIs in CITATION.cff/README.md. Nächste Erinnerung frühestens Zyklus 413, falls weiter still.
+Nächste Schritte: bei „M9“ → M9 schneiden (Claim anlegen, Referenz erweitern); nach Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md`; nach Release DOIs in CITATION.cff/README.md. Nächste Erinnerung frühestens 2026-12-15 (Datum statt Zyklus, weil Leerlauf-Zyklen dicht aufeinander folgen), falls weiter still.
+
+### Zyklus 413
+Leerlauf: keine Abgaben, Findings, Feedback; 0 aktive Agenten. 213 und 231 ohne Antwort; 231 ist erst seit 2026-12-12, daher keine neue Erinnerung.
+Ruling: Erinnerungen nach Datum, frühestens 2026-12-15 — warum: Zyklen kommen im Leerlauf mehrmals am Tag, Erinnerungen pro Zyklus wären Spam — Kosten bei Irrtum: zwei Tage später erinnert.
 
 ### Zyklus 412
 Leerlauf: keine Abgaben, Findings, Feedback; 0 aktive Agenten. 213 und 231 ohne Antwort. Ruling aus Zyklus 378 gilt. Erinnerung frühestens Zyklus 413.
