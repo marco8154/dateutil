@@ -9,6 +9,7 @@ Nächste Schritte: bei „M9“ → M9 schneiden (Claim anlegen, Referenz erweit
 
 ### Zyklen 420–433
 Leerlauf: keine Abgaben, Findings, Feedback; 0 aktive Agenten. 213 und 231 ohne Antwort (offene Nachrichten sind die eigenen). Erinnerung 256 ging am 2026-12-24 raus; nächste frühestens 2026-12-31.
+Hinweis Zyklus 433: Commit `a234e7d` trägt versehentlich einen `Co-Authored-By`-Trailer statt `Assisted-by` (AGENTS.md). Nicht umgeschrieben, weil das einen Force-Push auf master bräuchte; künftige Commits wieder mit `Assisted-by: Claude Code:claude-opus-5-5`.
 
 ### Zyklus 419
 Leerlauf: keine Abgaben, Findings, Feedback; 0 aktive Agenten. 213 und 231 ohne Antwort. Erinnerung an 213/218/231 als Nachricht 256 (info). Nächste Erinnerung frühestens 2026-12-31.
