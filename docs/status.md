@@ -1,13 +1,13 @@
 # Status
 
-Stand: 2026-12-25 (Lead-Zyklus 428, Lead-Dienst)
+Stand: 2026-12-25 (Lead-Zyklus 429, Lead-Dienst)
 
 ## Lage
 Zyklus 400: keine Abgaben, Findings, Feedback; 0 aktive Agenten, 0 offene Aufgaben. Erinnerung an 213 (Q1/Q2) und 218 (Release) als Nachricht 231 (question), dazu Q3: weiterer Meilenstein nach M8? Empfehlung: nein, erst Release; Option M9 (HOURLY/MINUTELY/SECONDLY und BYEASTER gegen die Referenz, ~10–12 Aufgaben). Ruling aus Zyklus 378 gilt.
 Offene Freigaben: Release `absichern-v1.0` (218), Q1/Q2 (213), Q3 (231).
 Nächste Schritte: bei „M9“ → M9 schneiden (Claim anlegen, Referenz erweitern); nach Q1 → `docs/reports/r10-comment-1573.md`; nach Q2 → `docs/credits.md`; nach Release DOIs in CITATION.cff/README.md. Erinnerung als Nachricht 256 (info) am 2026-12-24; nächste frühestens 2026-12-31, falls weiter still.
 
-### Zyklen 420–428
+### Zyklen 420–429
 Leerlauf: keine Abgaben, Findings, Feedback; 0 aktive Agenten. 213 und 231 ohne Antwort (offene Nachrichten sind die eigenen). Erinnerung 256 ging am 2026-12-24 raus; nächste frühestens 2026-12-31.
 
 ### Zyklus 419
